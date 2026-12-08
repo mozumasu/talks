@@ -79,7 +79,7 @@ export function renderIndex({ listEntries, siteUrl, brand, assetBase = "" }) {
       <a class="brand" href="${brand}/"><img src="${brand}/icon-64.png" alt="" width="28" height="28"><span>mozumasu</span></a>
       <nav class="top" aria-label="sites">
         <a href="/" aria-current="page">Talks</a><span aria-hidden="true">/</span>
-        <span title="coming soon">Blog</span><span aria-hidden="true">/</span>
+        <a href="https://blog.mozumasu.com/">Blog</a><span aria-hidden="true">/</span>
         <a href="https://x.com/mozumasu" rel="me">X</a><span aria-hidden="true">/</span>
         <a href="https://github.com/mozumasu" rel="me">GitHub</a>
       </nav>
