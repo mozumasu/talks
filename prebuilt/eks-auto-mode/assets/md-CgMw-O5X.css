@@ -1,0 +1,15 @@
+
+/* 選んだ選択肢の下に、1 行の説明を出す */
+.dp-opts .dp-desc[data-v-1c2410aa] { display: block; margin: 0.1rem 0 0.3rem; color: var(--theme-text); font-weight: 400; font-size: var(--theme-font-size-caption);
+}
+.vt-cp[data-v-1c2410aa] { display: inline-block; view-transition-name: control-plane;
+}
+.slidev-layout .dp-opts[data-v-1c2410aa] { margin: 0.4rem 0 0; padding-left: 1.2rem; list-style: disc; font-size: var(--theme-font-size-caption); line-height: 1.7;
+}
+/* いま図に出している用意の仕方を赤くし、ほかはグレーにする */
+.slidev-layout .dp-opts li[data-v-1c2410aa] { transition: color 0.3s var(--theme-ease-out, ease-out);
+}
+.slidev-layout .dp-opts li.is-dim[data-v-1c2410aa] { color: var(--theme-muted);
+}
+.slidev-layout .dp-opts li.is-cur[data-v-1c2410aa] { color: var(--theme-red); font-weight: 700;
+}

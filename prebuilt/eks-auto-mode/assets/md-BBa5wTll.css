@@ -1,0 +1,79 @@
+
+.dp-spectrum[data-v-3bead364] { display: block; width: 95%; margin: 0.25rem auto 0; color: var(--theme-text);
+}
+.dp-spectrum .end-label[data-v-3bead364] { fill: var(--theme-muted); font-size: 15px; font-weight: 700;
+}
+.dp-spectrum .end-label.is-right[data-v-3bead364] { text-anchor: end;
+}
+.dp-spectrum .bar[data-v-3bead364] { fill: none; stroke: var(--theme-gray-300); stroke-width: 3;
+}
+.dp-spectrum .dot[data-v-3bead364] { fill: var(--theme-navy);
+}
+.dp-spectrum .dot.is-hl[data-v-3bead364] { fill: var(--theme-red);
+}
+.dp-spectrum .card[data-v-3bead364] { fill: #fff; stroke: var(--theme-gray-300); stroke-width: 2;
+}
+.dp-spectrum .card.is-hl[data-v-3bead364] { stroke: var(--theme-red); stroke-width: 3;
+}
+.dp-spectrum .card-title[data-v-3bead364] { fill: currentColor; font-size: 15px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.dp-spectrum .card-title.is-hl[data-v-3bead364], .dp-spectrum .card-mgmt.is-hl[data-v-3bead364] { fill: var(--theme-red);
+}
+/* 6 枚目の Data Plane の図を縮めて描く */
+.dp-spectrum .dp[data-v-3bead364] { fill: none; stroke: var(--theme-gray-300); stroke-width: 1.5;
+}
+.dp-spectrum .node[data-v-3bead364] { fill: #fff; stroke: currentColor; stroke-width: 1.5;
+}
+.dp-spectrum .node.is-new[data-v-3bead364] { stroke: var(--theme-red); stroke-dasharray: 4 3;
+}
+.dp-spectrum .kubelet[data-v-3bead364] { fill: var(--theme-indigo);
+}
+/* マネージドノードグループは、Node をまとめて扱うグループで囲む */
+.dp-spectrum .group[data-v-3bead364] { fill: none; stroke: var(--theme-navy); stroke-width: 1.5; stroke-dasharray: 4 3;
+}
+/* Auto Mode は Node の OS・kubelet なども AWS が管理する */
+.dp-spectrum .managed[data-v-3bead364] { fill: rgba(217, 217, 217, 0.9); stroke: var(--theme-gray-500); stroke-dasharray: 3 2;
+}
+.dp-spectrum .new-t[data-v-3bead364] { fill: var(--theme-red); font-weight: 700;
+}
+/* Fargate は Pod ごとの VM。中の kubelet なども AWS が管理する */
+.dp-spectrum .vm[data-v-3bead364] { fill: #fff; stroke: var(--theme-navy); stroke-width: 1.5;
+}
+.dp-spectrum .vm-sys[data-v-3bead364] { fill: var(--theme-gray-300);
+}
+.dp-spectrum .pod[data-v-3bead364] { fill: var(--theme-red);
+}
+.dp-spectrum .card-sub[data-v-3bead364] { fill: var(--theme-muted); font-size: 13px; text-anchor: middle;
+}
+.dp-spectrum .card-mgmt[data-v-3bead364] { fill: currentColor; font-size: 13px; font-weight: 700; text-anchor: middle;
+}
+.dp-spectrum .card-note[data-v-3bead364] { fill: currentColor; font-size: 12px; font-weight: 700; text-anchor: middle;
+}
+.dp-spectrum .free-label[data-v-3bead364] { fill: var(--theme-muted); font-size: 12px; font-weight: 700;
+}
+.dp-spectrum .free.full[data-v-3bead364] { fill: var(--theme-gray-100);
+}
+.dp-spectrum .free.most[data-v-3bead364] { fill: var(--theme-red-50); stroke: var(--theme-red); stroke-width: 1.5;
+}
+.dp-spectrum .free.less[data-v-3bead364] { fill: #fff; stroke: var(--theme-gray-500); stroke-dasharray: 4 3;
+}
+.dp-spectrum .free-t[data-v-3bead364] { fill: currentColor; font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.dp-spectrum .free-t.hl[data-v-3bead364] { fill: var(--theme-red);
+}
+.dp-spectrum .free-t.sub[data-v-3bead364] { font-size: 10px;
+}
+.dp-spectrum .other[data-v-3bead364] { transition: opacity 0.4s var(--theme-ease-out, ease-out);
+}
+.dp-spectrum .other.is-dim[data-v-3bead364] { opacity: 0.3;
+}
+.dp-spectrum .mig-label[data-v-3bead364] { fill: var(--theme-red); font-size: 14px; font-weight: 700; text-anchor: middle;
+}
+.dp-spectrum .mig-arrow[data-v-3bead364] { fill: none; stroke: var(--theme-red); stroke-width: 4;
+}
+.dp-spectrum .mig-tag[data-v-3bead364] { fill: var(--theme-red);
+}
+.dp-spectrum .mig-tag-t[data-v-3bead364] { fill: #fff; font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.dp-note[data-v-3bead364] { display: block; position: relative; z-index: 1; height: 1.4rem; margin: -0.6rem 0 -1.4rem; text-align: right; color: var(--theme-muted); font-size: var(--theme-font-size-caption);
+}

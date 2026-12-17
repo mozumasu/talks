@@ -1,0 +1,50 @@
+
+.npf-fig[data-v-2b73a0b3] { display: block; width: 100%; max-height: 19rem; margin-top: 0.5rem; color: var(--theme-text);
+}
+.npf-fig rect.paper[data-v-2b73a0b3] { fill: #fff; stroke: var(--theme-gray-500); stroke-width: 1.5;
+}
+.npf-fig rect.api[data-v-2b73a0b3] { fill: var(--theme-gray-50); stroke: var(--theme-navy); stroke-width: 1.5;
+}
+.npf-fig rect.node[data-v-2b73a0b3] { fill: #fff; stroke: var(--theme-navy); stroke-width: 1.5;
+}
+/* Fargate の VM は AWS 側なので点線 */
+.npf-fig rect.vm[data-v-2b73a0b3] { fill: var(--theme-gray-50); stroke: var(--theme-gray-500); stroke-width: 1.5; stroke-dasharray: 5 3;
+}
+.npf-fig rect.pod[data-v-2b73a0b3] { fill: var(--theme-red);
+}
+.npf-fig rect.agent[data-v-2b73a0b3] { fill: var(--theme-red-50); stroke: var(--theme-red); stroke-width: 1.5;
+}
+.npf-fig rect.builtin[data-v-2b73a0b3] { fill: var(--theme-red-50); stroke: var(--theme-red); stroke-width: 1.5; stroke-dasharray: 5 3;
+}
+.npf-fig rect.empty[data-v-2b73a0b3] { fill: #fff; stroke: var(--theme-gray-300, #d1d5db); stroke-width: 1.5; stroke-dasharray: 4 3;
+}
+.npf-fig path.arrow[data-v-2b73a0b3] { fill: none; stroke: var(--theme-gray-500); stroke-width: 1.5;
+}
+.npf-fig path.read[data-v-2b73a0b3] { fill: none; stroke: var(--theme-gray-300, #d1d5db); stroke-width: 1.5; stroke-dasharray: 4 3;
+}
+.npf-fig .t-paper[data-v-2b73a0b3] { fill: var(--theme-navy); font-size: 13px; font-weight: 700; font-family: monospace; text-anchor: middle; dominant-baseline: central;
+}
+.npf-fig .t-api[data-v-2b73a0b3] { fill: var(--theme-navy); font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.npf-fig .t-sub[data-v-2b73a0b3] { fill: var(--theme-gray-700); font-size: 10.5px; text-anchor: middle; dominant-baseline: central;
+}
+.npf-fig .t-arrow[data-v-2b73a0b3] { fill: var(--theme-gray-700); font-size: 10.5px; font-family: monospace; text-anchor: middle;
+}
+.npf-fig .t-read[data-v-2b73a0b3] { fill: var(--theme-gray-700); font-size: 11px; font-weight: 700; text-anchor: middle;
+}
+.npf-fig .t-head[data-v-2b73a0b3] { fill: var(--theme-navy); font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.npf-fig .t-pod[data-v-2b73a0b3] { fill: #fff; font-size: 12.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.npf-fig .t-agent[data-v-2b73a0b3] { fill: var(--theme-navy); font-size: 11.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.npf-fig .t-agent.hot[data-v-2b73a0b3] { fill: var(--theme-red);
+}
+.npf-fig .t-vm[data-v-2b73a0b3] { fill: var(--theme-gray-700); font-size: 10.5px; dominant-baseline: central;
+}
+.npf-fig .t-empty[data-v-2b73a0b3] { fill: var(--theme-gray-500); font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.npf-fig .t-res[data-v-2b73a0b3] { fill: var(--theme-gray-500); font-size: 14px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.npf-fig .t-res.hot[data-v-2b73a0b3] { fill: var(--theme-red);
+}

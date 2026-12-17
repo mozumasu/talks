@@ -1,0 +1,59 @@
+
+.scale[data-v-3a98566e] { display: block; width: 100%; max-height: 21rem; margin-top: 0.5rem; color: var(--theme-text);
+}
+.scale .k8s[data-v-3a98566e] { fill: none; stroke: currentColor; stroke-width: 2;
+}
+.scale .outside[data-v-3a98566e] { fill: var(--theme-red-50); stroke: var(--theme-red); stroke-width: 2;
+}
+.scale .area-title[data-v-3a98566e] { fill: currentColor; font-size: 17px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.scale .area-title.red[data-v-3a98566e] { fill: var(--theme-red);
+}
+.scale .ctl[data-v-3a98566e] { fill: var(--theme-gray-50); stroke: var(--theme-navy); stroke-width: 1.5;
+}
+.scale .ctl-title[data-v-3a98566e] { fill: var(--theme-navy); font-size: 14px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.scale .ctl-title.red[data-v-3a98566e] { fill: var(--theme-red);
+}
+.scale .ctl-note[data-v-3a98566e] { fill: var(--theme-gray-700); font-size: 12px; text-anchor: middle; dominant-baseline: central;
+}
+.scale .abbr[data-v-3a98566e] { fill: var(--theme-muted); font-size: 9px; font-weight: 400;
+}
+/* Deployment と HPA を動かすコントローラーは、どちらも kube-controller-manager の中にある */
+.scale .kcm[data-v-3a98566e] { fill: none; stroke: var(--theme-gray-300); stroke-width: 1.5;
+}
+.scale .kcm-t[data-v-3a98566e] { fill: var(--theme-navy); font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.scale .pod[data-v-3a98566e] { fill: var(--theme-red);
+}
+/* HPA が足した Pod は、ほかの Pod の横にポンと出す */
+.scale .slidev-vclick-target:not(.slidev-vclick-hidden) .pod.is-added[data-v-3a98566e] { transform-box: fill-box; transform-origin: center; animation: scale-pop-3a98566e 0.5s var(--theme-ease-out, ease-out) 0.2s both;
+}
+@keyframes scale-pop-3a98566e {
+from { opacity: 0; transform: scale(0.3);
+}
+to { opacity: 1; transform: scale(1);
+}
+}
+.scale .pod-count[data-v-3a98566e] { fill: var(--theme-red); font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.scale .node[data-v-3a98566e] { fill: #fff; stroke: currentColor; stroke-width: 1.5;
+}
+.scale .node.new[data-v-3a98566e] { stroke: var(--theme-red); stroke-width: 2;
+}
+.scale .no[data-v-3a98566e] { fill: var(--theme-gray-700); font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.scale .join[data-v-3a98566e] { fill: var(--theme-red); font-size: 11px; font-weight: 700; text-anchor: middle;
+}
+.scale .out-note[data-v-3a98566e] { fill: var(--theme-gray-700); font-size: 12px; text-anchor: middle; dominant-baseline: central;
+}
+.scale .tool[data-v-3a98566e] { fill: #fff; stroke: var(--theme-red); stroke-width: 1.5;
+}
+.scale .tool-t[data-v-3a98566e] { fill: var(--theme-red); font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.scale .flow[data-v-3a98566e] { stroke: var(--theme-gray-500); stroke-width: 1.5;
+}
+.scale .flow.red[data-v-3a98566e] { stroke: var(--theme-red);
+}
+.scale .arrow-head[data-v-3a98566e] { fill: var(--theme-gray-500);
+}

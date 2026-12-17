@@ -1,0 +1,9 @@
+
+.ctv-row[data-v-f183bd33] { display: grid; grid-template-columns: 1fr 1.5fr; gap: 1.5rem; align-items: start; margin-top: 0.75rem; --slidev-code-font-size: 0.8rem; --slidev-code-line-height: 1.5;
+}
+.slidev-layout .ctv-h[data-v-f183bd33] { margin: 0 0 0.3rem; color: var(--theme-red); font-size: 0.85rem; font-weight: 700;
+}
+.slidev-layout .ctv-n[data-v-f183bd33] { margin: 0.4rem 0 0; font-size: 0.8rem; line-height: 1.5;
+}
+.slidev-layout .ctv-cap[data-v-f183bd33] { margin: 1rem 0 0; color: var(--theme-muted); font-size: var(--theme-font-size-caption);
+}

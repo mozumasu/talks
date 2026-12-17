@@ -1,0 +1,59 @@
+
+.tnt-fig[data-v-cb498633] { display: block; width: 100%; max-height: 18rem; margin-top: 0.25rem; color: var(--theme-text);
+}
+.tnt-fig rect.pod[data-v-cb498633] { fill: var(--theme-red);
+}
+.tnt-fig rect.node[data-v-cb498633] { fill: var(--theme-gray-50); stroke: var(--theme-navy); stroke-width: 1.5;
+}
+.tnt-fig rect.lock[data-v-cb498633] { fill: var(--theme-red);
+}
+.tnt-fig path.shackle[data-v-cb498633] { fill: none; stroke: var(--theme-red); stroke-width: 2;
+}
+.tnt-fig .key[data-v-cb498633] { fill: none; stroke: #fff; stroke-width: 2;
+}
+.tnt-fig rect.taint[data-v-cb498633] { fill: var(--theme-red-50); stroke: var(--theme-red); stroke-width: 1.2;
+}
+.tnt-fig rect.none[data-v-cb498633] { fill: #fff; stroke: var(--theme-gray-500); stroke-width: 1.2; stroke-dasharray: 4 3;
+}
+.tnt-fig rect.eff[data-v-cb498633] { fill: #fff; stroke: var(--theme-gray-300); stroke-width: 1.2;
+}
+.tnt-fig rect.eff.hot[data-v-cb498633] { fill: var(--theme-red-50); stroke: var(--theme-red);
+}
+.tnt-fig path.ok[data-v-cb498633] { fill: none; stroke: var(--theme-red); stroke-width: 2;
+}
+.tnt-fig .ng[data-v-cb498633] { fill: none; stroke: var(--theme-gray-500); stroke-width: 1.5; stroke-dasharray: 4 3;
+}
+.tnt-fig .cross[data-v-cb498633] { stroke: var(--theme-red); stroke-width: 2.5; stroke-linecap: round;
+}
+.tnt-fig .t-pod[data-v-cb498633] { fill: #fff; font-size: 13px; font-weight: 700; dominant-baseline: central;
+}
+.tnt-fig .t-pod-sub[data-v-cb498633] { fill: #fff; font-size: 11px; dominant-baseline: central;
+}
+.tnt-fig .t-pod-c[data-v-cb498633] { fill: #fff; font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.tnt-fig .t-code[data-v-cb498633] { fill: #fff; font-size: 11px; font-family: monospace; dominant-baseline: central;
+}
+.tnt-fig .t-node[data-v-cb498633] { fill: var(--theme-navy); font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.tnt-fig .t-taint[data-v-cb498633] { fill: var(--theme-red); font-size: 11px; font-weight: 700; font-family: monospace; text-anchor: middle; dominant-baseline: central;
+}
+.tnt-fig .t-none[data-v-cb498633] { fill: var(--theme-gray-500); font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.tnt-fig .t-note[data-v-cb498633] { fill: var(--theme-gray-700); font-size: 11px; text-anchor: middle; dominant-baseline: central;
+}
+.tnt-fig .t-note.sub[data-v-cb498633] { font-size: 10.5px;
+}
+.tnt-fig .t-ok[data-v-cb498633] { fill: var(--theme-red); font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.tnt-fig .t-ng[data-v-cb498633] { fill: var(--theme-gray-700); font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.tnt-fig .t-head[data-v-cb498633] { fill: var(--theme-navy); font-size: 12px; font-weight: 700; dominant-baseline: central;
+}
+.tnt-fig .t-eff[data-v-cb498633] { fill: var(--theme-gray-700); font-size: 12px; font-weight: 700; font-family: monospace; text-anchor: middle; dominant-baseline: central;
+}
+.tnt-fig .t-eff.hot[data-v-cb498633] { fill: var(--theme-red);
+}
+.tnt-fig .t-eff-d[data-v-cb498633] { fill: var(--theme-gray-700); font-size: 11px; text-anchor: middle; dominant-baseline: central;
+}
+.tnt-note[data-v-cb498633] { display: block; color: var(--theme-muted); font-size: var(--theme-font-size-caption); line-height: 1.5;
+}

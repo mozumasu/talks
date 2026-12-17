@@ -1,0 +1,46 @@
+
+.cfg-fig[data-v-75ae8fcb] { display: block; width: 100%; max-height: 18rem; margin-top: 0.5rem; color: var(--theme-text);
+}
+/* Fargate プロファイルは Pod を選ぶ設定。VM と見分けるため、紺の太い点線にする */
+.cfg-fig rect.profile[data-v-75ae8fcb] { fill: none; stroke: var(--theme-navy); stroke-width: 2; stroke-dasharray: 8 5;
+}
+.cfg-fig .profile-label[data-v-75ae8fcb] { fill: var(--theme-navy); font-size: 12px; font-weight: 700; text-anchor: middle;
+}
+/* Pod ごとの VM は AWS 側なので、グレーの点線 */
+.cfg-fig rect.vm[data-v-75ae8fcb] { fill: #fff; stroke: var(--theme-gray-500); stroke-width: 1.5; stroke-dasharray: 5 3;
+}
+.cfg-fig .vm-label[data-v-75ae8fcb] { fill: var(--theme-gray-700); font-size: 11px; text-anchor: middle;
+}
+.cfg-fig rect.pod-frame[data-v-75ae8fcb] { fill: #fff; stroke: var(--theme-red); stroke-width: 1.5;
+}
+.cfg-fig .pod-frame-label[data-v-75ae8fcb] { fill: var(--theme-red); font-size: 11px; font-weight: 700; text-anchor: middle;
+}
+.cfg-fig rect.app[data-v-75ae8fcb] { fill: var(--theme-red);
+}
+.cfg-fig .app-label[data-v-75ae8fcb] { fill: #fff; font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.cfg-fig rect.sidecar[data-v-75ae8fcb] { fill: var(--theme-gray-50); stroke: var(--theme-gray-500);
+}
+.cfg-fig .sidecar-label[data-v-75ae8fcb] { fill: var(--theme-gray-700); font-size: 12px; text-anchor: middle; dominant-baseline: central;
+}
+/* 組み込みの Fluent Bit も AWS 側なので点線 */
+.cfg-fig rect.fluent[data-v-75ae8fcb] { fill: var(--theme-gray-50); stroke: var(--theme-gray-500); stroke-dasharray: 5 3;
+}
+.cfg-fig .fluent-label[data-v-75ae8fcb] { fill: var(--theme-gray-700); font-size: 12px; text-anchor: middle;
+}
+.cfg-fig rect.callout[data-v-75ae8fcb] { fill: #fff; stroke: var(--theme-gray-300); stroke-width: 1.5;
+}
+.cfg-fig .co-title[data-v-75ae8fcb] { fill: var(--theme-red); font-size: 14px; font-weight: 700;
+}
+.cfg-fig .co-body[data-v-75ae8fcb] { fill: currentColor; font-size: 12px;
+}
+.cfg-fig line.link[data-v-75ae8fcb] { stroke: var(--theme-gray-500); stroke-width: 1.5;
+}
+.cfg-fig circle.dot[data-v-75ae8fcb] { fill: var(--theme-gray-500);
+}
+.cfg-after[data-v-75ae8fcb] { margin-top: 0.5rem;
+}
+.slidev-layout .cfg-after p[data-v-75ae8fcb] { margin: 0;
+}
+.cfg-link[data-v-75ae8fcb] { display: block; margin-top: 0.2rem; font-size: var(--theme-font-size-caption);
+}

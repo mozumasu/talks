@@ -1,0 +1,36 @@
+
+.ip-fig[data-v-fe9ccd31] { display: block; width: 88%; margin: 0.4rem auto 0.2rem; color: var(--theme-text);
+}
+.ip-fig .ip-l[data-v-fe9ccd31] { fill: var(--theme-gray-700); font-size: 17px; font-weight: 700;
+}
+.ip-fig .ip-l.is-am[data-v-fe9ccd31] { fill: var(--theme-red);
+}
+.ip-fig .ip-s[data-v-fe9ccd31] { fill: var(--theme-muted); font-size: 12px;
+}
+.ip-fig .ip-n[data-v-fe9ccd31] { fill: var(--theme-gray-700); font-size: 14px; font-weight: 700;
+}
+.ip-fig .ip-n.is-am[data-v-fe9ccd31] { fill: var(--theme-red);
+}
+.ip-fig .ip-c.is-free[data-v-fe9ccd31] { fill: var(--theme-gray-100); stroke: var(--theme-gray-300, #d1d5db); stroke-width: 1;
+}
+.ip-fig .ip-c.is-pod[data-v-fe9ccd31] { fill: var(--theme-red);
+}
+.ip-fig .ip-c.is-node[data-v-fe9ccd31] { fill: var(--theme-navy);
+}
+/* 取ったが Pod に割り当てていない IP は、点線の枠だけにする */
+.ip-fig .ip-c.is-warm[data-v-fe9ccd31] { fill: var(--theme-red-50); stroke: var(--theme-red); stroke-width: 1.5; stroke-dasharray: 4 3;
+}
+.ip-fig .ip-br[data-v-fe9ccd31] { fill: none; stroke: var(--theme-red); stroke-width: 1.5;
+}
+.ip-fig .ip-bt[data-v-fe9ccd31] { fill: var(--theme-red); font-size: 13px; font-weight: 700; text-anchor: middle;
+}
+.ip-fig .ip-ct[data-v-fe9ccd31] { fill: var(--theme-muted); font-size: 11px; text-anchor: middle;
+}
+.ip-fig .ip-lg[data-v-fe9ccd31] { fill: var(--theme-muted); font-size: 12px;
+}
+.slidev-layout .ip-fig + ul[data-v-fe9ccd31] { width: 88%; margin: 0.3rem auto 0;
+}
+.slidev-layout .ip-fig + ul li[data-v-fe9ccd31] { font-size: var(--theme-font-size-body);
+}
+.slidev-layout .ip-done[data-v-fe9ccd31] { width: 88%; margin: 1rem auto 0;
+}

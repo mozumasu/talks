@@ -1,0 +1,65 @@
+
+.fp-files[data-v-34d5b56a] {
+  --slidev-code-font-size: 0.6rem;
+  --slidev-code-line-height: 1.45;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+.fp-file-label[data-v-34d5b56a] {
+  margin: 0 0 0.25rem;
+  font-size: var(--theme-font-size-caption);
+  font-weight: 700;
+}
+.fp-files pre[data-v-34d5b56a] {
+  margin: 0;
+}
+
+/* 左下の、条件に合う Pod と合わない Pod の図 */
+.fp[data-v-34d5b56a] { display: block; width: 100%; margin-top: 0.75rem; color: var(--theme-text);
+}
+.fp text[data-v-34d5b56a] { text-anchor: middle; dominant-baseline: central; font-size: 12px;
+}
+.fp .pod[data-v-34d5b56a] { fill: #fff; stroke: var(--theme-red); stroke-width: 2;
+}
+.fp .pod.is-miss[data-v-34d5b56a] { stroke: var(--theme-gray-500);
+}
+.fp .pod-label[data-v-34d5b56a] { fill: var(--theme-red); font-weight: 700;
+}
+.fp .mono[data-v-34d5b56a] { fill: currentColor; font-family: var(--theme-font-mono, monospace);
+}
+.fp .profile[data-v-34d5b56a] { fill: var(--theme-gray-50); stroke: var(--theme-navy); stroke-width: 2;
+}
+.fp .profile-title[data-v-34d5b56a] { fill: var(--theme-navy); font-weight: 700;
+}
+.fp .fargate[data-v-34d5b56a] { fill: none; stroke: var(--theme-red); stroke-width: 2;
+}
+.fp .pending[data-v-34d5b56a] { fill: var(--theme-gray-100); stroke: var(--theme-gray-500);
+}
+.fp .pending-label[data-v-34d5b56a] { fill: var(--theme-gray-700); font-weight: 700;
+}
+.fp .arrow[data-v-34d5b56a] { fill: none; stroke: currentColor; stroke-width: 1.5;
+}
+.fp .arrow.is-miss[data-v-34d5b56a] { stroke: var(--theme-gray-500);
+}
+.fp .arrow-label[data-v-34d5b56a] { fill: currentColor; font-weight: 700;
+}
+.fp .arrow-label.is-miss[data-v-34d5b56a] { fill: var(--theme-gray-700);
+}
+.fp .arrow-sub[data-v-34d5b56a] { fill: var(--theme-muted); font-size: 11px;
+}
+.fp-note[data-v-34d5b56a] { margin-top: 0.5rem; line-height: 1.5; color: var(--theme-muted); font-size: var(--theme-font-size-caption);
+}
+.fp-note strong[data-v-34d5b56a] { color: var(--theme-red);
+}
+
+/* そのファイルの中身がどこに保存されるか */
+.fp-store[data-v-34d5b56a] {
+  margin-left: 0.5rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: var(--theme-radius-sm);
+  background: var(--theme-gray-100);
+  color: var(--theme-gray-700);
+  font-weight: 400;
+}

@@ -1,0 +1,41 @@
+
+.nsd-fig[data-v-a0179331] { display: block; width: 100%; max-height: 19rem; margin-top: 0.5rem; color: var(--theme-text);
+}
+.nsd-fig .cluster[data-v-a0179331] { fill: var(--theme-gray-50); stroke: var(--theme-gray-500); stroke-width: 1.5;
+}
+.nsd-fig .cluster-title[data-v-a0179331] { fill: var(--theme-gray-700); font-size: 12px; font-weight: 700;
+}
+.nsd-fig .ns[data-v-a0179331] { fill: #fff; stroke: var(--theme-navy); stroke-width: 2; stroke-dasharray: 6 4;
+}
+.nsd-fig .ns-title[data-v-a0179331] { fill: var(--theme-navy); font-size: 12px; font-weight: 700; font-family: monospace;
+}
+.nsd-fig .ns-note[data-v-a0179331] { fill: var(--theme-gray-700); font-size: 11px; text-anchor: middle;
+}
+.nsd-fig .ctl[data-v-a0179331] { fill: var(--theme-red-50); stroke: var(--theme-red); stroke-width: 2;
+}
+.nsd-fig .ctl.sub[data-v-a0179331] { stroke-width: 1.2;
+}
+.nsd-fig .ctl-title[data-v-a0179331] { fill: var(--theme-red); font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.nsd-fig .ctl-sub[data-v-a0179331] { fill: var(--theme-gray-700); font-size: 11px; text-anchor: middle; dominant-baseline: central;
+}
+.nsd-fig .pod[data-v-a0179331] { fill: #fff; stroke: var(--theme-red); stroke-width: 1.2;
+}
+.nsd-fig .pod-label[data-v-a0179331] { fill: var(--theme-red); font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.nsd-fig .flow[data-v-a0179331] { stroke: var(--theme-gray-500); stroke-width: 1.5;
+}
+.nsd-fig .arrow-head[data-v-a0179331] { fill: var(--theme-gray-500);
+}
+.nsd-fig .divider[data-v-a0179331] { stroke: var(--theme-gray-500); stroke-width: 1; stroke-dasharray: 4 3;
+}
+.nsd-fig .global-title[data-v-a0179331] { fill: var(--theme-navy); font-size: 12px; font-weight: 700;
+}
+.nsd-fig .global-sub[data-v-a0179331] { fill: var(--theme-gray-700); font-size: 11px;
+}
+.nsd-fig .global-foot[data-v-a0179331] { fill: var(--theme-red); font-size: 11px; font-weight: 700; text-anchor: middle;
+}
+.nsd-fig .chip[data-v-a0179331] { fill: #fff; stroke: var(--theme-navy); stroke-width: 1.2;
+}
+.nsd-fig .chip-label[data-v-a0179331] { fill: var(--theme-navy); font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}

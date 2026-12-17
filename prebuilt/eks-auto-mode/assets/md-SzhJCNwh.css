@@ -1,0 +1,45 @@
+
+.ru-fig[data-v-60426ea0] { display: block; width: 100%; max-height: 20rem; margin-top: 0.5rem; color: var(--theme-text);
+}
+.ru-fig .box[data-v-60426ea0] { fill: var(--theme-red-50); stroke: var(--theme-red); stroke-width: 2;
+}
+.ru-fig .box-title[data-v-60426ea0] { fill: var(--theme-red); font-size: 14px; font-weight: 700; font-family: monospace; dominant-baseline: central;
+}
+.ru-fig .box-sub[data-v-60426ea0] { fill: var(--theme-gray-700); font-size: 12px; dominant-baseline: central;
+}
+.ru-fig .calc[data-v-60426ea0] { fill: var(--theme-navy); font-size: 12px; font-weight: 700; dominant-baseline: central;
+}
+.ru-fig .res[data-v-60426ea0] { fill: var(--theme-red); font-size: 12px; font-weight: 700; dominant-baseline: central;
+}
+.ru-fig .flow-title[data-v-60426ea0] { fill: var(--theme-navy); font-size: 12px; font-weight: 700;
+}
+.ru-fig .stage[data-v-60426ea0] { fill: var(--theme-gray-50); stroke: var(--theme-gray-500); stroke-width: 1;
+}
+.ru-fig .stage-title[data-v-60426ea0] { fill: var(--theme-gray-700); font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.ru-fig .dot.old[data-v-60426ea0] { fill: var(--theme-gray-500);
+}
+.ru-fig .dot.new[data-v-60426ea0] { fill: var(--theme-red);
+}
+.ru-fig .dot.boot[data-v-60426ea0] { fill: #fff; stroke: var(--theme-red); stroke-width: 1.5; stroke-dasharray: 3 2;
+}
+.ru-fig .note[data-v-60426ea0] { fill: var(--theme-gray-700); font-size: 11px; text-anchor: middle; dominant-baseline: central;
+}
+.ru-fig .flow[data-v-60426ea0] { stroke: var(--theme-gray-500); stroke-width: 1.5;
+}
+.ru-fig .flow.red[data-v-60426ea0] { stroke: var(--theme-red);
+}
+.ru-fig .arrow-head[data-v-60426ea0] { fill: var(--theme-gray-500);
+}
+.ru-fig .sep[data-v-60426ea0] { stroke: var(--theme-gray-300, #d1d5db); stroke-width: 1;
+}
+.ru-fig .warn-title[data-v-60426ea0] { fill: var(--theme-red); font-size: 12px; font-weight: 700; dominant-baseline: central;
+}
+.ru-fig .chip[data-v-60426ea0] { fill: #fff; stroke: var(--theme-red); stroke-width: 1.5;
+}
+.ru-fig .chip-t[data-v-60426ea0] { fill: var(--theme-red); font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.ru-fig .stop[data-v-60426ea0] { fill: #fff; font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.ru-fig .warn[data-v-60426ea0] { fill: var(--theme-gray-700); font-size: 11px; dominant-baseline: central;
+}

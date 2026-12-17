@@ -1,0 +1,26 @@
+
+/* 左にラベルの書き方、右に 3 つのレベルを置く */
+.psa-wrap[data-v-0ee1a032] { display: grid; grid-template-columns: 0.85fr 1.4fr; gap: 1.1rem; align-items: start; margin: 0.6rem 0 0.9rem; --slidev-code-font-size: 0.62rem; --slidev-code-line-height: 1.5;
+}
+/* コードの上の余白をなくし、右の箱と上端をそろえる */
+.psa-wrap .slidev-code-wrapper[data-v-0ee1a032] { margin-top: 0 !important;
+}
+.slidev-layout .psa-modes[data-v-0ee1a032] { margin: 0.4rem 0 0; color: var(--theme-muted); font-size: var(--theme-font-size-caption); line-height: 1.6;
+}
+/* 1 行が 1 つのレベル。左にレベルの名前、右に止めるもの */
+.psa-grid[data-v-0ee1a032] { display: flex; flex-direction: column; gap: 0.45rem;
+}
+.psa-row[data-v-0ee1a032] { display: grid; grid-template-columns: 6.5em 1fr; column-gap: 0.9rem; align-items: center; padding: 0.55rem 0.9rem; border: 1.5px solid var(--theme-gray-300, #d1d5db); border-radius: 10px; line-height: 1.5;
+}
+.psa-row.is-mid[data-v-0ee1a032] { border-color: var(--theme-navy); background: var(--theme-gray-50);
+}
+.psa-row.is-hot[data-v-0ee1a032] { border: 2px solid var(--theme-red); background: var(--theme-red-50);
+}
+.psa-lv[data-v-0ee1a032] { color: var(--theme-navy); font-family: monospace; font-size: 0.9rem;
+}
+.psa-row.is-hot .psa-lv[data-v-0ee1a032] { color: var(--theme-red);
+}
+.psa-st[data-v-0ee1a032] { color: var(--theme-gray-700); font-size: var(--theme-font-size-caption);
+}
+.psa-st b[data-v-0ee1a032] { display: block; color: var(--theme-text); font-size: 0.8rem;
+}

@@ -1,0 +1,41 @@
+
+.ft-grid[data-v-8cd8d8a2] { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin-top: 0.5rem;
+}
+.ft-card[data-v-8cd8d8a2] { display: flex; flex-direction: column; gap: 0.4rem; padding: 0.7rem 0.8rem; border: 1px solid var(--theme-gray-300); border-radius: 8px; background: #fff;
+}
+.ft-head[data-v-8cd8d8a2] { display: flex; align-items: center; gap: 0.5rem;
+}
+.ft-ico[data-v-8cd8d8a2] { flex: none; width: 2.4rem; height: 2.4rem;
+}
+.ft-ico rect.i-node[data-v-8cd8d8a2] { fill: var(--theme-gray-50); stroke: var(--theme-navy); stroke-width: 1.5;
+}
+.ft-ico rect.i-pod[data-v-8cd8d8a2] { fill: var(--theme-red);
+}
+.ft-ico rect.i-chip[data-v-8cd8d8a2] { fill: var(--theme-gray-50); stroke: var(--theme-navy); stroke-width: 2;
+}
+.ft-ico rect.i-core[data-v-8cd8d8a2] { fill: var(--theme-navy);
+}
+.ft-ico .i-line[data-v-8cd8d8a2] { fill: none; stroke: var(--theme-navy); stroke-width: 2;
+}
+.ft-ico .i-out[data-v-8cd8d8a2] { fill: none; stroke: var(--theme-red); stroke-width: 2.5; stroke-linecap: round;
+}
+.ft-ico .i-disk[data-v-8cd8d8a2] { fill: #fff; stroke: var(--theme-navy); stroke-width: 1.5;
+}
+.ft-ico path.i-tag[data-v-8cd8d8a2] { fill: var(--theme-red-50); stroke: var(--theme-red); stroke-width: 2; stroke-linejoin: round;
+}
+.ft-ico circle.i-hole[data-v-8cd8d8a2] { fill: #fff; stroke: var(--theme-red); stroke-width: 1.5;
+}
+.ft-ico .i-txt[data-v-8cd8d8a2] { fill: var(--theme-navy); font-size: 10px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.ft-term[data-v-8cd8d8a2] { color: var(--theme-red); font-size: 1.05rem; font-weight: 700;
+}
+.ft-desc[data-v-8cd8d8a2] { margin: 0 !important; color: var(--theme-gray-700); font-size: 0.7rem; line-height: 1.5;
+}
+.ft-verdict[data-v-8cd8d8a2] { margin-top: auto; padding: 0.3rem 0.45rem; border: 1px dashed var(--theme-gray-500); border-radius: 6px; color: var(--theme-text); font-size: 0.7rem; font-weight: 700; line-height: 1.45;
+}
+.ft-badge[data-v-8cd8d8a2] { display: inline-block; margin-right: 0.4rem; padding: 0 0.4rem; border-radius: 4px; background: var(--theme-navy); color: #fff; font-size: 0.6rem;
+}
+.ft-links[data-v-8cd8d8a2] { font-size: 0.65rem; line-height: 1.2;
+}
+.ft-links a[data-v-8cd8d8a2] { font-size: inherit;
+}

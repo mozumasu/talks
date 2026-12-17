@@ -1,0 +1,59 @@
+
+.dr-fig[data-v-e7f6e69a] { display: block; width: 100%; max-height: 18.5rem; margin-top: 0.25rem; color: var(--theme-text);
+}
+.dr-fig .card[data-v-e7f6e69a] { fill: #fff; stroke: var(--theme-gray-500); stroke-width: 1.5;
+}
+.dr-fig .panel[data-v-e7f6e69a] { fill: var(--theme-gray-50); stroke: var(--theme-gray-300, #d1d5db); stroke-width: 1;
+}
+.dr-fig .num[data-v-e7f6e69a] { fill: var(--theme-red); font-size: 15px; font-weight: 700; dominant-baseline: central;
+}
+.dr-fig .title[data-v-e7f6e69a] { fill: var(--theme-navy); font-size: 13px; font-weight: 700; dominant-baseline: central;
+}
+.dr-fig .node[data-v-e7f6e69a] { fill: var(--theme-gray-50); stroke: var(--theme-navy); stroke-width: 1.5;
+}
+.dr-fig .node.off[data-v-e7f6e69a] { fill: #fff; stroke: var(--theme-gray-500); stroke-dasharray: 5 3;
+}
+.dr-fig .node-t[data-v-e7f6e69a] { fill: var(--theme-navy); font-size: 10px; font-weight: 700; dominant-baseline: central;
+}
+.dr-fig .node-t.gray[data-v-e7f6e69a] { fill: var(--theme-gray-500);
+}
+.dr-fig .tag[data-v-e7f6e69a] { fill: var(--theme-red-50); stroke: var(--theme-red); stroke-width: 1.2;
+}
+.dr-fig .tag-t[data-v-e7f6e69a] { fill: var(--theme-red); font-size: 10px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.dr-fig .pod[data-v-e7f6e69a] { fill: var(--theme-red);
+}
+.dr-fig .pod.gone[data-v-e7f6e69a] { fill: #fff; stroke: var(--theme-gray-500); stroke-width: 1.2; stroke-dasharray: 3 2;
+}
+.dr-fig .pod-t[data-v-e7f6e69a] { fill: #fff; font-size: 10px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.dr-fig .empty[data-v-e7f6e69a] { fill: var(--theme-gray-500); font-size: 11px; text-anchor: middle; dominant-baseline: central;
+}
+.dr-fig .move[data-v-e7f6e69a] { fill: none; stroke: var(--theme-red); stroke-width: 2;
+}
+.dr-fig .step[data-v-e7f6e69a] { fill: none; stroke: var(--theme-gray-500); stroke-width: 2;
+}
+.dr-fig .note[data-v-e7f6e69a] { fill: var(--theme-gray-700); font-size: 11px; dominant-baseline: central;
+}
+.dr-fig .note.sub[data-v-e7f6e69a] { fill: var(--theme-muted); font-size: 10px;
+}
+.dr-fig .mono[data-v-e7f6e69a] { fill: var(--theme-navy); font-family: monospace; font-weight: 700;
+}
+.dr-fig .head[data-v-e7f6e69a] { fill: var(--theme-navy); font-size: 12px; font-weight: 700; dominant-baseline: central;
+}
+.dr-fig .tick[data-v-e7f6e69a] { stroke: var(--theme-navy); stroke-width: 2;
+}
+.dr-fig .tick.red[data-v-e7f6e69a] { stroke: var(--theme-red);
+}
+.dr-fig .sig[data-v-e7f6e69a] { fill: var(--theme-navy); font-size: 10px; font-weight: 700; font-family: monospace; text-anchor: middle; dominant-baseline: central;
+}
+.dr-fig .sig.red[data-v-e7f6e69a] { fill: var(--theme-red);
+}
+.dr-fig .grace[data-v-e7f6e69a] { fill: #fff; stroke: var(--theme-navy); stroke-width: 1.2;
+}
+.dr-fig .grace-t[data-v-e7f6e69a] { fill: var(--theme-navy); font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.dr-fig .kw[data-v-e7f6e69a] { fill: var(--theme-red); font-size: 11px; font-weight: 700; font-family: monospace; dominant-baseline: central;
+}
+.dr-note[data-v-e7f6e69a] { display: block; color: var(--theme-muted); font-size: var(--theme-font-size-caption); line-height: 1.5;
+}

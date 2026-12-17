@@ -1,0 +1,19 @@
+
+.nl-table[data-v-ede5cab7] { width: 100%; margin-top: 0.8rem; border-collapse: collapse; font-size: var(--theme-font-size-body);
+}
+.nl-table th[data-v-ede5cab7], .nl-table td[data-v-ede5cab7] { padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--theme-gray-300, #d1d5db); text-align: left; vertical-align: top;
+}
+.nl-table thead th[data-v-ede5cab7] { color: var(--theme-navy); font-weight: 700; border-bottom: 2px solid var(--theme-navy);
+}
+.nl-table thead th.is-am[data-v-ede5cab7] { color: var(--theme-red);
+}
+.nl-table tbody th[data-v-ede5cab7] { width: 24%; font-weight: 700;
+}
+.nl-table tbody th small[data-v-ede5cab7] { display: block; color: var(--theme-muted); font-size: var(--theme-font-size-caption); font-weight: 400;
+}
+.nl-table td[data-v-ede5cab7] { width: 38%;
+}
+.nl-table td.is-no[data-v-ede5cab7] { color: var(--theme-gray-500);
+}
+.slidev-layout .nl-cap[data-v-ede5cab7] { margin-top: 0.6rem; font-size: var(--theme-font-size-caption); color: var(--theme-gray-700);
+}
