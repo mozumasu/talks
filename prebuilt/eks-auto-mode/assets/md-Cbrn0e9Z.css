@@ -1,0 +1,47 @@
+
+.req-fig[data-v-baa0006e] { display: block; width: 100%; max-height: 20.5rem; margin-top: 0.6rem; color: var(--theme-text);
+}
+.req-fig .row-h[data-v-baa0006e] { fill: var(--theme-navy); font-size: 13px; font-weight: 700; dominant-baseline: central;
+}
+.req-fig .row-h.gray[data-v-baa0006e] { fill: var(--theme-gray-700);
+}
+.req-fig .row-h.red[data-v-baa0006e] { fill: var(--theme-red);
+}
+.req-fig .note[data-v-baa0006e] { fill: var(--theme-gray-700); font-size: 12px; text-anchor: middle; dominant-baseline: central;
+}
+.req-fig .note.start[data-v-baa0006e] { text-anchor: start;
+}
+.req-fig .flow[data-v-baa0006e] { stroke: var(--theme-gray-500); stroke-width: 2;
+}
+.req-fig .arrow-head[data-v-baa0006e] { fill: var(--theme-gray-500);
+}
+/* Fargate は、この先使わないので点線のグレーで描く */
+.req-fig rect.old[data-v-baa0006e] { fill: #fff; stroke: var(--theme-gray-500); stroke-width: 1.5; stroke-dasharray: 5 3;
+}
+.req-fig .vm-t[data-v-baa0006e] { fill: var(--theme-gray-700); font-size: 10.5px; text-anchor: middle; dominant-baseline: central;
+}
+.req-fig .vm-t.start[data-v-baa0006e] { text-anchor: start;
+}
+.req-fig rect.node[data-v-baa0006e] { fill: #fff; stroke: var(--theme-navy); stroke-width: 1.5;
+}
+.req-fig rect.ds[data-v-baa0006e] { fill: var(--theme-gray-500);
+}
+.req-fig .ds-t[data-v-baa0006e] { fill: #fff; font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.req-fig rect.pod[data-v-baa0006e] { fill: var(--theme-navy);
+}
+.req-fig rect.pod.old-pod[data-v-baa0006e] { fill: var(--theme-gray-500);
+}
+.req-fig .pod-t[data-v-baa0006e] { fill: #fff; font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+/* そのままだと起きることを、上の比較と下の対応のあいだに帯で置く */
+.req-fig rect.warn[data-v-baa0006e] { fill: var(--theme-gray-50); stroke: var(--theme-gray-500); stroke-width: 1;
+}
+.req-fig .warn-t[data-v-baa0006e] { fill: var(--theme-text); font-size: 12.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.req-fig rect.fixed[data-v-baa0006e] { fill: var(--theme-red-50); stroke: var(--theme-red); stroke-width: 1.5;
+}
+.req-fig .fixed-title[data-v-baa0006e] { fill: var(--theme-gray-700); font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.req-fig .fixed-key[data-v-baa0006e] { fill: var(--theme-red); font-size: 15px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}

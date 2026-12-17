@@ -92,14 +92,13 @@ title: まとめ
 1. Pod の行き先は*作るとき*に決まる。注釈 1 つで、1 つずつ*移して戻せる*
 2. Node が見えると、*決めることが増える*。移行の前に 1 つずつ決める
 3. Node を分け合うので、*requests / limits と入れ替わり*への備えが大事
-4. まず dev で*決めたことを試す*。止まる順番は、試して初めて分かる
 
 </NumberedList>
 
 <style>
 /* 項目の間をあけ、文字を本文より大きくする */
-.numbered-list { margin-top: 1.5rem; }
-.numbered-list li { margin-bottom: 1.1rem; font-size: 1.35rem; }
+.numbered-list { margin-top: 2.6rem; }
+.numbered-list li { margin-bottom: 2.4rem; font-size: 1.5rem; }
 </style>
 
 <!--
@@ -110,8 +109,6 @@ title: まとめ
 2 つ目。Node が見えるようになると、決めることが増えます。移行の前に 1 つずつ決めておきます。
 
 3 つ目。Node を分け合うので、requests と limits、そして Node の入れ替わりへの備えが大事です。
-
-4 つ目。決めたことは、まず dev で試します。どの順番で止まるかは、試して初めて分かりました。
 -->
 
 ---

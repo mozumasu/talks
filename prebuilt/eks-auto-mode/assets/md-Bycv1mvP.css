@@ -1,0 +1,45 @@
+
+.albf[data-v-db058323] { display: block; width: 100%; max-height: 17rem; margin-top: 0.75rem;
+}
+.albf .box[data-v-db058323] { fill: #fff; stroke: var(--theme-navy); stroke-width: 1.5;
+}
+.albf .box.is-new[data-v-db058323] { fill: var(--theme-red-50); stroke: var(--theme-red); stroke-width: 2;
+}
+.albf .t[data-v-db058323] { fill: var(--theme-navy); font-size: 15px; font-weight: 700; text-anchor: middle;
+}
+.albf .t.is-new[data-v-db058323] { fill: var(--theme-red);
+}
+.albf .sub[data-v-db058323] { fill: var(--theme-gray-700); font-size: 11px; text-anchor: middle;
+}
+.albf .mono[data-v-db058323] { fill: var(--theme-gray-700); font-size: 10.5px; font-family: monospace; text-anchor: middle;
+}
+.albf .pod[data-v-db058323] { fill: var(--theme-red);
+}
+.albf .ln[data-v-db058323] { stroke: var(--theme-gray-500); stroke-width: 1.5; fill: none;
+}
+.albf .ln.is-dash[data-v-db058323] { stroke-dasharray: 5 4;
+}
+.albf .ln.is-new[data-v-db058323] { stroke: var(--theme-red); stroke-width: 3;
+}
+.albf .hd-g[data-v-db058323] { fill: var(--theme-gray-500);
+}
+.albf .hd-r[data-v-db058323] { fill: var(--theme-red);
+}
+.albf .lbl[data-v-db058323] { fill: var(--theme-gray-700); font-size: 12px; font-weight: 700; text-anchor: middle;
+}
+.albf .lbl.is-new[data-v-db058323] { fill: var(--theme-red);
+}
+.albf .dim[data-v-db058323] { opacity: 0.35;
+}
+.albf g.slidev-vclick-target[data-v-db058323]:not(.slidev-vclick-hidden) { animation: albf-in-db058323 0.4s ease-out both;
+}
+@keyframes albf-in-db058323 {
+from { opacity: 0;
+}
+to { opacity: 1;
+}
+}
+.albf-done[data-v-db058323] { margin-top: 0.6rem;
+}
+.slidev-layout .albf-done p[data-v-db058323] { margin: 0; font-size: 0.9rem; line-height: 1.7;
+}

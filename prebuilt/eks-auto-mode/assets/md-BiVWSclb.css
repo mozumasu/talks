@@ -1,0 +1,50 @@
+
+.ms-fig[data-v-cd57f705] { display: block; width: 100%; max-height: 20.5rem; margin-top: 0.25rem; color: var(--theme-text);
+}
+.ms-fig .card[data-v-cd57f705] { fill: #fff; stroke: var(--theme-gray-500); stroke-width: 1.5;
+}
+.ms-fig .card.done[data-v-cd57f705] { stroke: var(--theme-red); stroke-width: 2;
+}
+.ms-fig .num[data-v-cd57f705] { fill: var(--theme-red); font-size: 16px; font-weight: 700; dominant-baseline: central;
+}
+.ms-fig .title[data-v-cd57f705] { fill: var(--theme-navy); font-size: 13px; font-weight: 700; dominant-baseline: central;
+}
+.ms-fig .area[data-v-cd57f705] { fill: var(--theme-gray-700); font-size: 10px; font-weight: 700; dominant-baseline: central;
+}
+.ms-fig .vm[data-v-cd57f705] { fill: var(--theme-gray-50); stroke: var(--theme-gray-500); stroke-width: 1.2;
+}
+.ms-fig .node[data-v-cd57f705] { fill: #fff; stroke: var(--theme-navy); stroke-width: 1.5;
+}
+.ms-fig .pod.base[data-v-cd57f705] { fill: var(--theme-navy);
+}
+.ms-fig .pod.app[data-v-cd57f705] { fill: var(--theme-red);
+}
+.ms-fig .pod.ds[data-v-cd57f705] { fill: var(--theme-gray-500);
+}
+.ms-fig .none[data-v-cd57f705] { fill: var(--theme-gray-500); font-size: 11px; text-anchor: middle; dominant-baseline: central;
+}
+.ms-fig .note[data-v-cd57f705] { fill: var(--theme-gray-700); font-size: 11px; dominant-baseline: central;
+}
+.ms-fig .note.em[data-v-cd57f705] { fill: var(--theme-red); font-weight: 700;
+}
+.ms-fig .note.mono[data-v-cd57f705] { font-family: monospace; font-size: 10px;
+}
+.ms-fig .lg[data-v-cd57f705] { fill: var(--theme-gray-700); font-size: 10px; dominant-baseline: central;
+}
+.ms-fig .step-arrow[data-v-cd57f705] { fill: none; stroke: var(--theme-gray-500); stroke-width: 2;
+}
+.ms-fig .back[data-v-cd57f705] { fill: var(--theme-gray-50); stroke: var(--theme-gray-500); stroke-width: 1.2;
+}
+.ms-fig .back-t[data-v-cd57f705] { fill: var(--theme-navy); font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.ms-fig .slidev-vclick-target:not(.slidev-vclick-hidden) .pop[data-v-cd57f705],
+.ms-fig .slidev-vclick-target:not(.slidev-vclick-hidden).pop[data-v-cd57f705] { transform-box: fill-box; transform-origin: center; animation: ms-pop-cd57f705 0.5s var(--theme-ease-out, ease-out) 0.2s both;
+}
+@keyframes ms-pop-cd57f705 {
+from { opacity: 0; transform: scale(0.5);
+}
+to { opacity: 1; transform: scale(1);
+}
+}
+.slidev-layout .ms-cap[data-v-cd57f705] { margin: 0.25rem 0 0; color: var(--theme-muted); font-size: var(--theme-font-size-caption);
+}

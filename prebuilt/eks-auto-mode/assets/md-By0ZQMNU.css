@@ -1,0 +1,27 @@
+
+.ii-grid[data-v-b34354fd] { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.6rem 0 1.4rem;
+}
+.ii-card[data-v-b34354fd] { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; padding: 1.7rem 0.8rem; border: 1.5px solid var(--theme-gray-300, #d1d5db); border-radius: 10px; background: #fff; text-align: center;
+}
+.ii-t[data-v-b34354fd] { color: var(--theme-text); font-size: 1.3rem;
+}
+/* カードの中のリンクは赤にせず、下線だけでリンクと分かるようにする */
+.slidev-layout .ii-how a[data-v-b34354fd], .slidev-layout .ii-how a code[data-v-b34354fd] { color: var(--theme-navy);
+}
+.slidev-layout .ii-how[data-v-b34354fd] { margin: 0; font-weight: 700; color: var(--theme-navy); font-size: 1.05rem;
+}
+/* 下の段は、左に気をつけること、右に対応したこと */
+.ii-foot[data-v-b34354fd] { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1rem;
+}
+.ii-box[data-v-b34354fd] { padding: 1.1rem 1.3rem; border-left: 4px solid var(--theme-gray-500); background: var(--theme-gray-50); border-radius: 0 8px 8px 0;
+}
+.ii-box.is-dec[data-v-b34354fd] { border-left-color: var(--theme-red); background: var(--theme-red-50);
+}
+.ii-h[data-v-b34354fd] { display: block; margin-bottom: 0.4rem; color: var(--theme-gray-700); font-size: var(--theme-font-size-caption);
+}
+.ii-box.is-dec .ii-h[data-v-b34354fd] { color: var(--theme-red);
+}
+.slidev-layout .ii-box p[data-v-b34354fd] { margin: 0; font-size: 1rem; line-height: 1.7;
+}
+.slidev-layout .ii-box.is-dec p[data-v-b34354fd] { color: var(--theme-red); font-weight: 700;
+}
