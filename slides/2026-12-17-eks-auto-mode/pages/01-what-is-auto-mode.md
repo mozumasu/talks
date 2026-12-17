@@ -27,6 +27,14 @@ Kubernetes は *Control Plane* と *Data Plane* でできている
 
 </div>
 
+<!--
+まず Kubernetes の全体像です。
+
+Kubernetes は、Control Plane と Data Plane でできています。Control Plane はクラスター全体を管理する側で、Data Plane は Pod が実際に動く Node の側です。
+
+全体像は、前に話した「Kubernetes に爆速で入門したい!」で詳しく説明しています。今日は、この 2 つに分かれていることだけ押さえてください。
+-->
+
 ---
 title: EKS だと何が変わる?
 # 1 クリック目で選択肢を並べ、そのあと 1 クリックごとに 1 つ選んで、図をその構成に切り替える

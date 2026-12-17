@@ -1,0 +1,78 @@
+
+.iso-row[data-v-f7a1fdfa] { display: flex; align-items: center; gap: 1.25rem; margin-top: 0.5rem;
+}
+.isolate-fig[data-v-f7a1fdfa] { display: block; flex: 0 0 56%; max-height: 19rem; color: var(--theme-text);
+}
+.iso-code[data-v-f7a1fdfa] { flex: 1; min-width: 0;
+}
+/* 24 行のコードを図の高さに収める */
+.iso-code[data-v-f7a1fdfa] { --slidev-code-font-size: 0.55rem; --slidev-code-line-height: 1.2;
+}
+.slidev-layout .iso-h[data-v-f7a1fdfa] { margin: 0 0 0.2rem; color: var(--theme-red); font-size: 0.8rem; font-weight: 700;
+}
+.iso-h small[data-v-f7a1fdfa] { margin-left: 0.5em; color: var(--theme-muted); font-size: var(--theme-font-size-caption); font-weight: 400;
+}
+.iso-code .slidev-code-wrapper[data-v-f7a1fdfa] { margin-top: 0 !important;
+}
+.slidev-layout .iso-code-cap[data-v-f7a1fdfa] { margin: 0.4rem 0 0; color: var(--theme-muted); font-size: var(--theme-font-size-caption);
+}
+.isolate-fig .frame[data-v-f7a1fdfa] { fill: none; stroke: currentColor; stroke-width: 2;
+}
+.isolate-fig .frame-label[data-v-f7a1fdfa] { fill: currentColor; font-size: 15px; font-weight: 700;
+}
+.isolate-fig .steps-label[data-v-f7a1fdfa] { fill: var(--theme-navy); font-size: 13px; font-weight: 700; text-anchor: end;
+}
+/* 通信を止める壁。赤の太い点線で囲む。Fargate では当てられないのでグレーにする */
+.isolate-fig rect.wall[data-v-f7a1fdfa] {
+  fill: var(--theme-red-50);
+  stroke: var(--theme-red);
+  stroke-width: 3;
+  stroke-dasharray: 8 5;
+  transition: fill 0.4s var(--theme-ease-out, ease-out), stroke 0.4s var(--theme-ease-out, ease-out);
+}
+.isolate-fig .wall-label[data-v-f7a1fdfa] { fill: var(--theme-red); font-size: 14px; font-weight: 700; text-anchor: middle; transition: fill 0.4s var(--theme-ease-out, ease-out);
+}
+.isolate-fig.is-fg rect.wall[data-v-f7a1fdfa] { fill: var(--theme-gray-50); stroke: var(--theme-gray-500);
+}
+.isolate-fig.is-fg .wall-label[data-v-f7a1fdfa] { fill: var(--theme-gray-500);
+}
+.isolate-fig rect.pod[data-v-f7a1fdfa] { fill: var(--theme-red);
+}
+.isolate-fig rect.pod.is-bad[data-v-f7a1fdfa] { fill: var(--theme-gray-700);
+}
+.isolate-fig rect.pod.is-new[data-v-f7a1fdfa] { fill: #fff; stroke: var(--theme-red); stroke-width: 2.5; stroke-dasharray: 6 4;
+}
+.isolate-fig .pod-label[data-v-f7a1fdfa] { fill: #fff; font-size: 16px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.isolate-fig .pod-label.is-dark[data-v-f7a1fdfa] { fill: var(--theme-red);
+}
+.isolate-fig .line[data-v-f7a1fdfa] { fill: none; stroke: var(--theme-gray-500); stroke-width: 2; stroke-dasharray: 6 4;
+}
+.isolate-fig .cross[data-v-f7a1fdfa] { fill: var(--theme-red); font-size: 22px; font-weight: 700; text-anchor: middle; dominant-baseline: central; transition: opacity 0.4s var(--theme-ease-out, ease-out);
+}
+.isolate-fig.is-fg .cross[data-v-f7a1fdfa] { opacity: 0.25;
+}
+.isolate-fig .note[data-v-f7a1fdfa] { fill: var(--theme-muted); font-size: 14px; text-anchor: middle;
+}
+.isolate-fig .st-fg[data-v-f7a1fdfa],
+.isolate-fig .st-am[data-v-f7a1fdfa] { opacity: 0; transition: opacity 0.4s var(--theme-ease-out, ease-out);
+}
+.isolate-fig.is-fg .st-fg[data-v-f7a1fdfa],
+.isolate-fig.is-am .st-am[data-v-f7a1fdfa] { opacity: 1;
+}
+.isolate-fig rect.badge-fg[data-v-f7a1fdfa] { fill: var(--theme-gray-700);
+}
+.isolate-fig rect.badge-am[data-v-f7a1fdfa] { fill: var(--theme-red);
+}
+.isolate-fig .badge-t[data-v-f7a1fdfa] { fill: #fff; font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+@media (prefers-reduced-motion: reduce) {
+.isolate-fig rect.wall[data-v-f7a1fdfa],
+  .isolate-fig .wall-label[data-v-f7a1fdfa],
+  .isolate-fig .cross[data-v-f7a1fdfa],
+  .isolate-fig .st-fg[data-v-f7a1fdfa],
+  .isolate-fig .st-am[data-v-f7a1fdfa] { transition: none;
+}
+}
+.np-link[data-v-f7a1fdfa] { display: block; margin-top: -0.25rem; font-size: var(--theme-font-size-caption); line-height: 1.5;
+}

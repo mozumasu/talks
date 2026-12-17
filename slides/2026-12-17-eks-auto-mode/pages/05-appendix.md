@@ -755,6 +755,8 @@ Auto Mode では、*Control Plane を上げたあとの作業*がなくなる
   <small><Link to="std-addons">標準のアドオンとは →</Link></small>
 </div>
 
+<Link to="how-solved" class="back-link">← 本編に戻る</Link>
+
 <div class="refs">
 
 参考: [Understand the Kubernetes version lifecycle on EKS](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html) / [Automate cluster infrastructure with EKS Auto Mode](https://docs.aws.amazon.com/eks/latest/userguide/automode.html)
@@ -2642,7 +2644,7 @@ Node に SSH・SSM で入れないのはどちらも同じ。Auto Mode では *N
 
 ---
 title: 証拠の取り方
-# 本編の 2. Node のログ: 事故のときの調べ方 のカードからリンクする
+# 本編の 2. 事故の調査: Node の証拠の取り方 のカードからリンクする
 routeAlias: evidence-howto
 ---
 

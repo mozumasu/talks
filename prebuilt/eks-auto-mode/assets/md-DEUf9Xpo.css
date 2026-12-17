@@ -1,0 +1,46 @@
+
+.todo-fig[data-v-725b3094] { display: block; width: 100%; max-height: 20rem; margin-top: 0.25rem; color: var(--theme-text);
+}
+/* 点線の箱は AWS 側 */
+.todo-fig rect.aws[data-v-725b3094] { fill: #fff; stroke: var(--theme-navy); stroke-width: 1.5; stroke-dasharray: 5 3;
+}
+.todo-fig rect.vpc[data-v-725b3094] { fill: var(--theme-gray-50); stroke: var(--theme-gray-300, #d1d5db); stroke-width: 1.5;
+}
+.todo-fig rect.node[data-v-725b3094] { fill: #fff; stroke: var(--theme-navy); stroke-width: 1.5;
+}
+.todo-fig rect.pod[data-v-725b3094] { fill: var(--theme-red);
+}
+.todo-fig rect.ds[data-v-725b3094] { fill: var(--theme-gray-50); stroke: var(--theme-gray-500);
+}
+.todo-fig rect.np[data-v-725b3094] { fill: var(--theme-red-50); stroke: var(--theme-red); stroke-width: 1.5;
+}
+.todo-fig rect.sg[data-v-725b3094] { fill: none; stroke: var(--theme-red); stroke-width: 1.5; stroke-dasharray: 6 4;
+}
+.todo-fig .box-t[data-v-725b3094] { fill: var(--theme-navy); font-size: 12px; font-weight: 700; dominant-baseline: central;
+}
+.todo-fig .aws-t[data-v-725b3094] { fill: var(--theme-navy); font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.todo-fig .np-t[data-v-725b3094] { fill: var(--theme-red); font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.todo-fig .pod-t[data-v-725b3094] { fill: #fff; font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.todo-fig .ds-t[data-v-725b3094] { fill: var(--theme-gray-700); font-size: 11px; text-anchor: middle; dominant-baseline: central;
+}
+.todo-fig .flow[data-v-725b3094] { fill: none; stroke: var(--theme-gray-500); stroke-width: 1.5;
+}
+.todo-fig .arrow-head[data-v-725b3094] { fill: var(--theme-gray-500);
+}
+.todo-fig .lead[data-v-725b3094] { stroke: var(--theme-red); stroke-width: 1.2; stroke-dasharray: 3 2;
+}
+.todo-fig .wall[data-v-725b3094] { stroke: var(--theme-red); stroke-width: 3;
+}
+.todo-fig circle.mk[data-v-725b3094] { fill: var(--theme-red);
+}
+.todo-fig .mk-n[data-v-725b3094] { fill: #fff; font-size: 10px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.todo-fig .mk-l[data-v-725b3094] { fill: var(--theme-red); font-size: 12px; font-weight: 700; dominant-baseline: central;
+}
+.todo-fig .mk-d[data-v-725b3094] { fill: var(--theme-gray-700); font-size: 10px; dominant-baseline: central;
+}
+.todo-cap[data-v-725b3094] { margin: 0.25rem 0 0; font-size: 0.7rem; color: var(--theme-muted);
+}
