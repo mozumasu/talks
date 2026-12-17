@@ -158,7 +158,7 @@ transition: view-transition
 ---
 title: Auto Mode でどう解決したか
 routeAlias: how-solved
-# 解決を 1 行ずつクリックで出し、最後に Auto Mode を選んだ理由を出す
+# 解決を 1 行ずつクリックで出し、最後に Auto Mode だから得られるものを札で示す
 clicks: 5
 ---
 
@@ -166,7 +166,7 @@ clicks: 5
   <span class="how-h">移行前の課題 (Fargate)</span><span /><span class="how-h is-red">Auto Mode での解決と具体例</span>
   <template v-for="(r, i) in [
       { p: 'スケールアウトが遅い', pb: 'Pod を増やすたびに<br>VM の用意から始まる', s: 'Node に空きがあれば、VM を待たずに起動', e: 'Pod の起動 69 秒 → 空きあり 13 秒 / 空きなし 67 秒' },
-      { p: 'パフォーマンスが安定しない', pb: 'インスタンスファミリーを選べず、<br>当たる CPU で性能が揺れる', s: 'NodePool でインスタンスの系列と世代を絞る', e: 'C・M・R 系の第 5 世代以上に絞った。さらに絞るかは stg で測って決める' },
+      { p: 'パフォーマンスが安定しない', pb: 'インスタンスファミリーを選べず、<br>当たる CPU で性能が揺れる', s: 'NodePool でインスタンスの系列と世代を絞る', e: 'C・M・R 系の第 5 世代以上に絞った' },
       { p: '設定の制約が多い', pb: 'プロファイル・ログ・監視が<br>Fargate 専用の作りになる', s: 'Kubernetes の標準のやり方に戻れる', e: 'プロファイル不要。ログも監視も DaemonSet で入れる' },
       { p: 'バージョンアップの手間', pb: 'アドオンを上げたうえで、<br>全部の Pod を作り直す', s: 'Node と標準のアドオンは AWS が入れ替える', e: '自分で上げるのは Control Plane と自前のアドオン' },
     ]" :key="r.p">
@@ -176,14 +176,16 @@ clicks: 5
       <div><b class="issue-t">{{ r.p }}</b><p class="issue-b" v-html="r.pb" /></div>
     </div>
     <span v-click="i + 1" class="how-arrow">→</span>
-    <div v-click="i + 1" class="sol">
-      <b class="sol-t">{{ r.s }}</b>
-      <p class="sol-e"><span class="ex">例</span>{{ r.e }}</p>
+    <div v-click="i + 1" class="sol" :class="{ 'is-node': $clicks >= 5 && i < 3, 'is-key': $clicks >= 5 && i === 3 }">
+      <div class="sol-main">
+        <b class="sol-t">{{ r.s }}</b>
+        <p class="sol-e"><span class="ex">例</span>{{ r.e }}</p>
+      </div>
+      <span v-if="$clicks >= 5" class="sol-tag">{{ i < 3 ? 'Node に戻せば得られる' : 'Auto Mode だから得られる' }}</span>
     </div>
   </template>
 </div>
 
-<p v-click="5" class="how-why">①〜③ は Node に戻せば得られる。Auto Mode を選んだのは、<em>Node と Karpenter の運用を AWS に任せたまま</em>それができるから</p>
 
 <small class="how-note">くわしく: <Link to="daemonset-vs-sidecar">監視の置き方 →</Link> / <Link to="version-up">バージョンアップ →</Link></small>
 
@@ -197,17 +199,36 @@ clicks: 5
 .issue-t { display: block; color: var(--theme-red); font-size: 0.8rem; line-height: 1.4; }
 .slidev-layout .issue-b { margin: 0.1rem 0 0; font-size: 0.66rem; line-height: 1.45; }
 .how-arrow { color: var(--theme-red); font-size: 1.3rem; font-weight: 700; text-align: center; }
-.sol { box-sizing: border-box; height: 4.25rem; padding: 0.55rem 0.9rem; border: 1.5px solid var(--theme-red); border-radius: 8px; background: var(--theme-red-50); display: flex; flex-direction: column; justify-content: center; }
+.sol { box-sizing: border-box; height: 4.25rem; padding: 0.55rem 0.9rem; border: 1.5px solid var(--theme-red); border-radius: 8px; background: var(--theme-red-50); display: flex; align-items: center; gap: 0.75rem; }
+.sol-main { flex: 1; min-width: 0; }
+/* 最後のクリックで、Node に戻せば得られる 3 つを薄くし、Auto Mode だから得られる 1 つを濃くする */
+.sol.is-node { border-color: var(--theme-gray-300); background: #fff; }
+.sol.is-node .sol-t { color: var(--theme-navy); }
+.sol.is-key { border-width: 3px; }
+.sol-tag { flex: none; padding: 0.15rem 0.6rem; border-radius: 999px; border: 1px solid var(--theme-gray-500); color: var(--theme-gray-700); font-size: 0.62rem; font-weight: 700; white-space: nowrap; animation: how-in 0.4s var(--theme-ease-out, ease-out) both; }
+.sol.is-key .sol-tag { border-color: var(--theme-red); background: var(--theme-red); color: #fff; font-size: 0.72rem; }
 .sol-t { color: var(--theme-red); font-size: 0.85rem; line-height: 1.4; }
 .slidev-layout .sol-e { margin: 0.2rem 0 0; font-size: 0.72rem; line-height: 1.4; }
 .sol-e .ex { margin-right: 0.6rem; color: var(--theme-gray-700); font-weight: 700; }
 .how-arrow.slidev-vclick-target:not(.slidev-vclick-hidden),
 .sol.slidev-vclick-target:not(.slidev-vclick-hidden) { animation: how-in 0.4s var(--theme-ease-out, ease-out) both; }
 @keyframes how-in { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
-.slidev-layout .how-why { margin: 0.45rem 0 0; font-size: 0.8rem; line-height: 1.5; }
-.how-why.slidev-vclick-target:not(.slidev-vclick-hidden) { animation: how-in 0.4s var(--theme-ease-out, ease-out) both; }
 .how-note { display: block; margin-top: 0.25rem; text-align: right; color: var(--theme-muted); font-size: var(--theme-font-size-caption); }
 </style>
+
+<!--
+この 4 つの課題が、Auto Mode でどうなったかを見ます。
+
+[click] 1 つ目のスケールアウトです。Node に空きがあれば、VM を待たずに Pod が起動します。Pod の起動は 69 秒から、空きがあるときは 13 秒になりました。空きがないときは 67 秒で、Fargate とほぼ同じです。
+
+[click] 2 つ目のパフォーマンスです。NodePool で、インスタンスの系列と世代を絞れます。
+
+[click] 3 つ目の設定の制約です。Kubernetes の標準のやり方に戻れます。プロファイルは要らなくなり、ログも監視も DaemonSet で入れられます。
+
+[click] 4 つ目のバージョンアップです。Node と標準のアドオンは、AWS が入れ替えてくれます。自分で上げるのは、Control Plane と自分で入れたアドオンだけです。
+
+[click] この 4 つのうち、1 つ目から 3 つ目は、Node に戻せば得られるものです。Karpenter を自分で入れても得られます。4 つ目は Auto Mode だから得られます。Node と Karpenter の運用を AWS に任せたまま、Node の良さも手に入るのが、Auto Mode を選んだ理由です。
+-->
 
 ---
 title: セキュリティの要件
@@ -256,6 +277,7 @@ clicks: 2
 </svg>
 
 <div v-click="2" class="iso-code">
+<p class="iso-h">隔離用のポリシー <small>前もってクラスターに apply しておくマニフェスト</small></p>
 
 ```yaml
 apiVersion: networking.k8s.aws/v1alpha1
@@ -301,6 +323,9 @@ spec:
 .iso-code { flex: 1; min-width: 0; }
 /* 24 行のコードを図の高さに収める */
 .iso-code { --slidev-code-font-size: 0.55rem; --slidev-code-line-height: 1.2; }
+.slidev-layout .iso-h { margin: 0 0 0.2rem; color: var(--theme-red); font-size: 0.8rem; font-weight: 700; }
+.iso-h small { margin-left: 0.5em; color: var(--theme-muted); font-size: var(--theme-font-size-caption); font-weight: 400; }
+.iso-code .slidev-code-wrapper { margin-top: 0 !important; }
 .slidev-layout .iso-code-cap { margin: 0.4rem 0 0; color: var(--theme-muted); font-size: var(--theme-font-size-caption); }
 .isolate-fig .frame { fill: none; stroke: currentColor; stroke-width: 2; }
 .isolate-fig .frame-label { fill: currentColor; font-size: 15px; font-weight: 700; }
@@ -344,6 +369,18 @@ spec:
 .np-link { display: block; margin-top: -0.25rem; font-size: var(--theme-font-size-caption); line-height: 1.5; }
 </style>
 
+<!--
+移行の理由は、もう 1 つあります。セキュリティの要件です。
+
+顧客のセキュリティチェックで、不正アクセスされた Pod を隔離できることを求められました。AWS が勧める手順は、怪しい Pod を消さずに NetworkPolicy で通信を全部止め、代わりの Pod を新しく作る、というものです。
+
+[click] ところが、Fargate では NetworkPolicy を使えません。
+
+[click] Auto Mode なら使えます。右が隔離用のポリシーです。前もってクラスターに置いておき、事故のときは Pod に quarantine=true のラベルを付けるだけで、その Pod の通信を全部止められます。
+
+Auto Mode の Node は、セキュリティグループの付け替えも termination protection もできません。dev で試して、どちらも拒否されました。そのため、隔離は NetworkPolicy で行います。
+-->
+
 ---
 layout: section
 title: '03'
@@ -360,7 +397,7 @@ routeAlias: migration-todo
 
 *Node が見える構成*になり、新しく決めることが出てくる
 
-<svg class="todo-fig" viewBox="0 0 760 326" role="img" aria-label="Auto Mode のクラスターの図に、新しく決めることを問いの形で番号で置いている。1 入れ替わり (Fargate より頻繁に Node が入れ替わる。止まらないようにするには)、2 Node のログ (Fargate では取れなかった Node のログと証拠をどう取るか)、3 requests / limits (Node に Pod を詰める。今の値のままで足りるか)、4 Pod の置き場所 (NodePool をどう分けるか)、5 IP の消費 (Fargate より前もって確保する IP が多い。サブネットの IP は足りるか)、6 Pod の分離 (同じ Node の Pod をどう分けるか)、7 Pod の認証 (Auto Mode で使える Pod Identity を利用するか)、8 ログ・監視 (Fargate 用の作りをどう移すか)、9 ALB (LB Controller は自前か組み込みか)。">
+<svg class="todo-fig" viewBox="0 0 760 326" role="img" aria-label="Auto Mode のクラスターの図に、新しく決めることを問いの形で番号で置いている。1 入れ替わり (Fargate より頻繁に Node が入れ替わる。止まらないようにするには)、2 事故の調査 (Fargate では取れなかった Node の証拠をどう取るか)、3 requests / limits (Node に Pod を詰める。今の値のままで足りるか)、4 Pod の置き場所 (NodePool をどう分けるか)、5 IP の消費 (Fargate より前もって確保する IP が多い。サブネットの IP は足りるか)、6 Pod の分離 (同じ Node の Pod をどう分けるか)、7 Pod の認証 (Auto Mode で使える Pod Identity を利用するか)、8 ログ・監視 (Fargate 用の作りをどう移すか)、9 ALB (LB Controller は自前か組み込みか)。">
   <defs>
     <marker id="todo-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0,0 L10,5 L0,10 z" class="arrow-head" />
@@ -409,9 +446,9 @@ routeAlias: migration-todo
       <line class="lead" x1="596" y1="172" x2="631" y2="172" />
       <circle class="mk" cx="640" cy="172" r="9" />
       <text class="mk-n" x="640" y="172">2</text>
-      <text class="mk-l" x="654" y="172">Node のログ</text>
+      <text class="mk-l" x="654" y="172">事故の調査</text>
       <text class="mk-d" x="631" y="190">Fargate では取れなかった</text>
-      <text class="mk-d" x="631" y="204">Node のログと証拠をどう取る?</text>
+      <text class="mk-d" x="631" y="204">Node の証拠をどう取る?</text>
     </g>
   </g>
   <!-- 3〜6: 置き場所と通信。1 つずつ出す -->
@@ -481,7 +518,7 @@ routeAlias: migration-todo
 </svg>
 
 
-<p class="todo-cap">2 の違い: <Link to="node-logs">取れるログ</Link> / 4 の分け方: <Link to="nodepool">NodePool</Link> / 6 の Pod の守り方: <Link to="pod-security">Pod Security Admission</Link> / 7 の比べ方: <Link to="pod-auth">IRSA と Pod Identity</Link></p>
+<p class="todo-cap">2 で取れるもの: <Link to="node-logs">Fargate との違い</Link> / 4 の分け方: <Link to="nodepool">NodePool</Link> / 6 の Pod の守り方: <Link to="pod-security">Pod Security Admission</Link> / 7 の比べ方: <Link to="pod-auth">IRSA と Pod Identity</Link></p>
 
 <style>
 .todo-fig { display: block; width: 100%; max-height: 20rem; margin-top: 0.25rem; color: var(--theme-text); }
@@ -510,6 +547,28 @@ routeAlias: migration-todo
 .todo-cap { margin: 0.25rem 0 0; font-size: 0.7rem; color: var(--theme-muted); }
 </style>
 
+<!--
+ここからは、移行にあたり決めたことです。
+
+Fargate では Node が見えませんでした。Auto Mode では Node が見える構成になるので、新しく決めることが出てきます。全部で 9 つあります。
+
+[click] 1 つ目は入れ替わりです。Fargate より頻繁に Node が入れ替わるので、止まらないようにする必要があります。2 つ目は事故の調査です。Fargate では取れなかった Node の証拠を、どう取るかです。
+
+[click] 3 つ目は requests と limits です。Node に Pod を詰めるので、今の値のままで足りるかを見直します。
+
+[click] 4 つ目は Pod の置き場所です。NodePool をどう分けるかです。
+
+[click] 5 つ目は IP の消費です。Fargate より前もって確保する IP が多いので、足りるかを確かめます。
+
+[click] 6 つ目は Pod の分離です。同じ Node に載る Pod を、どう分けるかです。
+
+[click] 7 つ目は Pod の認証です。Auto Mode で使える Pod Identity を使うかどうかです。
+
+[click] 8 つ目はログと監視です。Fargate 用の作りを、どう移すかです。
+
+[click] 9 つ目は ALB です。LB Controller を自前のまま使うか、組み込みに移すかです。
+-->
+
 ---
 title: それぞれどう決めたか
 routeAlias: todo-decisions
@@ -521,7 +580,7 @@ routeAlias: todo-decisions
   <template v-for="g in [
       { h: 'Node のまわり', rows: [
         { n: 1, t: '入れ替わり', d: 'レプリカ 2 つ以上は PDB で 1 つずつ。1 つしか動かせない定期実行の Pod は do-not-disrupt', to: 'node-replace', l: '次で話す' },
-        { n: 2, t: 'Node のログ', d: '事故のときは NodeDiagnostic などで証拠を取る。普段のログは Fluent Bit の DaemonSet で集める', to: 'incident-investigation', l: '調べ方' },
+        { n: 2, t: '事故の調査', d: 'Node の証拠を NodeDiagnostic などで取る。調査用のイメージと S3 を先に用意する', to: 'incident-investigation', l: '調べ方' },
       ] },
       { h: '置き場所と通信', rows: [
         { n: 3, t: 'requests / limits', d: '実測で決め直す。メモリは requests = limits、CPU は limits を外す', to: 'requests-limits', l: '決め方' },
@@ -558,6 +617,12 @@ routeAlias: todo-decisions
 .dec-l { font-size: 0.65rem; white-space: nowrap; }
 </style>
 
+<!--
+9 つをどう決めたかの一覧です。ここでは全部は読みません。このあと、1 つずつ話します。
+
+大きく 3 つに分かれます。Node のまわり、置き場所と通信、Pod のまわりです。
+-->
+
 ---
 title: "1. 入れ替わり: 課題"
 # Appendix の drain とは から戻ってくる
@@ -581,14 +646,16 @@ Fargate では OS のパッチのときだけだった<br>Auto Mode は Node を
   <rect class="bar is-new" x="450" y="123" width="300" height="22" rx="4" />
   <text class="gap-label" x="400" y="176">動く Pod が 0 個</text>
 
-  <text class="row-label" x="0" y="222">Node の入れ替え</text>
-  <text class="row-sub" x="0" y="242">レプリカ 2 + PDB</text>
-  <rect class="bar is-old" x="200" y="200" width="150" height="22" rx="4" />
-  <rect class="bar is-start" x="350" y="200" width="100" height="22" rx="4" />
-  <rect class="bar is-new" x="450" y="200" width="300" height="22" rx="4" />
-  <rect class="bar is-old" x="200" y="228" width="280" height="22" rx="4" />
-  <rect class="bar is-start" x="480" y="228" width="100" height="22" rx="4" />
-  <rect class="bar is-new" x="580" y="228" width="170" height="22" rx="4" />
+  <g v-click class="evict-in">
+    <text class="row-label" x="0" y="222">Node の入れ替え</text>
+    <text class="row-sub" x="0" y="242">レプリカ 2 + PDB</text>
+    <rect class="bar is-old" x="200" y="200" width="150" height="22" rx="4" />
+    <rect class="bar is-start" x="350" y="200" width="100" height="22" rx="4" />
+    <rect class="bar is-new" x="450" y="200" width="300" height="22" rx="4" />
+    <rect class="bar is-old" x="200" y="228" width="280" height="22" rx="4" />
+    <rect class="bar is-start" x="480" y="228" width="100" height="22" rx="4" />
+    <rect class="bar is-new" x="580" y="228" width="170" height="22" rx="4" />
+  </g>
 
   <line class="axis" x1="200" y1="276" x2="750" y2="276" />
   <text class="axis-label" x="750" y="300">時間 →</text>
@@ -614,6 +681,8 @@ Fargate では OS のパッチのときだけだった<br>Auto Mode は Node を
 .evict-fig .row-sub { fill: var(--theme-muted); font-size: 13px; }
 .evict-fig .bar.is-old { fill: var(--theme-gray-700); }
 .evict-fig .bar.is-new { fill: var(--theme-red); }
+.evict-fig .evict-in.slidev-vclick-target:not(.slidev-vclick-hidden) { animation: evict-in 0.4s ease-out both; }
+@keyframes evict-in { from { opacity: 0; } to { opacity: 1; } }
 /* 起動中はまだリクエストを受けられないので、点線の枠だけにする */
 .evict-fig .bar.is-start { fill: #fff; stroke: var(--theme-red); stroke-width: 2; stroke-dasharray: 5 3; }
 .evict-fig .gap { fill: var(--theme-red-50); stroke: var(--theme-red); stroke-width: 2; stroke-dasharray: 6 4; }
@@ -624,6 +693,17 @@ Fargate では OS のパッチのときだけだった<br>Auto Mode は Node を
 .evict-fig .lg-t.is-start { fill: var(--theme-red); }
 </style>
 
+<!--
+1 つ目は入れ替わりです。
+
+Fargate で Pod が作り直されるのは、OS のパッチのときだけでした。Auto Mode は、Node を最長 21 日で入れ替えます。そのたびに、上に載っている Pod も作り直されます。
+
+図の上の段はデプロイです。デプロイは、新しい Pod を作ってから古い Pod を消すので、止まりません。
+
+真ん中の段は Node の入れ替えです。こちらは順番が逆で、古い Pod を消してから新しい Pod を作ります。レプリカが 1 つだと、動いている Pod が 0 個の時間ができます。
+
+[click] レプリカを 2 つにして PDB を付けると、1 つずつ入れ替わります。常に 1 つは動いているので、止まりません。
+-->
 
 ---
 title: "1. 入れ替わり: 対応したこと"
@@ -671,7 +751,7 @@ metadata:
 ```
 
 </div>
-<div v-click class="ctv-asis"><b>レプリカ 1 つで、遅れてよい → そのまま</b><span>一部の非同期ジョブ</span></div>
+<div v-click class="ctv-asis"><b>レプリカ 1 つで、遅れてよい → そのまま</b><span>一部の非同期ジョブ (キューに残る)</span></div>
 
 </div>
 </div>
@@ -704,7 +784,7 @@ A. はい、可能性はあります。Node の入れ替えで Pod が作り直�
 -->
 
 ---
-title: "2. Node のログ: 事故のときの調べ方"
+title: "2. 事故の調査: Node の証拠の取り方"
 # セキュリティの要件と、それぞれどう決めたか の 2 からリンクする。Appendix の 証拠の取り方 から戻ってくる
 routeAlias: incident-investigation
 ---
@@ -715,22 +795,29 @@ Fargate では取れなかった <em>Node の証拠が取れる</em><br>ただ�
   <div class="ii-card">
     <b class="ii-t">Node のログ</b>
     <p class="ii-how"><Link to="evidence-howto">NodeDiagnostic</Link></p>
+    <p class="ii-r">約 10 秒。kubelet・iptables など 94 ファイル</p>
   </div>
   <div class="ii-card">
     <b class="ii-t">ディスク</b>
     <p class="ii-how"><Link to="evidence-howto">EBS のスナップショット</Link></p>
+    <p class="ii-r">root と data の 2 つのボリュームとも取れた</p>
   </div>
   <div class="ii-card">
     <b class="ii-t">メモリ</b>
     <p class="ii-how"><Link to="evidence-howto"><code>kubectl debug node</code></Link> + <a href="https://github.com/microsoft/avml" target="_blank">AVML</a></p>
+    <p class="ii-r">メモリ 4 GB の Node で 16 秒</p>
   </div>
 </div>
 
-- Node は最長 21 日で消える。証拠は残っているうちに早めに取る
-- SG の付け替えと termination protection は使えない (EC2 の設定を直接変えられない)
-
-<div class="rp-dec is-only ii-dec">
-  <div class="rp-c is-dec"><span>調査用のイメージと、証拠を置く S3 を用意する<br>普段の Node のログは、Pod と同じ DaemonSet で集める</span></div>
+<div class="ii-foot">
+  <div class="ii-box">
+    <b class="ii-h">気をつけること</b>
+    <p>Node は<em>最長 21 日で消える</em><br>証拠は残っているうちに早めに取る</p>
+  </div>
+  <div class="ii-box is-dec">
+    <b class="ii-h">対応したこと</b>
+    <p>調査用のイメージと、証拠を置く S3 を用意する<br>普段の Node のログは、Pod と同じ DaemonSet で集める</p>
+  </div>
 </div>
 
 <div class="refs">
@@ -741,21 +828,25 @@ Fargate では取れなかった <em>Node の証拠が取れる</em><br>ただ�
 
 
 <style>
-.ii-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; width: 84%; margin: 1.4rem auto 1rem; }
-.ii-card { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 1rem 0.8rem; border: 1.5px solid var(--theme-gray-300, #d1d5db); border-radius: 10px; text-align: center; }
+.ii-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.2rem 0 1rem; }
+.ii-card { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; padding: 1rem 0.8rem; border: 1.5px solid var(--theme-gray-300, #d1d5db); border-radius: 10px; background: #fff; text-align: center; }
 .ii-t { color: var(--theme-text); font-size: 1.05rem; }
 /* カードの中のリンクは赤にせず、下線だけでリンクと分かるようにする */
 .slidev-layout .ii-how a, .slidev-layout .ii-how a code { color: var(--theme-navy); }
 .slidev-layout .ii-how { margin: 0; font-weight: 700; color: var(--theme-navy); font-size: 0.85rem; }
-/* 箇条書きを、カードと箱の幅にそろえる */
-.slidev-layout .ii-grid + ul { width: 84%; margin: 0 auto; }
-.slidev-layout .ii-grid + ul li { font-size: var(--theme-font-size-body); }
-.rp-dec.is-only.ii-dec { width: 84%; margin-top: 1.4rem; }
-.rp-dec.is-only.ii-dec .rp-c { font-size: var(--theme-font-size-body); padding: 0.7rem 1.2rem; }
+.slidev-layout .ii-r { margin: 0; color: var(--theme-muted); font-size: var(--theme-font-size-caption); line-height: 1.5; }
+/* 下の段は、左に気をつけること、右に対応したこと */
+.ii-foot { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1rem; }
+.ii-box { padding: 0.7rem 1rem; border-left: 4px solid var(--theme-gray-500); background: var(--theme-gray-50); border-radius: 0 8px 8px 0; }
+.ii-box.is-dec { border-left-color: var(--theme-red); background: var(--theme-red-50); }
+.ii-h { display: block; margin-bottom: 0.2rem; color: var(--theme-gray-700); font-size: var(--theme-font-size-caption); }
+.ii-box.is-dec .ii-h { color: var(--theme-red); }
+.slidev-layout .ii-box p { margin: 0; font-size: 0.9rem; line-height: 1.6; }
+.slidev-layout .ii-box.is-dec p { color: var(--theme-red); font-weight: 700; }
 </style>
 
 <!--
-2 つ目は Node のログです。
+2 つ目は事故の調査です。
 
 Fargate では Node に触れなかったので、事故のときに Node の証拠は取れませんでした。Auto Mode では取れます。ただし Node に SSH では入れないので、Auto Mode が用意している手段を使います。ログは NodeDiagnostic、ディスクは EBS のスナップショット、メモリは kubectl debug node です。
 
@@ -781,7 +872,7 @@ routeAlias: requests-limits
 
 Node に Pod を詰めるので、*requests がそのまま Pod の置き場所を決める*
 
-<svg class="req-fig" viewBox="0 0 760 220" role="img" aria-label="Fargate では Pod ごとに VM が立ち、requests は VM の大きさに切り上げられるので、requests が小さくても困らなかった。DaemonSet も載らない。Auto Mode では 1 つの Node に Pod を詰め、DaemonSet が Node ごとに載る。2 vCPU の Node では約 0.65 vCPU を DaemonSet が使う。New Relic の実測で決め直した値は 3 つ。メモリは prod のピークに 1 割を足し、requests と limits を同じにする。CPU は requests をふだんの使用量にし、limits は外す。NodePool の上限は、requests の合計に DaemonSet と Node の数の積を足す。">
+<svg class="req-fig" viewBox="0 0 760 220" role="img" aria-label="Fargate では Pod ごとに VM が立ち、requests は VM の大きさに切り上げられるので、requests が小さくても困らなかった。DaemonSet も載らない。Auto Mode では 1 つの Node に Pod を詰め、DaemonSet が Node ごとに載る。2 vCPU の Node では約 0.65 vCPU を DaemonSet が使う。実測で決め直した値は 3 つ。メモリは prod のピークに 1 割を足し、requests と limits を同じにする。CPU は requests をふだんの使用量にし、limits は外す。NodePool の上限は、requests の合計に DaemonSet と Node の数の積を足す。">
   <defs>
     <marker id="req-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0,0 L10,5 L0,10 z" class="arrow-head" />
@@ -807,10 +898,10 @@ Node に Pod を詰めるので、*requests がそのまま Pod の置き場所�
   <rect class="pod" x="573" y="48" width="70" height="26" rx="4" />
   <rect class="pod" x="647" y="48" width="30" height="26" rx="4" />
   <rect class="pod" x="681" y="48" width="58" height="26" rx="4" />
-  <text class="note start" x="400" y="100">Pod を詰める。DaemonSet が Node ごとに約 3 分の 1 を使う</text>
+  <text class="note start" x="400" y="100">dev で検証すると、DaemonSet だけで Node の約 3 分の 1 を使った</text>
   <!-- 決め直した値 -->
   <g>
-    <text class="row-h" x="6" y="134">New Relic の実測で決め直した</text>
+    <text class="row-h" x="6" y="134">実測で決め直した</text>
     <rect class="fixed" x="6" y="148" width="240" height="68" rx="8" />
     <text class="fixed-title" x="126" y="168">メモリ</text>
     <text class="note" x="126" y="188">prod のピーク ＋1 割</text>
@@ -828,12 +919,11 @@ Node に Pod を詰めるので、*requests がそのまま Pod の置き場所�
 
 <div class="req-done">
   <p>Fargate のときの小さい requests のままだと、Node に詰めすぎるか、<em>NodePool の上限に当たって Pending になる</em></p>
-  <p>dev で stg と同じ値を置いて確かめ、<em>移行の前に全部のアプリの値を決め直した</em></p>
 </div>
 
 <div class="refs">
 
-参考: [Understand Fargate Pod configuration details](https://docs.aws.amazon.com/eks/latest/userguide/fargate-pod-configuration.html) / [Resource Management for Pods and Containers](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)
+参考: [Understand Fargate Pod configuration details](https://docs.aws.amazon.com/eks/latest/userguide/fargate-pod-configuration.html) / [Resource Management for Pods and Containers](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) / [Pod のメモリについては requests = limits にしろって偉い人が言ってました](https://zenn.dev/ntk221/articles/7ee645d6176432)
 
 </div>
 
@@ -978,6 +1068,18 @@ routeAlias: nodepool
 .np-fig .arrow-head { fill: var(--theme-gray-500); }
 </style>
 
+<!--
+4 つ目は Pod の置き場所です。
+
+Auto Mode では、NodePool と NodeClass の 2 つで、どんな Node を作るかを決めます。NodePool は「どんな Node を作ってよいか」です。インスタンスの種類や世代、オンデマンドか Spot か、を書きます。NodeClass は「AWS のどこにどう作るか」です。サブネットやセキュリティグループ、Node の IAM ロールを書きます。
+
+置き場所のない Pod が出ると、Auto Mode はこの 2 つの条件に合う EC2 を 1 台注文し、Node として参加させて、Pod を置きます。
+
+Fargate では、プロファイルで行き先を選び、Pod ごとに VM が立っていました。Auto Mode では、NodePool の条件に合う EC2 に Pod を詰めます。
+
+NodePool は、汎用と重いバッチの 2 つに分けました。
+-->
+
 ---
 title: "4. Pod の置き場所: 実際の NodePool"
 routeAlias: nodepool-yaml
@@ -1051,6 +1153,14 @@ spec:
 .slidev-layout .ctv-h { margin: 0 0 0.3rem; color: var(--theme-red); font-size: 0.85rem; font-weight: 700; }
 .slidev-layout .ctv-n { margin: 0.4rem 0 0; font-size: 0.78rem; line-height: 1.5; }
 </style>
+
+<!--
+実際の NodePool です。
+
+左が汎用です。組み込みの general-purpose との違いを色で示しています。limits で、Node の合計の上限を決めました。Pod の設定を間違えても、ここまでしか増えません。dev と stg では、Spot も使うようにしています。
+
+右が重いバッチです。taint を付けて、重いバッチの Pod だけが載るようにしました。Spot は通知から 2 分で回収されるので、長いジョブは途中で切られてしまいます。そのため、こちらはオンデマンドだけにしています。consolidation も、空いた Node だけを止める設定にしました。
+-->
 
 ---
 title: "5. IP の消費"
@@ -1160,6 +1270,16 @@ Auto Mode では、*Pod の数より多く* VPC の IP を使う
 .slidev-layout .ip-fig + ul li { font-size: var(--theme-font-size-body); }
 .slidev-layout .ip-done { width: 88%; margin: 1rem auto 0; }
 </style>
+
+<!--
+5 つ目は IP の消費です。
+
+Auto Mode では、Pod の数より多く VPC の IP を使います。同じ 3 つの Pod を置いた場合、Fargate は Pod ごとに 1 つで、3 個です。Auto Mode は、Node の IP が 1 つと、16 個のまとまりを先に取るので、少なくとも 17 個になります。
+
+まとめて取るのは、Pod を速く起動して、1 台に多く載せるためです。Pod が 16 個を超えると、次の 16 個を取ります。
+
+移行の前にサブネットを見積もり、今のサブネットに収まることを確かめました。
+-->
 
 ---
 title: "6. Pod の分離: Pod Security Admission とは"
@@ -1516,7 +1636,7 @@ value: 900000 # [!code ++]
 
 <div class="lds-done">
   <p>Node が埋まっていると DaemonSet の Pod は入れない。<em>アプリより高い優先度</em>にして、アプリの Pod をどかして入る</p>
-  <p>送り先は<em>今と同じロググループ</em>。New Relic への転送とアラートをそのまま使える</p>
+  <p>ログは <em>Fargate のときと同じ CloudWatch Logs</em> へ送る。自前で用意した New Relic への転送の仕組みを、そのまま使うため</p>
 </div>
 
 <div class="refs">
@@ -1545,7 +1665,7 @@ Fargate では、組み込みの Fluent Bit が Pod のログを送ってくれ�
 
 1 つ目は優先度です。Auto Mode は、DaemonSet の Pod のためには Node を足しません。Node がアプリの Pod で埋まると、Fluent Bit が入れず、その Node のログが取れなくなります。そこで PriorityClass を作り、アプリより高い優先度を付けました。こうすると、スケジューラーがアプリの Pod を 1 つ別の Node へどかして、空いた場所に Fluent Bit を入れます。
 
-2 つ目は送り先です。Fargate のときと同じロググループに送っています。New Relic への転送とアラートを、設定を変えずにそのまま使うためです。
+2 つ目は送り先です。Fargate のときと同じ CloudWatch Logs のロググループに送っています。CloudWatch Logs から New Relic へ転送する仕組みを自前で用意しているので、それをそのまま使うためです。アラートも変えずに済みます。
 -->
 ---
 title: "9. ALB: 新しい ALB を作り、DNS で切り替える"
@@ -1668,7 +1788,7 @@ spec: # [!code ++]
 
 </div>
 <div>
-<p class="albc-h">Ingress <small>今の Ingress を写して、違うところだけ変える</small></p>
+<p class="albc-h">新しい Ingress を足す <small>赤と緑は、今の Ingress との違い。今の Ingress は消さない</small></p>
 
 ```yaml
 kind: Ingress

@@ -25,6 +25,10 @@ taglineNote: "2026.12.17\n@Abema Towers"
 
 そうだ、<br>*EKS*を*Auto Mode*に<br>移行しよう!
 
+<!--
+本日は「そうだ、EKS を Auto Mode に移行しよう!」という題でお話しします。Fargate で動かしていた EKS を Auto Mode に移した話です。
+-->
+
 ---
 layout: profile
 title: 自己紹介
@@ -48,10 +52,22 @@ qr: https://talks.mozumasu.com/eks-auto-mode/
 .slidev-layout .tama figcaption { font-size: 1.25rem; font-weight: 700; color: var(--theme-text); }
 </style>
 
+<!--
+mozumasu です。PartnerProp で SRE をしています。
+
+キーボードにタマザラシを住まわせています。
+-->
+
 ---
 layout: toc
 title: 今日話すこと
 ---
+
+<!--
+今日は 4 つの順に話します。
+
+まず EKS Auto Mode とは何かを見ます。次に、なぜ Fargate から移行したのかを話します。そのあと、移行にあたり決めたことを 9 つ紹介し、最後に移行の進め方を話します。
+-->
 
 ---
 src: ./pages/01-what-is-auto-mode.md
@@ -72,14 +88,12 @@ title: まとめ
 <!-- 本編で話したことから言える学び -->
 
 <NumberedList>
-<v-clicks>
 
 1. Pod の行き先は*作るとき*に決まる。注釈 1 つで、1 つずつ*移して戻せる*
 2. Node が見えると、*決めることが増える*。移行の前に 1 つずつ決める
 3. Node を分け合うので、*requests / limits と入れ替わり*への備えが大事
 4. まず dev で*決めたことを試す*。止まる順番は、試して初めて分かる
 
-</v-clicks>
 </NumberedList>
 
 <style>
@@ -87,6 +101,18 @@ title: まとめ
 .numbered-list { margin-top: 1.5rem; }
 .numbered-list li { margin-bottom: 1.1rem; font-size: 1.35rem; }
 </style>
+
+<!--
+まとめです。
+
+1 つ目。Pod の行き先は、Pod を作るときに決まります。注釈 1 つで、1 つずつ移して、戻すこともできます。
+
+2 つ目。Node が見えるようになると、決めることが増えます。移行の前に 1 つずつ決めておきます。
+
+3 つ目。Node を分け合うので、requests と limits、そして Node の入れ替わりへの備えが大事です。
+
+4 つ目。決めたことは、まず dev で試します。どの順番で止まるかは、試して初めて分かりました。
+-->
 
 ---
 layout: end

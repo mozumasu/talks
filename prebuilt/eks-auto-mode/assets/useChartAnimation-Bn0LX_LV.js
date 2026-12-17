@@ -1,1 +1,0 @@
-import{_ as e}from"./modules/shiki-D5ZTVkWS.js";import{t}from"./useNav-BLwNcMW4.js";import"./slidev/client-CigENQXa.js";function n(n){let{isPrintMode:r}=t();return e(()=>n()&&!r.value)}export{n as t};

@@ -1,0 +1,74 @@
+
+.up-fig[data-v-93a5d947] { display: block; width: 100%; max-height: 18rem; margin-top: 0.5rem; color: var(--theme-text);
+}
+.up-fig .col-t[data-v-93a5d947] { fill: currentColor; font-size: 13px; font-weight: 700; text-anchor: middle;
+}
+.up-fig .col-sub[data-v-93a5d947] { fill: var(--theme-muted); font-size: 11px; text-anchor: middle;
+}
+.up-fig line.head-rule[data-v-93a5d947] { stroke: var(--theme-gray-300); stroke-width: 2;
+}
+.up-fig .row-t[data-v-93a5d947] { fill: currentColor; font-size: 15px; font-weight: 700;
+}
+.up-fig .row-t.is-am[data-v-93a5d947] { fill: var(--theme-red);
+}
+.up-fig .row-sub[data-v-93a5d947] { fill: var(--theme-muted); font-size: 11px;
+}
+/* 自分でやる作業は濃い紺、AWS がやる作業は赤の点線にして、手の離れる所を見比べる */
+.up-fig rect.cell-self[data-v-93a5d947] { fill: var(--theme-navy);
+}
+.up-fig .cell-t[data-v-93a5d947] { fill: #fff; font-size: 12.5px; text-anchor: middle; dominant-baseline: central;
+}
+.up-fig rect.cell-aws[data-v-93a5d947] { fill: var(--theme-red-50); stroke: var(--theme-red); stroke-width: 2; stroke-dasharray: 6 4;
+}
+.up-fig .cell-t-aws[data-v-93a5d947] { fill: var(--theme-red); font-size: 12.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.up-fig .step-arrow[data-v-93a5d947] { fill: var(--theme-gray-500);
+}
+.up-fig .note[data-v-93a5d947] { fill: var(--theme-muted); font-size: 11px; text-anchor: middle;
+}
+.up-fig .bracket[data-v-93a5d947] { fill: none; stroke: var(--theme-red); stroke-width: 2;
+}
+.up-fig .bracket-t[data-v-93a5d947] { fill: var(--theme-red); font-size: 12px; font-weight: 700; text-anchor: middle;
+}
+.up-fig rect.chip-self[data-v-93a5d947] { fill: var(--theme-navy);
+}
+.up-fig .chip-self-t[data-v-93a5d947] { fill: #fff; font-size: 11px; text-anchor: middle; dominant-baseline: central;
+}
+.up-fig rect.chip-aws[data-v-93a5d947] { fill: var(--theme-red-50); stroke: var(--theme-red); stroke-dasharray: 4 3;
+}
+.up-fig .chip-aws-t[data-v-93a5d947] { fill: var(--theme-red); font-size: 11px; text-anchor: middle; dominant-baseline: central;
+}
+
+/* クリックで、自分の作業に線を引いてから消し、AWS の作業に入れ替える */
+.up-fig line.strike[data-v-93a5d947] {
+  stroke: var(--theme-red);
+  stroke-width: 3;
+  stroke-dasharray: 96;
+  stroke-dashoffset: 96;
+  transition: stroke-dashoffset 0.4s var(--theme-ease-out, ease-out);
+}
+.up-fig .on-self[data-v-93a5d947] { opacity: 1; transition: opacity 0.4s var(--theme-ease-out, ease-out) 0.6s;
+}
+.up-fig .on-aws[data-v-93a5d947] { opacity: 0; transition: opacity 0.4s var(--theme-ease-out, ease-out) 0.8s;
+}
+.up-fig.is-c2 .s2 line.strike[data-v-93a5d947],
+.up-fig.is-c3 .s3 line.strike[data-v-93a5d947] { stroke-dashoffset: 0;
+}
+.up-fig.is-c2 .s2 .on-self[data-v-93a5d947],
+.up-fig.is-c3 .s3 .on-self[data-v-93a5d947] { opacity: 0;
+}
+.up-fig.is-c2 .s2 .on-aws[data-v-93a5d947],
+.up-fig.is-c3 .s3 .on-aws[data-v-93a5d947] { opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+.up-fig line.strike[data-v-93a5d947],
+  .up-fig .on-self[data-v-93a5d947],
+  .up-fig .on-aws[data-v-93a5d947] { transition: none;
+}
+}
+.up-notes small[data-v-93a5d947] {
+  display: block;
+  color: var(--theme-muted);
+  font-size: var(--theme-font-size-caption);
+  line-height: 1.6;
+}

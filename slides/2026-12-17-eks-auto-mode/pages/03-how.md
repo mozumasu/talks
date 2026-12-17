@@ -11,7 +11,7 @@ title: Pod を Fargate から Node に移す
 routeAlias: move-pods
 ---
 
-Pod の行き先は*作る時点*で決まる。*注釈*を付けた Pod は、プロファイルに合っても *Node へ*
+Pod の行き先は*作る時点*で決まる。*注釈*があると、Fargate プロファイルに合っても *Auto Mode の Node へ*
 
 <svg class="move-fig" viewBox="0 0 760 330" role="img" aria-label="Pod を作ると、まず EKS の webhook が、注釈がなく Fargate プロファイルに合うかを見る。合えば fargate-scheduler に書き換えられて Fargate で動き、ここで行き先が決まるので Auto Mode は関わらない。合わなければふつうのスケジューラーが今ある Node から置き場所を探し、置けなければ Auto Mode が Node を立てる。移すには、Pod に compute-type: ec2 の注釈を付けて同期する。注釈があると、プロファイルに合っても webhook は Fargate に送らないので、作り直した Pod は ② ③ で Node へ行く。動いていた Fargate の Pod は Deployment のローリングアップデートで入れ替わり、注釈を外せば Fargate に戻る。注釈だけだと残っていた Fargate の Node に割り当てられて UnsupportedPodSpec で失敗したので、nodeSelector も付ける">
   <defs>
@@ -54,14 +54,14 @@ Pod の行き先は*作る時点*で決まる。*注釈*を付けた Pod は、�
   <!-- 移し方 -->
   <line class="sep" x1="6" y1="222" x2="754" y2="222" />
   <text class="sec" x="6" y="244">移し方</text>
-  <rect class="chip" x="64" y="232" width="168" height="26" rx="13" />
-  <text class="chip-t" x="148" y="245">1. Pod に注釈を付ける</text>
-  <line class="flow" x1="232" y1="245" x2="254" y2="245" marker-end="url(#move-arrow)" />
-  <rect class="chip" x="256" y="232" width="176" height="26" rx="13" />
-  <text class="chip-t" x="344" y="245">2. 同期して Pod を作り直す</text>
-  <line class="flow" x1="432" y1="245" x2="454" y2="245" marker-end="url(#move-arrow)" />
-  <rect class="chip done" x="456" y="232" width="298" height="26" rx="13" />
-  <text class="chip-t white" x="605" y="245">プロファイルを消さずに Node で Ready</text>
+  <rect class="chip" x="64" y="232" width="152" height="26" rx="13" />
+  <text class="chip-t" x="140" y="245">1. Pod に注釈を付ける</text>
+  <line class="flow" x1="216" y1="245" x2="234" y2="245" marker-end="url(#move-arrow)" />
+  <rect class="chip" x="236" y="232" width="170" height="26" rx="13" />
+  <text class="chip-t" x="321" y="245">2. 同期して Pod を作り直す</text>
+  <line class="flow" x1="406" y1="245" x2="424" y2="245" marker-end="url(#move-arrow)" />
+  <rect class="chip done" x="426" y="232" width="328" height="26" rx="13" />
+  <text class="chip-t white" x="590" y="245">プロファイルを消さずに Auto Mode の Node で Ready</text>
   <text class="foot red" x="380" y="278">注釈 compute-type: ec2 があると、プロファイルに合っても①で「合わない」→ ②③ で Node へ</text>
   <text class="foot" x="380" y="300">動いていた Fargate の Pod は、ローリングアップデートで入れ替わる。注釈を外せば Fargate に戻る</text>
   <text class="foot" x="380" y="320">注釈だけだと、残っていた Fargate の Node に割り当てられ UnsupportedPodSpec で失敗した。nodeSelector (compute-type: auto) も付ける</text>
@@ -102,6 +102,18 @@ Pod の行き先は*作る時点*で決まる。*注釈*を付けた Pod は、�
 .move-fig .foot.red { fill: var(--theme-red); font-weight: 700; }
 </style>
 
+<!--
+ここからは、移行の進め方です。まず、Pod を Fargate から Node に移す仕組みです。
+
+Pod の行き先は、Pod を作る時点で決まります。Pod を作ると、まず EKS の webhook が見ます。Fargate プロファイルに合う Pod は、Fargate 用のスケジューラーに回されて、Fargate で動きます。合わない Pod は、ふつうのスケジューラーが今ある Node から置き場所を探します。置けなければ、Auto Mode が Node を立てます。
+
+ここで、Pod に compute-type: ec2 という注釈を付けておくと、プロファイルに合っていても、webhook は Fargate に回しません。つまり、プロファイルを消さずに、Pod を Node へ移せます。
+
+移し方は、Pod に注釈を付けて、同期して Pod を作り直すだけです。ローリングアップデートで入れ替わります。注釈を外せば、Fargate に戻ります。
+
+1 つ注意があります。注釈だけだと、残っていた Fargate の Node に割り当てられて失敗しました。そのため、nodeSelector も一緒に付けています。
+-->
+
 ---
 title: 実際の変更は values の 1 行
 routeAlias: compute-type-values
@@ -141,7 +153,7 @@ spec:
 </div>
 </div>
 
-<p class="ctv-cap"><em>Fargate に戻しやすくするために</em>、Fargate プロファイルは残したままにする。Pod を 1 つずつ行き来させられる</p>
+<p class="ctv-cap"><em>Pod を 1 つずつ Fargate に戻せるように</em>、Fargate プロファイルは残したままにする</p>
 
 <style>
 .ctv-row { display: grid; grid-template-columns: 1fr 1.5fr; gap: 1.5rem; align-items: start; margin-top: 0.75rem; --slidev-code-font-size: 0.8rem; --slidev-code-line-height: 1.5; }
@@ -149,6 +161,16 @@ spec:
 .slidev-layout .ctv-n { margin: 0.4rem 0 0; font-size: 0.8rem; line-height: 1.5; }
 .slidev-layout .ctv-cap { margin: 1rem 0 0; color: var(--theme-muted); font-size: var(--theme-font-size-caption); }
 </style>
+
+<!--
+実際に変えるのは、アプリの values の 1 行です。
+
+左が変えるところです。computeType を ec2 にして同期すると、右のように、chart が注釈と nodeSelector を Pod に付けます。
+
+環境ごとにも、Web API や非同期ジョブのようなワークロードごとにも変えられます。戻すときは、fargate に戻して同期します。
+
+Fargate プロファイルは残したままにしています。Pod を 1 つずつ Fargate に戻せるようにするためです。
+-->
 
 ---
 title: 移行の手順
@@ -292,3 +314,18 @@ routeAlias: migration-steps
 @keyframes ms-pop { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1); } }
 .slidev-layout .ms-cap { margin: 0.25rem 0 0; color: var(--theme-muted); font-size: var(--theme-font-size-caption); }
 </style>
+
+<!--
+移行の手順の全体です。クラスターは作り直さず、Pod の注釈で 1 つずつ移します。
+
+1 つ目は、Auto Mode を有効にすることです。クラスターの IAM ロールに、EC2 や EBS、ALB を作る権限を足します。この時点では、Pod は全部 Fargate のままです。
+
+[click] 2 つ目は、Node の用意です。組み込みの NodePool は設定を変えられないので、NodeClass と NodePool を自分で apply します。試しの Pod で Node を立てて、ログと監視の DaemonSet が動くかを見ます。
+
+[click] 3 つ目で、注釈を付けて 1 つずつ移します。先に consolidation を止めておきます。止めないと、移したばかりの Pod が追い出されるためです。dev では、ここで約 86 秒止まりました。そのあと、ALB の DNS を切り替え、注釈を付けて同期します。
+
+[click] 4 つ目は、Fargate の片付けです。プロファイルは最後まで残します。1〜2 営業日見てから消します。
+
+戻すときは、注釈を外して同期します。プロファイルを消したあとでも、作り直して restart すれば戻せました。
+-->
+
