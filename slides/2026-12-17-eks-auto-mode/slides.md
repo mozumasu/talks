@@ -9,7 +9,6 @@ info: |
 # 会社のテーマは CI から読めないので、手元のビルド結果 (prebuilt/) を配信する
 prebuilt: true
 # 発表まで一覧に載せない
-unlisted: true
 # 会社のマーク (public/favicon.png)。--base 付きで配信するので相対パスで書く
 favicon: favicon.png
 addons:
@@ -38,10 +37,16 @@ links:
 qr: https://talks.mozumasu.com/eks-auto-mode/
 ---
 
-- **Environment** macOS / WezTerm / Neovim / macSKK
-- **CAREER** SES → フリーランス → Platform SRE → Embedded SRE
-- **Media** TECH WORLD / adachin dev / MIRAITO CHANNEL /<br>エンジニアの楽園ラジオ に出演
-- **Kubernetes** 初心者
+<figure class="tama">
+  <img :src="$asset('tamazarashi.gif')" alt="自作キーボードの小さな画面で、タマザラシのドット絵が動いている">
+  <figcaption>キーボードにタマザラシを住まわせてます</figcaption>
+</figure>
+
+<style>
+.slidev-layout .tama { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+.slidev-layout .tama img { width: 24rem; border-radius: 0.75rem; }
+.slidev-layout .tama figcaption { font-size: 1.25rem; font-weight: 700; color: var(--theme-text); }
+</style>
 
 ---
 layout: toc
@@ -61,12 +66,27 @@ src: ./pages/03-how.md
 ---
 
 ---
-src: ./pages/04-after.md
----
-
----
 title: まとめ
 ---
+
+<!-- 本編で話したことから言える学び -->
+
+<NumberedList>
+<v-clicks>
+
+1. Pod の行き先は*作るとき*に決まる。注釈 1 つで、1 つずつ*移して戻せる*
+2. Node が見えると、*決めることが増える*。移行の前に 1 つずつ決める
+3. Node を分け合うので、*requests / limits と入れ替わり*への備えが大事
+4. まず dev で*決めたことを試す*。止まる順番は、試して初めて分かる
+
+</v-clicks>
+</NumberedList>
+
+<style>
+/* 項目の間をあけ、文字を本文より大きくする */
+.numbered-list { margin-top: 1.5rem; }
+.numbered-list li { margin-bottom: 1.1rem; font-size: 1.35rem; }
+</style>
 
 ---
 layout: end

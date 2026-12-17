@@ -1,0 +1,42 @@
+
+.am-notes > div + div[data-v-acc0348e] { margin-top: 0.6rem;
+}
+.am-notes dd[data-v-acc0348e] { margin: 0;
+}
+.am-notes .am-dt-sub[data-v-acc0348e] { margin-left: 0.3rem; color: var(--theme-muted); font-size: 0.75rem; font-weight: 400;
+}
+.am-notes .am-chips[data-v-acc0348e] { display: flex; flex-wrap: wrap; gap: 0.2rem; align-items: center; margin-top: 0.2rem;
+}
+.am-notes .am-chip[data-v-acc0348e] { padding: 0 0.35rem; border-radius: 0.25rem; font-size: 0.75rem;
+}
+/* AWS が管理するものは、全体像の図と同じくグレーで塗る */
+.am-notes .am-chip.is-aws[data-v-acc0348e] { background: var(--theme-gray-100); color: var(--theme-navy); font-weight: 700;
+}
+.am-notes .am-chip.is-self[data-v-acc0348e] { background: var(--theme-red); color: #fff; font-weight: 700;
+}
+.am-notes .am-by[data-v-acc0348e] { font-size: 0.75rem;
+}
+.am-notes .am-life[data-v-acc0348e] { display: block; width: 100%; max-width: 14.5rem; margin-top: 0.3rem;
+}
+.am-notes rect.am-life-node[data-v-acc0348e] { fill: #fff; stroke: var(--theme-navy); stroke-width: 1.5;
+}
+.am-notes rect.am-life-node.is-old[data-v-acc0348e] { fill: var(--theme-gray-100); stroke: none;
+}
+.am-notes .am-life-t[data-v-acc0348e] { fill: var(--theme-navy); font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.am-notes .am-life-t.is-old[data-v-acc0348e] { fill: var(--theme-gray-500);
+}
+.am-notes .am-life-line[data-v-acc0348e] { fill: none; stroke: var(--theme-gray-700); stroke-width: 1.5;
+}
+.am-notes .am-life-head[data-v-acc0348e] { fill: var(--theme-gray-700);
+}
+.am-notes .am-life-label[data-v-acc0348e] { fill: var(--theme-red); font-size: 10px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.am-notes .am-addons[data-v-acc0348e] { display: grid; grid-template-columns: auto 1fr; gap: 0 0.5rem; align-items: baseline; margin-top: 0.2rem; font-size: 0.75rem;
+}
+.am-notes .am-role[data-v-acc0348e] { color: var(--theme-muted);
+}
+.am-notes .am-comp[data-v-acc0348e] { color: var(--theme-navy); font-weight: 700;
+}
+.am-notes .am-etc[data-v-acc0348e] { color: var(--theme-muted); font-weight: 400;
+}

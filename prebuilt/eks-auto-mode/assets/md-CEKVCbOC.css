@@ -1,0 +1,48 @@
+
+.np-fig[data-v-9e375be3] { display: block; width: 100%; max-height: 17rem; margin-top: 0.25rem; color: var(--theme-text);
+}
+.np-fig .pod[data-v-9e375be3] { fill: var(--theme-red);
+}
+.np-fig .pod-label[data-v-9e375be3] { fill: #fff; font-size: 14px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.np-fig .pod-sub[data-v-9e375be3] { fill: #fff; font-size: 11px; text-anchor: middle; dominant-baseline: central;
+}
+.np-fig .pod-label.small[data-v-9e375be3] { font-size: 12px;
+}
+.np-fig .rule[data-v-9e375be3] { fill: var(--theme-red-50); stroke: var(--theme-red); stroke-width: 2;
+}
+.np-fig rect.cls[data-v-9e375be3] { fill: var(--theme-gray-50); stroke: var(--theme-navy); stroke-width: 2;
+}
+.np-fig .claim[data-v-9e375be3] { fill: #fff; stroke: var(--theme-navy); stroke-width: 1.5;
+}
+.np-fig .node[data-v-9e375be3] { fill: var(--theme-gray-50); stroke: var(--theme-navy); stroke-width: 1.5;
+}
+.np-fig .rule-title[data-v-9e375be3] { fill: var(--theme-red); font-size: 15px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.np-fig .cls-title[data-v-9e375be3] { fill: var(--theme-navy); font-size: 14px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.np-fig .rule-lead[data-v-9e375be3] { fill: var(--theme-gray-700); font-size: 11px; text-anchor: middle; dominant-baseline: central;
+}
+.np-fig .rule-note[data-v-9e375be3] { fill: var(--theme-gray-700); font-size: 11px; text-anchor: middle; dominant-baseline: central;
+}
+.np-fig .chip[data-v-9e375be3] { fill: #fff; stroke: var(--theme-red); stroke-width: 1.2;
+}
+.np-fig .chip.cls-chip[data-v-9e375be3] { stroke: var(--theme-navy);
+}
+/* Node が置かれると pull できなくなるサブネットだけ強調する */
+.np-fig .chip.hot[data-v-9e375be3] { fill: var(--theme-red); stroke: var(--theme-red);
+}
+.np-fig .chip-label[data-v-9e375be3] { fill: var(--theme-red); font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.np-fig .chip-label.cls[data-v-9e375be3] { fill: var(--theme-navy);
+}
+.np-fig .chip-label.hot[data-v-9e375be3] { fill: #fff;
+}
+.np-fig .flow[data-v-9e375be3] { stroke: var(--theme-gray-500); stroke-width: 1.5;
+}
+.np-fig .ref[data-v-9e375be3] { stroke: var(--theme-navy); stroke-width: 1.5; stroke-dasharray: 4 3;
+}
+.np-fig .ref-label[data-v-9e375be3] { fill: var(--theme-navy); font-size: 10px; font-family: monospace;
+}
+.np-fig .arrow-head[data-v-9e375be3] { fill: var(--theme-gray-500);
+}

@@ -1,0 +1,51 @@
+
+.aw-fig[data-v-279c425d] { display: block; width: 100%; max-height: 20rem; margin-top: 0.5rem; color: var(--theme-text);
+}
+.aw-fig .req[data-v-279c425d] { fill: var(--theme-red);
+}
+.aw-fig .req-t[data-v-279c425d] { fill: #fff; font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.aw-fig .api[data-v-279c425d] { fill: var(--theme-gray-50); stroke: var(--theme-navy); stroke-width: 2;
+}
+.aw-fig .api-t[data-v-279c425d] { fill: var(--theme-navy); font-size: 13px; font-weight: 700; font-family: monospace; dominant-baseline: central;
+}
+.aw-fig .std[data-v-279c425d] { fill: var(--theme-navy); font-size: 11px; font-weight: 700; text-anchor: end; dominant-baseline: central;
+}
+.aw-fig .stage[data-v-279c425d] { fill: #fff; stroke: var(--theme-gray-500); stroke-width: 1.2;
+}
+.aw-fig .stage.hl[data-v-279c425d] { fill: var(--theme-red-50); stroke: var(--theme-red); stroke-width: 2;
+}
+.aw-fig .stage.save[data-v-279c425d] { stroke: var(--theme-navy); stroke-width: 1.5;
+}
+.aw-fig .stage-t[data-v-279c425d] { fill: var(--theme-gray-700); font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.aw-fig .stage-t.hl[data-v-279c425d] { fill: var(--theme-red);
+}
+.aw-fig .stage-n[data-v-279c425d] { fill: var(--theme-gray-700); font-size: 10px; text-anchor: middle; dominant-baseline: central;
+}
+.aw-fig .stage-n.hl[data-v-279c425d] { fill: var(--theme-red); font-family: monospace;
+}
+.aw-fig .flow[data-v-279c425d] { fill: none; stroke: var(--theme-gray-500); stroke-width: 1.5;
+}
+.aw-fig .flow.red[data-v-279c425d] { stroke: var(--theme-red);
+}
+.aw-fig .arrow-head[data-v-279c425d] { fill: var(--theme-gray-500);
+}
+.aw-fig .ask[data-v-279c425d] { fill: var(--theme-red); font-size: 11px; font-weight: 700; dominant-baseline: central;
+}
+.aw-fig .zone.aws[data-v-279c425d] { fill: var(--theme-gray-50); stroke: var(--theme-navy); stroke-width: 1.5; stroke-dasharray: 6 4;
+}
+.aw-fig .zone.dp[data-v-279c425d] { fill: #fff; stroke: var(--theme-red); stroke-width: 2;
+}
+.aw-fig .zone-t[data-v-279c425d] { fill: var(--theme-navy); font-size: 12px; font-weight: 700; dominant-baseline: central;
+}
+.aw-fig .zone-t.red[data-v-279c425d] { fill: var(--theme-red);
+}
+.aw-fig .item[data-v-279c425d] { fill: var(--theme-text); font-size: 12px; font-weight: 700; dominant-baseline: central;
+}
+.aw-fig .item.mono[data-v-279c425d] { font-family: monospace; font-size: 11px;
+}
+.aw-fig .item-n[data-v-279c425d] { fill: var(--theme-gray-700); font-size: 11px; dominant-baseline: central;
+}
+.aw-fig .foot[data-v-279c425d] { fill: var(--theme-gray-700); font-size: 11px; text-anchor: middle; dominant-baseline: central;
+}

@@ -1,0 +1,22 @@
+
+.pd-wrap[data-v-d4d75bcf] { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; align-items: start; margin-top: 0.9rem;
+}
+.pd-col[data-v-d4d75bcf] { display: flex; flex-direction: column; gap: 0.4rem;
+}
+.slidev-layout .pd-h[data-v-d4d75bcf] { margin: 0 0 0.1rem; color: var(--theme-gray-700); font-size: 0.9rem; font-weight: 700;
+}
+.pd-col.is-cost .pd-h[data-v-d4d75bcf] { color: var(--theme-red);
+}
+/* 得られるものは灰、かかるものは赤の線で見分ける */
+.pd-i[data-v-d4d75bcf] { display: flex; flex-direction: column; padding: 0.35rem 0.8rem; border-left: 3px solid var(--theme-gray-300, #d1d5db); background: var(--theme-gray-50); border-radius: 0 8px 8px 0; line-height: 1.45;
+}
+.pd-col.is-cost .pd-i[data-v-d4d75bcf] { border-left-color: var(--theme-red); background: var(--theme-red-50);
+}
+.pd-i b[data-v-d4d75bcf] { font-size: 0.8rem;
+}
+.pd-i small[data-v-d4d75bcf] { color: var(--theme-gray-700); font-size: var(--theme-font-size-caption);
+}
+.slidev-layout .pd-re[data-v-d4d75bcf] { margin: 0.9rem 0 0; color: var(--theme-gray-700); font-size: var(--theme-font-size-caption);
+}
+.pd-re b[data-v-d4d75bcf] { margin-right: 0.8em; color: var(--theme-text);
+}

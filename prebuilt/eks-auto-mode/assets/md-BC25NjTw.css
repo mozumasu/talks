@@ -1,0 +1,41 @@
+
+.how[data-v-ffc5ae2c] { display: grid; grid-template-columns: 16rem 1.8rem 1fr; gap: 0.5rem 0.4rem; align-items: center; margin-top: 0.5rem;
+}
+.how-h[data-v-ffc5ae2c] { color: var(--theme-gray-700); font-size: 0.7rem; font-weight: 700;
+}
+.how-h.is-red[data-v-ffc5ae2c] { color: var(--theme-red);
+}
+/* 前のスライドの課題のカードと同じ見た目にして、位置だけが動くようにする */
+.issue[data-v-ffc5ae2c] { display: flex; gap: 0.5rem; align-items: flex-start; box-sizing: border-box; height: 4.25rem; padding: 0.45rem 0.7rem; border: 1.5px solid var(--theme-gray-300); border-radius: 8px; background: #fff;
+}
+.issue-num[data-v-ffc5ae2c] { flex: none; width: 1.15rem; height: 1.15rem; margin-top: 0.1rem; border-radius: 50%; background: var(--theme-red); color: #fff; font-size: 0.7rem; font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+.issue-t[data-v-ffc5ae2c] { display: block; color: var(--theme-red); font-size: 0.8rem; line-height: 1.4;
+}
+.slidev-layout .issue-b[data-v-ffc5ae2c] { margin: 0.1rem 0 0; font-size: 0.66rem; line-height: 1.45;
+}
+.how-arrow[data-v-ffc5ae2c] { color: var(--theme-red); font-size: 1.3rem; font-weight: 700; text-align: center;
+}
+.sol[data-v-ffc5ae2c] { box-sizing: border-box; height: 4.25rem; padding: 0.55rem 0.9rem; border: 1.5px solid var(--theme-red); border-radius: 8px; background: var(--theme-red-50); display: flex; flex-direction: column; justify-content: center;
+}
+.sol-t[data-v-ffc5ae2c] { color: var(--theme-red); font-size: 0.85rem; line-height: 1.4;
+}
+.slidev-layout .sol-e[data-v-ffc5ae2c] { margin: 0.2rem 0 0; font-size: 0.72rem; line-height: 1.4;
+}
+.sol-e .ex[data-v-ffc5ae2c] { margin-right: 0.6rem; color: var(--theme-gray-700); font-weight: 700;
+}
+.how-arrow.slidev-vclick-target[data-v-ffc5ae2c]:not(.slidev-vclick-hidden),
+.sol.slidev-vclick-target[data-v-ffc5ae2c]:not(.slidev-vclick-hidden) { animation: how-in-ffc5ae2c 0.4s var(--theme-ease-out, ease-out) both;
+}
+@keyframes how-in-ffc5ae2c {
+from { opacity: 0; transform: translateX(-16px);
+}
+to { opacity: 1; transform: none;
+}
+}
+.slidev-layout .how-why[data-v-ffc5ae2c] { margin: 0.45rem 0 0; font-size: 0.8rem; line-height: 1.5;
+}
+.how-why.slidev-vclick-target[data-v-ffc5ae2c]:not(.slidev-vclick-hidden) { animation: how-in-ffc5ae2c 0.4s var(--theme-ease-out, ease-out) both;
+}
+.how-note[data-v-ffc5ae2c] { display: block; margin-top: 0.25rem; text-align: right; color: var(--theme-muted); font-size: var(--theme-font-size-caption);
+}

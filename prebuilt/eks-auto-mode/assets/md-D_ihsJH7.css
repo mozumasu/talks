@@ -1,0 +1,54 @@
+
+.yd-wrap[data-v-d95de4b5] { display: grid; grid-template-columns: 0.85fr 1fr; gap: 1.25rem; align-items: start; margin-top: 0.5rem;
+}
+.yd-code[data-v-d95de4b5] { min-width: 0; --slidev-code-font-size: 0.62rem; --slidev-code-line-height: 1.5;
+}
+.yd-code[data-v-d95de4b5] > * { margin: 0 !important;
+}
+.yd-fig[data-v-d95de4b5] { display: block; width: 100%; max-height: 17.5rem; color: var(--theme-text);
+}
+.yd-fig .ns[data-v-d95de4b5] { fill: none; stroke: var(--theme-gray-500); stroke-width: 1.5;
+}
+.yd-fig .ns-t[data-v-d95de4b5] { fill: var(--theme-gray-700); font-size: 12px; font-weight: 700; font-family: monospace; dominant-baseline: central;
+}
+.yd-fig .res[data-v-d95de4b5] { fill: #fff; stroke: var(--theme-navy); stroke-width: 1.5;
+}
+.yd-fig .res-t[data-v-d95de4b5] { fill: var(--theme-navy); font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.yd-fig .res-n[data-v-d95de4b5] { fill: var(--theme-gray-700); font-size: 11px; text-anchor: middle; dominant-baseline: central;
+}
+.yd-fig .pod[data-v-d95de4b5] { fill: var(--theme-red-50); stroke: var(--theme-red); stroke-width: 1.5;
+}
+.yd-fig .pod-t[data-v-d95de4b5] { fill: var(--theme-red); font-size: 12px; font-weight: 700; dominant-baseline: central;
+}
+.yd-fig .ctr[data-v-d95de4b5] { fill: var(--theme-navy);
+}
+.yd-fig .ctr-t[data-v-d95de4b5] { fill: #fff; font-size: 12px; font-weight: 700; font-family: monospace; text-anchor: middle; dominant-baseline: central;
+}
+.yd-fig .tag[data-v-d95de4b5] { fill: #fff; stroke: var(--theme-gray-500); stroke-width: 1.2;
+}
+.yd-fig .tag-t[data-v-d95de4b5] { fill: var(--theme-gray-700); font-size: 11px; font-family: monospace; text-anchor: middle; dominant-baseline: central;
+}
+.yd-fig .line[data-v-d95de4b5] { fill: none; stroke: var(--theme-gray-500); stroke-width: 1.5;
+}
+.yd-fig .line.sel[data-v-d95de4b5] { stroke: var(--theme-red); stroke-width: 2;
+}
+.yd-fig .sel-t[data-v-d95de4b5] { fill: var(--theme-red); font-size: 12px; font-weight: 700; font-family: monospace; dominant-baseline: central;
+}
+.yd-fig .sel-band[data-v-d95de4b5] { fill: none; stroke: var(--theme-red); stroke-width: 2;
+}
+/* 今のクリックで出た部品を、YAML の強調と同じ赤で太く縁取る */
+.yd-fig .now .hl-1[data-v-d95de4b5], .yd-fig .now .hl-2[data-v-d95de4b5], .yd-fig .now .hl-3[data-v-d95de4b5], .yd-fig .now .hl-4[data-v-d95de4b5] { stroke: var(--theme-red); stroke-width: 3;
+}
+.yd-fig .show[data-v-d95de4b5] { animation: yd-in-d95de4b5 0.4s var(--theme-ease-out, ease-out) both;
+}
+@keyframes yd-in-d95de4b5 {
+from { opacity: 0; transform: translateY(6px);
+}
+to { opacity: 1; transform: none;
+}
+}
+.slidev-layout .yd-cap[data-v-d95de4b5] { margin: 0.4rem 0 0; font-size: var(--theme-font-size-caption); color: var(--theme-text);
+}
+.slidev-layout .yd-cap b[data-v-d95de4b5] { color: var(--theme-red);
+}

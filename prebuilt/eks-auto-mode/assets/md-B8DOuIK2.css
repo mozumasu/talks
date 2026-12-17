@@ -1,0 +1,25 @@
+
+.dnd-fig[data-v-612819ae] { display: block; width: 100%; max-height: 19rem; margin-top: 0.5rem; color: var(--theme-text);
+}
+.dnd-fig .col[data-v-612819ae] { fill: var(--theme-gray-700); font-size: 12px; font-weight: 700; dominant-baseline: central;
+}
+.dnd-fig .row[data-v-612819ae] { fill: #fff; stroke: var(--theme-gray-300, #d1d5db); stroke-width: 1.2;
+}
+.dnd-fig .row.is-hit[data-v-612819ae] { fill: var(--theme-red-50); stroke: var(--theme-red);
+}
+.dnd-fig .kw[data-v-612819ae] { fill: var(--theme-navy); font-size: 15px; font-weight: 700; dominant-baseline: central;
+}
+.dnd-fig .eff[data-v-612819ae] { fill: var(--theme-text); font-size: 13px; font-weight: 700; dominant-baseline: central;
+}
+.dnd-fig .sub[data-v-612819ae] { fill: var(--theme-gray-700); font-size: 11px; dominant-baseline: central;
+}
+.dnd-fig .mono[data-v-612819ae] { fill: var(--theme-navy); font-family: monospace; font-weight: 700;
+}
+.dnd-fig .chip[data-v-612819ae] { fill: var(--theme-gray-100); stroke: var(--theme-gray-500); stroke-width: 1.2;
+}
+.dnd-fig .chip.is-stop[data-v-612819ae] { fill: var(--theme-red); stroke: var(--theme-red);
+}
+.dnd-fig .chip-t[data-v-612819ae] { fill: var(--theme-gray-700); font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.dnd-fig .chip-t.is-stop[data-v-612819ae] { fill: #fff;
+}

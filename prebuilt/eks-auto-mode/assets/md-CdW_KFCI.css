@@ -1,0 +1,68 @@
+
+.so-fig[data-v-2b9cb7a4] { display: block; width: 100%; max-height: 19.5rem; margin-top: 0.25rem; color: var(--theme-text);
+}
+.so-fig .frame[data-v-2b9cb7a4] { fill: none; stroke: currentColor; stroke-width: 2;
+}
+.so-fig .frame-t[data-v-2b9cb7a4] { fill: currentColor; font-size: 16px; font-weight: 700; dominant-baseline: central;
+}
+.so-fig .cp[data-v-2b9cb7a4] { fill: var(--theme-gray-100); stroke: var(--theme-gray-500); stroke-width: 1.5;
+}
+.so-fig .dp[data-v-2b9cb7a4] { fill: #fff; stroke: currentColor; stroke-width: 1.5;
+}
+.so-fig .plane-t[data-v-2b9cb7a4] { fill: currentColor; font-size: 14px; font-weight: 700; dominant-baseline: central;
+}
+.so-fig .plane-n[data-v-2b9cb7a4] { fill: var(--theme-gray-700); font-size: 11px; text-anchor: end; dominant-baseline: central;
+}
+.so-fig .box[data-v-2b9cb7a4] { fill: #fff; stroke: var(--theme-navy); stroke-width: 1.5;
+}
+.so-fig .box-t[data-v-2b9cb7a4] { fill: var(--theme-navy); font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.so-fig .box-t.mono[data-v-2b9cb7a4] { font-family: monospace; font-size: 12px;
+}
+.so-fig .box-n[data-v-2b9cb7a4] { fill: var(--theme-gray-700); font-size: 11px; text-anchor: middle; dominant-baseline: central;
+}
+.so-fig .box-n.where[data-v-2b9cb7a4] { fill: var(--theme-navy); font-size: 10px; font-family: monospace;
+}
+.so-fig .box-n .em[data-v-2b9cb7a4], .so-fig .box-n.em[data-v-2b9cb7a4] { fill: var(--theme-red); font-weight: 700;
+}
+.so-fig .eks-api[data-v-2b9cb7a4] { fill: #fff; stroke: var(--theme-gray-500); stroke-width: 1.5;
+}
+.so-fig .eks-t[data-v-2b9cb7a4] { fill: var(--theme-gray-700); font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.so-fig .eks-n[data-v-2b9cb7a4] { fill: var(--theme-gray-700); font-size: 9px; text-anchor: middle; dominant-baseline: central;
+}
+.so-fig .vm[data-v-2b9cb7a4], .so-fig .node[data-v-2b9cb7a4] { fill: #fff; stroke: currentColor; stroke-width: 1.5;
+}
+.so-fig .vm.new[data-v-2b9cb7a4] { stroke: var(--theme-red); stroke-width: 2;
+}
+.so-fig .node-t[data-v-2b9cb7a4] { fill: currentColor; font-size: 12px; font-weight: 700; dominant-baseline: central;
+}
+.so-fig .node-t.red[data-v-2b9cb7a4] { fill: var(--theme-red);
+}
+.so-fig .pod[data-v-2b9cb7a4] { fill: var(--theme-red);
+}
+.so-fig .pod-t[data-v-2b9cb7a4] { fill: #fff; font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.so-fig .line[data-v-2b9cb7a4] { fill: none; stroke: var(--theme-gray-500); stroke-width: 1.5;
+}
+.so-fig .line.red[data-v-2b9cb7a4] { stroke: var(--theme-red); stroke-width: 2;
+}
+.so-fig .hl[data-v-2b9cb7a4] { fill: none; stroke: var(--theme-red); stroke-width: 3;
+}
+/* 今の段で通る webhook の分かれ道に、蛍光ペンのように色を敷く */
+.so-fig .marker[data-v-2b9cb7a4] { fill: #ffe066;
+}
+.so-fig .flow-t[data-v-2b9cb7a4] { fill: var(--theme-red); font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.so-fig .slidev-vclick-target:not(.slidev-vclick-hidden) .pop[data-v-2b9cb7a4] { transform-box: fill-box; transform-origin: center; animation: so-pop-2b9cb7a4 0.5s var(--theme-ease-out, ease-out) 0.2s both;
+}
+@keyframes so-pop-2b9cb7a4 {
+from { opacity: 0; transform: scale(0.6);
+}
+to { opacity: 1; transform: scale(1);
+}
+}
+.slidev-layout .so-notes p[data-v-2b9cb7a4] { margin: 0.15rem 0 0; color: var(--theme-muted); font-size: var(--theme-font-size-caption); line-height: 1.5;
+}
+.slidev-layout .so-notes .so-foot[data-v-2b9cb7a4] { color: var(--theme-red); font-weight: 700;
+}

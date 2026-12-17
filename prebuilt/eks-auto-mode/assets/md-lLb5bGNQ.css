@@ -1,0 +1,68 @@
+
+.lbc-fig[data-v-2c6aa12a] { display: block; width: 66%; margin: 0 auto; color: var(--theme-text);
+}
+.lbc-fig .frame[data-v-2c6aa12a] { fill: none; stroke: currentColor; stroke-width: 2;
+}
+.lbc-fig .frame-label[data-v-2c6aa12a] { fill: currentColor; font-size: 13px; font-weight: 700;
+}
+/* Ingress は注文書なので、紙に見えるよう灰色の地にする */
+.lbc-fig .doc[data-v-2c6aa12a] { fill: var(--theme-gray-50); stroke: var(--theme-gray-500); stroke-width: 1.5; stroke-dasharray: 4 3;
+}
+.lbc-fig .doc-title[data-v-2c6aa12a] { fill: currentColor; font-size: 14px; font-weight: 700;
+}
+/* Ingress の置き場所。データとして etcd に入ることを示す */
+.lbc-fig .tag[data-v-2c6aa12a] { fill: var(--theme-muted); font-size: 10.5px; font-family: var(--theme-font-mono, ui-monospace, monospace); text-anchor: end;
+}
+.lbc-fig .code[data-v-2c6aa12a] { fill: var(--theme-muted); font-size: 11px; font-family: var(--theme-font-mono, ui-monospace, monospace);
+}
+/* アドオンは 標準のアドオンとは の図と同じ赤の点線の枠 */
+.lbc-fig .chip[data-v-2c6aa12a] { fill: var(--theme-red-50); stroke: var(--theme-red); stroke-width: 2; stroke-dasharray: 5 3;
+}
+.lbc-fig .chip-name[data-v-2c6aa12a] { fill: var(--theme-red); font-size: 14px; font-weight: 700; text-anchor: middle;
+}
+.lbc-fig .chip-role[data-v-2c6aa12a] { fill: var(--theme-muted); font-size: 11px; text-anchor: middle;
+}
+.lbc-fig .alb[data-v-2c6aa12a] { fill: #fff; stroke: var(--theme-gray-500); stroke-width: 2;
+}
+.lbc-fig .box-label[data-v-2c6aa12a] { fill: currentColor; font-size: 14px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.lbc-fig .arrow[data-v-2c6aa12a] { fill: none; stroke: var(--theme-red); stroke-width: 2;
+}
+.lbc-fig .step[data-v-2c6aa12a] { fill: var(--theme-red); font-size: 11px; font-weight: 700; text-anchor: middle;
+}
+.lbc-fig .req[data-v-2c6aa12a] { fill: none; stroke: var(--theme-gray-500); stroke-width: 1.5; stroke-dasharray: 3 3;
+}
+.lbc-fig .note[data-v-2c6aa12a] { fill: var(--theme-muted); font-size: 11px; text-anchor: middle;
+}
+.lbm-fig[data-v-2c6aa12a] { display: block; width: 100%; max-height: 5.5rem; margin: 0.25rem auto 0; color: var(--theme-text);
+}
+.lbm-fig rect.own[data-v-2c6aa12a] { fill: none; stroke: currentColor; stroke-width: 1.5;
+}
+.lbm-fig rect.aws[data-v-2c6aa12a] { fill: var(--theme-gray-50); stroke: var(--theme-gray-500); stroke-width: 1.5; stroke-dasharray: 5 3;
+}
+.lbm-fig rect.ctl[data-v-2c6aa12a] { fill: var(--theme-red-50); stroke: var(--theme-red); stroke-width: 1.5; stroke-dasharray: 5 3;
+}
+.lbm-fig rect.ctl.aws-ctl[data-v-2c6aa12a] { fill: #fff; stroke: var(--theme-gray-500); stroke-dasharray: none;
+}
+.lbm-fig .t-title[data-v-2c6aa12a] { fill: currentColor; font-size: 12.5px; font-weight: 700; dominant-baseline: central;
+}
+.lbm-fig .t-who[data-v-2c6aa12a] { fill: var(--theme-gray-700); font-size: 12px; font-weight: 700; text-anchor: end; dominant-baseline: central;
+}
+.lbm-fig .t-who.hot[data-v-2c6aa12a] { fill: var(--theme-red);
+}
+.lbm-fig .t-ctl[data-v-2c6aa12a] { fill: var(--theme-red); font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.lbm-fig .t-ctl.aws-t[data-v-2c6aa12a] { fill: var(--theme-gray-700);
+}
+.lbm-fig .t-where[data-v-2c6aa12a] { fill: var(--theme-gray-700); font-size: 11px; dominant-baseline: central;
+}
+.lbm-fig .t-key[data-v-2c6aa12a] { fill: var(--theme-gray-500); font-size: 10.5px; font-weight: 700; dominant-baseline: central;
+}
+.lbm-fig .t-code[data-v-2c6aa12a] { fill: var(--theme-navy); font-size: 11px; font-family: var(--theme-font-mono, ui-monospace, monospace); dominant-baseline: central;
+}
+.lbc-notes[data-v-2c6aa12a] {
+  font-size: 0.78em;
+}
+.lbc-back a[data-v-2c6aa12a] {
+  font-size: inherit;
+}

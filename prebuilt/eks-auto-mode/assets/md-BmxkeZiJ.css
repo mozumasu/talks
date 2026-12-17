@@ -1,0 +1,33 @@
+
+.role-fig[data-v-2f047ce6] { display: block; width: 100%; max-height: 18rem; margin-top: 0.75rem; color: var(--theme-text);
+}
+.role-fig .box[data-v-2f047ce6] { fill: #fff; stroke: var(--theme-navy); stroke-width: 1.5;
+}
+.role-fig .box.role[data-v-2f047ce6] { stroke: var(--theme-red); stroke-width: 2;
+}
+.role-fig .box.session[data-v-2f047ce6] { fill: var(--theme-gray-50);
+}
+.role-fig .box-title[data-v-2f047ce6] { fill: var(--theme-navy); font-size: 14px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.role-fig .box-title.role[data-v-2f047ce6] { fill: var(--theme-red);
+}
+.role-fig .box-note[data-v-2f047ce6] { fill: var(--theme-gray-700); font-size: 11px; text-anchor: middle; dominant-baseline: central;
+}
+.role-fig .item[data-v-2f047ce6] { fill: var(--theme-gray-700); font-size: 12px; font-weight: 700;
+}
+.role-fig .item.small[data-v-2f047ce6] { font-size: 11px; font-weight: 400;
+}
+.role-fig .item.strong[data-v-2f047ce6] { fill: var(--theme-red);
+}
+.role-fig .tag[data-v-2f047ce6] { fill: var(--theme-red-50); stroke: var(--theme-red);
+}
+.role-fig .tag-label[data-v-2f047ce6] { fill: var(--theme-red); font-size: 11px; font-family: monospace; text-anchor: middle; dominant-baseline: central;
+}
+.role-fig .flow[data-v-2f047ce6] { stroke: var(--theme-gray-500); stroke-width: 1.5;
+}
+.role-fig .arrow-head[data-v-2f047ce6] { fill: var(--theme-gray-500);
+}
+.role-fig .flow-label[data-v-2f047ce6] { fill: var(--theme-gray-700); font-size: 10px; font-family: monospace; text-anchor: middle;
+}
+.role-fig .foot[data-v-2f047ce6] { fill: currentColor; font-size: 12px; text-anchor: middle;
+}

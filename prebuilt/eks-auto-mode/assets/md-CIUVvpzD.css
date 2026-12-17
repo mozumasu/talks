@@ -1,0 +1,45 @@
+
+.stg-fig[data-v-807c188e] { display: block; width: 100%; max-height: 19rem; margin-top: 0.25rem; color: var(--theme-text);
+}
+.stg-fig rect.panel[data-v-807c188e] { fill: none; stroke: var(--theme-gray-300); stroke-width: 1.5;
+}
+.stg-fig rect.zone[data-v-807c188e] { fill: none; stroke: var(--theme-gray-500); stroke-width: 1.2; stroke-dasharray: 5 3;
+}
+.stg-fig rect.zone.sub[data-v-807c188e] { stroke: var(--theme-gray-300);
+}
+.stg-fig rect.ec2[data-v-807c188e] { fill: var(--theme-gray-50); stroke: var(--theme-navy); stroke-width: 1.5;
+}
+.stg-fig rect.pod[data-v-807c188e] { fill: var(--theme-red);
+}
+.stg-fig rect.lbl[data-v-807c188e] { fill: var(--theme-gray-50); stroke: var(--theme-gray-300); stroke-width: 1;
+}
+.stg-fig .disk[data-v-807c188e] { fill: #fff; stroke: var(--theme-navy); stroke-width: 1.8;
+}
+.stg-fig line.attach[data-v-807c188e] { stroke: var(--theme-navy); stroke-width: 2;
+}
+.stg-fig line.ng[data-v-807c188e] { stroke: var(--theme-gray-500); stroke-width: 1.5; stroke-dasharray: 3 3;
+}
+.stg-fig line.cross[data-v-807c188e] { stroke: var(--theme-red); stroke-width: 2.5; stroke-linecap: round;
+}
+.stg-fig .t-title[data-v-807c188e] { fill: var(--theme-navy); font-size: 15px; font-weight: 700; dominant-baseline: central;
+}
+.stg-fig .t-full[data-v-807c188e] { fill: var(--theme-gray-500); font-size: 10.5px; dominant-baseline: central;
+}
+.stg-fig .t-sub[data-v-807c188e] { fill: var(--theme-red); font-size: 12px; font-weight: 700; text-anchor: end; dominant-baseline: central;
+}
+.stg-fig .t-zone[data-v-807c188e] { fill: var(--theme-gray-700); font-size: 10.5px; font-weight: 700; dominant-baseline: central;
+}
+.stg-fig .t-ec2[data-v-807c188e] { fill: var(--theme-navy); font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.stg-fig .t-ec2-sub[data-v-807c188e] { fill: var(--theme-gray-700); font-size: 10.5px; text-anchor: middle; dominant-baseline: central;
+}
+.stg-fig .t-pod[data-v-807c188e] { fill: #fff; font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.stg-fig .t-disk[data-v-807c188e] { fill: var(--theme-navy); font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.stg-fig .t-cap[data-v-807c188e] { fill: var(--theme-red); font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.stg-fig .t-lbl[data-v-807c188e] { fill: var(--theme-gray-700); font-size: 10px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.stg-fig .t-val[data-v-807c188e] { fill: var(--theme-text); font-size: 10.5px; dominant-baseline: central;
+}

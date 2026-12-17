@@ -1,0 +1,41 @@
+
+.pa-fig[data-v-5768bdca] { display: block; width: 100%; max-height: 17rem; margin-top: 0.5rem; color: var(--theme-text);
+}
+.pa-fig rect.panel[data-v-5768bdca] { fill: none; stroke: var(--theme-gray-300, #d1d5db); stroke-width: 1.5;
+}
+.pa-fig rect.where[data-v-5768bdca] { fill: var(--theme-red-50); stroke: var(--theme-red); stroke-width: 1.5;
+}
+.pa-fig rect.pod[data-v-5768bdca] { fill: var(--theme-red);
+}
+.pa-fig rect.agent[data-v-5768bdca] { fill: var(--theme-gray-50); stroke: var(--theme-gray-500); stroke-width: 1.5;
+}
+/* AWS の API は Auto Mode の図と同じ紺の点線 */
+.pa-fig rect.aws[data-v-5768bdca] { fill: #fff; stroke: var(--theme-navy); stroke-width: 1.5; stroke-dasharray: 5 3;
+}
+.pa-fig path.arrow[data-v-5768bdca] { fill: none; stroke: var(--theme-gray-500); stroke-width: 1.5;
+}
+/* 略語の元の名前を、略語のすぐあとに小さく添える */
+.pa-fig .t-abbr[data-v-5768bdca] { fill: var(--theme-muted); font-size: 10px; font-weight: 400;
+}
+.pa-fig .t-title[data-v-5768bdca] { fill: var(--theme-navy); font-size: 16px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.pa-fig .t-row[data-v-5768bdca] { fill: var(--theme-gray-700); font-size: 11px; font-weight: 700; dominant-baseline: central;
+}
+.pa-fig .t-main[data-v-5768bdca] { fill: var(--theme-navy); font-size: 12.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.pa-fig .t-sub[data-v-5768bdca] { fill: var(--theme-gray-700); font-size: 10px; text-anchor: middle; dominant-baseline: central;
+}
+.pa-fig .t-code[data-v-5768bdca] { fill: var(--theme-gray-700); font-size: 10px; font-family: var(--theme-font-mono, ui-monospace, monospace); text-anchor: middle; dominant-baseline: central;
+}
+.pa-fig .t-api[data-v-5768bdca] { fill: var(--theme-gray-700); font-size: 9.5px; text-anchor: middle; dominant-baseline: central;
+}
+.pa-fig .t-pod[data-v-5768bdca] { fill: #fff; font-size: 12.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.pa-fig .t-arrow[data-v-5768bdca] { fill: var(--theme-gray-700); font-size: 10px; text-anchor: middle;
+}
+.pa-fig .t-trust[data-v-5768bdca] { fill: var(--theme-navy); font-size: 12.5px; font-weight: 700; dominant-baseline: central;
+}
+.pa-fig .t-trust.hot[data-v-5768bdca] { fill: var(--theme-red);
+}
+.slidev-layout .pa-note[data-v-5768bdca] { margin: 0.25rem 0 0; font-size: 0.75rem; text-align: center;
+}

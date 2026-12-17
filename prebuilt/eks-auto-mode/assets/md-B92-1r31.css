@@ -1,0 +1,39 @@
+
+.dsc-fig[data-v-4bf4cbaa] { display: block; width: 100%; max-height: 19rem; margin-top: 0.25rem; color: var(--theme-text);
+}
+.dsc-fig rect.panel[data-v-4bf4cbaa] { fill: none; stroke: var(--theme-gray-300); stroke-width: 1.5;
+}
+.dsc-fig rect.node[data-v-4bf4cbaa] { fill: var(--theme-gray-50); stroke: var(--theme-navy); stroke-width: 1.5;
+}
+.dsc-fig rect.pod[data-v-4bf4cbaa] { fill: var(--theme-red);
+}
+.dsc-fig rect.helper[data-v-4bf4cbaa] { fill: var(--theme-navy);
+}
+.dsc-fig rect.lbl[data-v-4bf4cbaa] { fill: var(--theme-gray-50); stroke: var(--theme-gray-300); stroke-width: 1;
+}
+.dsc-fig line.link[data-v-4bf4cbaa] { stroke: var(--theme-navy); stroke-width: 1.5;
+}
+.dsc-fig line.link-w[data-v-4bf4cbaa] { stroke: #fff; stroke-width: 1.5;
+}
+.dsc-fig .t-title[data-v-4bf4cbaa] { fill: var(--theme-red); font-size: 15px; font-weight: 700; dominant-baseline: central;
+}
+.dsc-fig .t-sub[data-v-4bf4cbaa] { fill: var(--theme-gray-700); font-size: 11px; font-weight: 700; text-anchor: end; dominant-baseline: central;
+}
+.dsc-fig .t-node[data-v-4bf4cbaa] { fill: var(--theme-navy); font-size: 10.5px; font-weight: 700; dominant-baseline: central;
+}
+.dsc-fig .t-pod[data-v-4bf4cbaa] { fill: #fff; font-size: 11px; font-weight: 700; font-family: monospace; text-anchor: middle; dominant-baseline: central;
+}
+.dsc-fig .t-helper[data-v-4bf4cbaa] { fill: #fff; font-size: 10.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.dsc-fig .t-mono[data-v-4bf4cbaa] { fill: #fff; font-size: 10px; font-family: monospace; text-anchor: middle; dominant-baseline: central;
+}
+.dsc-fig .t-lbl[data-v-4bf4cbaa] { fill: var(--theme-gray-700); font-size: 10px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.dsc-fig .t-val[data-v-4bf4cbaa] { fill: var(--theme-text); font-size: 11px; dominant-baseline: central;
+}
+.dsc-fig .t-val.strong[data-v-4bf4cbaa] { fill: var(--theme-navy); font-weight: 700;
+}
+.dsc-fig .t-foot[data-v-4bf4cbaa] { fill: var(--theme-navy); font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.dsc-fig .t-fargate[data-v-4bf4cbaa] { fill: var(--theme-red); font-size: 11.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}

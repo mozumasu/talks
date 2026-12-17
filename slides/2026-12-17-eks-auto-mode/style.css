@@ -53,3 +53,37 @@
   --slidev-code-font-size: 0.6rem;
   --slidev-code-line-height: 1.45;
 }
+
+/* EKS だと何が変わる? → バージョンを上げるのは自分 の「Control Plane」の移動 */
+::view-transition-group(control-plane) {
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 各項目のスライドの下に置く「Fargate では / Auto Mode では / 変えたこと」 */
+.rp-dec { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 0.6rem; margin-top: 0.4rem; }
+.rp-dec .rp-c { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.45rem 0.8rem; border: 1.5px solid var(--theme-gray-300, #d1d5db); border-radius: 10px; font-size: var(--theme-font-size-caption); }
+/* 対応したことは枠もラベルも付けず、赤い太字の文だけで見せる */
+.rp-dec .rp-c.is-dec { padding: 0; border: 0; color: var(--theme-red); font-size: 0.9rem; font-weight: 700; line-height: 1.5; }
+.rp-dec .rp-h { color: var(--theme-gray-700); }
+.rp-dec .rp-h.is-am { color: var(--theme-red); }
+/* 違いの 2 行は枠を付けずに左へ重ね、対応したことを右に大きく置く */
+.rp-dec:not(.is-only) { grid-template-columns: 1fr 1fr; column-gap: 1.2rem; row-gap: 0.3rem; align-items: stretch; }
+.rp-dec:not(.is-only) .rp-c:not(.is-dec) { flex-direction: row; align-items: baseline; gap: 0.7rem; padding: 0.1rem 0 0.1rem 0.7rem; border: 0; border-left: 3px solid var(--theme-gray-300, #d1d5db); border-radius: 0; line-height: 1.5; }
+.rp-dec:not(.is-only) .rp-c:not(.is-dec):nth-child(2) { border-left-color: var(--theme-red); }
+.rp-dec:not(.is-only) .rp-c:not(.is-dec) .rp-h { flex: 0 0 8em; white-space: nowrap; }
+.rp-dec:not(.is-only) .rp-c.is-dec { grid-column: 2; grid-row: 1 / span 2; justify-content: center; line-height: 1.5; }
+.slidev-layout .rp-link { display: block; margin-top: 0.3rem; text-align: right; font-size: var(--theme-font-size-caption); }
+/* Fargate との違いを見出しで言えたスライドは、変えたことだけを横幅いっぱいに出す */
+.rp-dec.is-only { grid-template-columns: 1fr; width: 68%; margin: 0.9rem auto 0; }
+.rp-dec.is-only .rp-c { line-height: 1.6; }
+/* setup/shiki.ts の # [!code ++] / # [!code --] で、足した行と消した行に色を付ける */
+/* 左の線が 1 文字目に重ならないよう、コードブロックの余白の側へ広げる */
+.slidev-code .line.diff { display: inline-block; width: calc(100% + 0.8em); margin-left: -0.8em; padding-left: 0.8em; }
+.slidev-code .line.diff.add { background: #dafbe1; box-shadow: inset 3px 0 #1a7f37; }
+.slidev-code .line.diff.remove { background: #ffebe9; box-shadow: inset 3px 0 #cf222e; }
+/* 行のハイライトで、ほかの行が薄くなりすぎて読めないので、少しだけ薄くする */
+.slidev-code .slidev-code-dishonored { opacity: 0.85; }
+
+/* 目次のスライドでは、Appendix の小見出しを出さない。目次ドロワーには残す */
+.toc .pp-toc-children { display: none; }

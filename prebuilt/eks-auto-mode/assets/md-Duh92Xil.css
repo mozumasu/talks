@@ -1,0 +1,11 @@
+
+.ev-grid[data-v-015432ba] { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin-top: 0.8rem; align-items: start; --slidev-code-font-size: 0.6rem; --slidev-code-line-height: 1.4;
+}
+.ev-t[data-v-015432ba] { color: var(--theme-red); font-size: 0.9rem;
+}
+.slidev-layout .ev-r[data-v-015432ba] { margin: 0.4rem 0 0; font-size: 0.8rem; font-weight: 700; line-height: 1.5;
+}
+.slidev-layout .ev-r small[data-v-015432ba] { display: block; color: var(--theme-muted); font-size: var(--theme-font-size-caption); font-weight: 400;
+}
+.slidev-layout .ev-cap[data-v-015432ba] { margin: 0.9rem 0 0; font-size: 0.8rem; line-height: 1.6;
+}

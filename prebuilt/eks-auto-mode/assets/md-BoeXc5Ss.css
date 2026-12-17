@@ -1,0 +1,51 @@
+
+.drs-fig[data-v-24a7ca44] { display: block; width: 100%; max-height: 19rem; margin-top: 0.5rem; color: var(--theme-text);
+}
+.drs-fig .dep[data-v-24a7ca44] { fill: var(--theme-red-50); stroke: var(--theme-red); stroke-width: 2;
+}
+.drs-fig .rs[data-v-24a7ca44] { fill: #fff; stroke: var(--theme-red); stroke-width: 2;
+}
+.drs-fig .rs.old[data-v-24a7ca44] { stroke: var(--theme-gray-500); stroke-dasharray: 5 4;
+}
+.drs-fig .box-title[data-v-24a7ca44] { fill: var(--theme-red); font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.drs-fig .box-title.old[data-v-24a7ca44] { fill: var(--theme-gray-500);
+}
+.drs-fig .box-sub[data-v-24a7ca44] { fill: var(--theme-gray-700); font-size: 11px; text-anchor: middle; dominant-baseline: central;
+}
+.drs-fig .pod[data-v-24a7ca44] { fill: #fff; stroke: var(--theme-red); stroke-width: 1.2;
+}
+.drs-fig .pod-label[data-v-24a7ca44] { fill: var(--theme-red); font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.drs-fig .kcm[data-v-24a7ca44] { fill: var(--theme-gray-50); stroke: var(--theme-navy); stroke-width: 2; stroke-dasharray: 6 4;
+}
+.drs-fig .kcm-title[data-v-24a7ca44] { fill: var(--theme-navy); font-size: 12px; font-weight: 700; text-anchor: middle; font-family: monospace;
+}
+.drs-fig .kcm-name[data-v-24a7ca44] { fill: var(--theme-navy); font-size: 12px; font-weight: 700;
+}
+.drs-fig .kcm-do[data-v-24a7ca44] { fill: var(--theme-gray-700); font-size: 11px;
+}
+.drs-fig .flow[data-v-24a7ca44] { stroke: var(--theme-gray-500); stroke-width: 1.5;
+}
+.drs-fig .arrow-head[data-v-24a7ca44] { fill: var(--theme-gray-500);
+}
+.drs-fig .flow-title[data-v-24a7ca44] { fill: var(--theme-navy); font-size: 12px; font-weight: 700;
+}
+.drs-fig .stage[data-v-24a7ca44] { fill: var(--theme-gray-50); stroke: var(--theme-gray-500); stroke-width: 1;
+}
+.drs-fig .stage-title[data-v-24a7ca44] { fill: var(--theme-gray-700); font-size: 11px; font-weight: 700; text-anchor: middle;
+}
+.drs-fig .row-label[data-v-24a7ca44] { font-size: 12px; font-weight: 700; dominant-baseline: central; font-family: monospace;
+}
+.drs-fig .row-label.old[data-v-24a7ca44] { fill: var(--theme-gray-500);
+}
+.drs-fig .row-label.new[data-v-24a7ca44] { fill: var(--theme-red);
+}
+.drs-fig .dot.old[data-v-24a7ca44] { fill: var(--theme-gray-500);
+}
+.drs-fig .dot.new[data-v-24a7ca44] { fill: var(--theme-red);
+}
+.drs-fig .dot.empty[data-v-24a7ca44] { fill: none; stroke: var(--theme-gray-500); stroke-width: 1; stroke-dasharray: 3 3;
+}
+.drs-fig .row-count[data-v-24a7ca44] { fill: var(--theme-gray-700); font-size: 11px; dominant-baseline: central;
+}

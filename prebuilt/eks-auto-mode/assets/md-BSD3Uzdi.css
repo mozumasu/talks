@@ -1,0 +1,17 @@
+
+.dec[data-v-16c11317] { display: grid; gap: 0.35rem; margin-top: 0.5rem;
+}
+.dec-g[data-v-16c11317] { display: grid; gap: 0.15rem;
+}
+.slidev-layout .dec-h[data-v-16c11317] { margin: 0; color: var(--theme-muted); font-size: 0.65rem; font-weight: 700;
+}
+.dec-r[data-v-16c11317] { display: grid; grid-template-columns: 1.4rem 7.5rem 1fr auto; align-items: center; gap: 0.6rem; font-size: 0.8rem; line-height: 1.35;
+}
+.dec-n[data-v-16c11317] { display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 999px; background: var(--theme-red); color: #fff; font-size: 0.65rem; font-weight: 700;
+}
+.dec-t[data-v-16c11317] { color: var(--theme-red);
+}
+.dec-d.is-todo[data-v-16c11317] { color: var(--theme-muted); font-style: italic;
+}
+.dec-l[data-v-16c11317] { font-size: 0.65rem; white-space: nowrap;
+}

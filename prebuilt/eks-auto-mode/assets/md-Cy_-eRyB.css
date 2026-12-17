@@ -1,0 +1,56 @@
+
+.before-row[data-v-963e91da] { display: flex; justify-content: center; gap: 0.8rem; margin-top: 0.5rem;
+}
+.before-fig[data-v-963e91da] { display: block; height: 20rem; flex: none; color: var(--theme-text);
+}
+.before-fig .frame[data-v-963e91da] { fill: none; stroke: currentColor; stroke-width: 2;
+}
+.before-fig .frame-label[data-v-963e91da] { fill: currentColor; font-size: 16px; font-weight: 700; text-anchor: middle;
+}
+.before-fig rect.managed[data-v-963e91da] { fill: var(--theme-gray-50); stroke: var(--theme-gray-500); stroke-dasharray: 6 4;
+}
+.before-fig .managed-label[data-v-963e91da] { fill: var(--theme-muted); font-size: 14px; font-weight: 700; text-anchor: middle;
+}
+.before-fig .managed-sub[data-v-963e91da] { fill: var(--theme-gray-700); font-size: 12px; font-weight: 700; text-anchor: middle;
+}
+.before-fig .dp-label[data-v-963e91da] { fill: currentColor; font-size: 14px; font-weight: 700; text-anchor: middle;
+}
+/* Fargate プロファイル (点線) の中に、Pod ごとの VM (グレーの実線) を描く */
+.before-fig rect.profile[data-v-963e91da] { fill: #fff; stroke: var(--theme-navy); stroke-width: 1.5; stroke-dasharray: 5 3;
+}
+.before-fig rect.vm[data-v-963e91da] { fill: #fff; stroke: var(--theme-gray-500); stroke-width: 1.5;
+}
+.before-fig .vm-label[data-v-963e91da] { fill: var(--theme-gray-700); font-size: 10px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.before-fig .profile-label[data-v-963e91da] { fill: var(--theme-navy); font-size: 11px; font-weight: 700; text-anchor: middle;
+}
+.before-fig rect.pod[data-v-963e91da] { fill: var(--theme-red);
+}
+.before-fig .pod-label[data-v-963e91da] { fill: #fff; font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.before-fig rect.sidecar[data-v-963e91da] { fill: var(--theme-gray-50); stroke: var(--theme-gray-500);
+}
+.before-fig .sidecar-label[data-v-963e91da] { fill: var(--theme-gray-700); font-size: 11px; text-anchor: middle; dominant-baseline: central;
+}
+.before-fig .legend[data-v-963e91da] { fill: var(--theme-muted); font-size: 12px; text-anchor: middle;
+}
+/* 課題の番号。図の中の番号と右の説明の番号をそろえる */
+.before-fig circle.mark[data-v-963e91da] { fill: var(--theme-red); stroke: #fff; stroke-width: 2;
+}
+.before-fig .mark-num[data-v-963e91da] { fill: #fff; font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+/* 右の課題のカード。次のスライドの左の列へ、同じ名前 (issue-N) の要素として動く */
+.issues[data-v-963e91da] { display: flex; flex-direction: column; gap: 0.5rem; width: 16rem;
+}
+.issue[data-v-963e91da] { display: flex; gap: 0.5rem; align-items: flex-start; box-sizing: border-box; height: 4.25rem; padding: 0.45rem 0.7rem; border: 1.5px solid var(--theme-gray-300); border-radius: 8px; background: #fff;
+}
+.issue-num[data-v-963e91da] { flex: none; width: 1.15rem; height: 1.15rem; margin-top: 0.1rem; border-radius: 50%; background: var(--theme-red); color: #fff; font-size: 0.7rem; font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+.issue-t[data-v-963e91da] { display: block; color: var(--theme-red); font-size: 0.8rem; line-height: 1.4;
+}
+.slidev-layout .issue-b[data-v-963e91da] { margin: 0.1rem 0 0; font-size: 0.66rem; line-height: 1.45;
+}
+.slidev-layout .now[data-v-963e91da] { margin-left: 0.8rem; color: var(--theme-muted); font-size: var(--theme-font-size-caption);
+}
+.before-link[data-v-963e91da] { display: block; margin-top: 0.5rem; color: var(--theme-muted); font-size: var(--theme-font-size-caption);
+}

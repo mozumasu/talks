@@ -1,0 +1,32 @@
+
+.gw-fig[data-v-a08de479] { display: block; width: 100%; max-height: 12rem; margin-top: 0.5rem; color: var(--theme-text);
+}
+.gw-fig .panel[data-v-a08de479] { fill: none; stroke: var(--theme-gray-300, #d1d5db); stroke-width: 1.5;
+}
+.gw-fig .panel-title[data-v-a08de479] { fill: currentColor; font-size: 15px; font-weight: 700; text-anchor: middle;
+}
+.gw-fig .res[data-v-a08de479] { fill: var(--theme-gray-50); stroke: var(--theme-gray-500); stroke-width: 1.5;
+}
+.gw-fig .res.gw[data-v-a08de479] { fill: #fff; stroke: var(--theme-navy);
+}
+.gw-fig .res.route[data-v-a08de479] { fill: var(--theme-red-50); stroke: var(--theme-red); stroke-width: 2;
+}
+.gw-fig .res-title[data-v-a08de479] { fill: var(--theme-navy); font-size: 14px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+}
+.gw-fig .res-title.route[data-v-a08de479] { fill: var(--theme-red);
+}
+.gw-fig .res-note[data-v-a08de479] { fill: var(--theme-gray-700); font-size: 11px; text-anchor: middle; dominant-baseline: central;
+}
+.gw-fig .link[data-v-a08de479] { stroke: var(--theme-gray-500); stroke-width: 1.5;
+}
+.gw-fig .owner[data-v-a08de479] { fill: var(--theme-navy); font-size: 12px; font-weight: 700; text-anchor: middle;
+}
+.gw-fig .owner.route[data-v-a08de479] { fill: var(--theme-red);
+}
+.gw-notes[data-v-a08de479] {
+  font-size: 0.72rem;
+}
+.gw-notes li[data-v-a08de479] {
+  margin: 0;
+  line-height: 1.5;
+}
