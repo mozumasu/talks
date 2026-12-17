@@ -11,60 +11,53 @@ title: Pod を Fargate から Node に移す
 routeAlias: move-pods
 ---
 
-Pod の行き先は*作る時点*で決まる。*注釈*があると、Fargate プロファイルに合っても *Auto Mode の Node へ*
+Pod の行き先は*作る時点*で決まる。webhook は Fargate プロファイルより*先に注釈を見る*
 
-<svg class="move-fig" viewBox="0 0 760 330" role="img" aria-label="Pod を作ると、まず EKS の webhook が、注釈がなく Fargate プロファイルに合うかを見る。合えば fargate-scheduler に書き換えられて Fargate で動き、ここで行き先が決まるので Auto Mode は関わらない。合わなければふつうのスケジューラーが今ある Node から置き場所を探し、置けなければ Auto Mode が Node を立てる。移すには、Pod に compute-type: ec2 の注釈を付けて同期する。注釈があると、プロファイルに合っても webhook は Fargate に送らないので、作り直した Pod は ② ③ で Node へ行く。動いていた Fargate の Pod は Deployment のローリングアップデートで入れ替わり、注釈を外せば Fargate に戻る。注釈だけだと残っていた Fargate の Node に割り当てられて UnsupportedPodSpec で失敗したので、nodeSelector も付ける">
+<svg class="move-fig" viewBox="0 0 760 250" role="img" aria-label="Pod を作ると、EKS の webhook が 2 つのことを順に見る。1 つ目は、compute-type: ec2 の注釈があるか。あれば、Fargate プロファイルを見ずに、ふつうのスケジューラーへ回す。なければ 2 つ目として、Fargate プロファイルに合うかを見る。合えば fargate-scheduler に回されて Fargate の VM で動き、Auto Mode は関わらない。合わなければふつうのスケジューラーへ回す。ふつうのスケジューラーは今ある Node から置き場所を探し、置けなければ Auto Mode が Node を立てる。注釈が先に見られるので、プロファイルを消さなくても、作り直した Pod は Node へ行く">
   <defs>
     <marker id="move-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0,0 L10,5 L0,10 z" class="arrow-head" />
     </marker>
+    <marker id="move-arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" class="arrow-head red" />
+    </marker>
   </defs>
   <!-- 作る -->
-  <rect class="pod" x="6" y="78" width="96" height="50" rx="8" />
-  <text class="pod-t" x="54" y="103">Pod を作る</text>
-  <line class="flow" x1="102" y1="103" x2="128" y2="103" marker-end="url(#move-arrow)" />
-  <!-- ① webhook -->
-  <rect class="step" x="130" y="64" width="160" height="78" rx="8" />
-  <text class="num" x="146" y="82">①</text>
-  <text class="step-t" x="218" y="84">EKS の webhook</text>
-  <text class="step-n" x="210" y="108">注釈がなく、Fargate の</text>
-  <text class="step-n" x="210" y="126">プロファイルに合う?</text>
+  <rect class="pod" x="6" y="42" width="84" height="46" rx="8" />
+  <text class="pod-t" x="48" y="65">Pod を作る</text>
+  <line class="flow" x1="90" y1="65" x2="110" y2="65" marker-end="url(#move-arrow)" />
+  <!-- webhook の中で、注釈、プロファイルの順に見る -->
+  <rect class="frame" x="112" y="6" width="376" height="112" rx="10" />
+  <text class="frame-t" x="124" y="22">EKS の webhook が順に見る</text>
+  <rect class="step red" x="124" y="36" width="164" height="58" rx="8" />
+  <text class="step-t red" x="206" y="56">① 注釈がある?</text>
+  <text class="step-n mono" x="206" y="77">compute-type: ec2</text>
+  <line class="flow" x1="288" y1="65" x2="318" y2="65" marker-end="url(#move-arrow)" />
+  <text class="br mid" x="303" y="54">ない</text>
+  <rect class="step" x="320" y="36" width="156" height="58" rx="8" />
+  <text class="step-t" x="398" y="56">② Fargate プロファイル</text>
+  <text class="step-t" x="398" y="76">に合う?</text>
   <!-- 合う: Fargate -->
-  <path class="flow" d="M290,84 H330 V36 H360" marker-end="url(#move-arrow)" />
-  <text class="br" x="336" y="28">合う</text>
-  <rect class="fg" x="362" y="10" width="200" height="54" rx="8" />
-  <text class="step-t" x="462" y="30">fargate-scheduler へ</text>
-  <text class="step-n" x="462" y="50">ここで決まる</text>
-  <line class="flow" x1="562" y1="37" x2="592" y2="37" marker-end="url(#move-arrow)" />
-  <rect class="vm" x="594" y="10" width="160" height="54" rx="8" />
-  <text class="step-t" x="674" y="30">Fargate の VM</text>
-  <text class="step-n" x="674" y="50">Auto Mode は関わらない</text>
-  <!-- 合わない: ② → ③ -->
-  <path class="flow" d="M290,122 H330 V168 H360" marker-end="url(#move-arrow)" />
-  <text class="br" x="284" y="186">合わない</text>
-  <rect class="step" x="362" y="140" width="200" height="56" rx="8" />
-  <text class="num" x="376" y="156">②</text>
-  <text class="step-t" x="470" y="158">ふつうのスケジューラー</text>
-  <text class="step-n" x="462" y="180">今ある Node から探す</text>
-  <line class="flow" x1="562" y1="168" x2="592" y2="168" marker-end="url(#move-arrow)" />
-  <rect class="am" x="594" y="140" width="160" height="56" rx="8" />
-  <text class="num red" x="608" y="156">③</text>
-  <text class="step-t red" x="682" y="158">Auto Mode</text>
-  <text class="step-n" x="674" y="180">置けなければ Node を立てる</text>
-  <!-- 移し方 -->
-  <line class="sep" x1="6" y1="222" x2="754" y2="222" />
-  <text class="sec" x="6" y="244">移し方</text>
-  <rect class="chip" x="64" y="232" width="152" height="26" rx="13" />
-  <text class="chip-t" x="140" y="245">1. Pod に注釈を付ける</text>
-  <line class="flow" x1="216" y1="245" x2="234" y2="245" marker-end="url(#move-arrow)" />
-  <rect class="chip" x="236" y="232" width="170" height="26" rx="13" />
-  <text class="chip-t" x="321" y="245">2. 同期して Pod を作り直す</text>
-  <line class="flow" x1="406" y1="245" x2="424" y2="245" marker-end="url(#move-arrow)" />
-  <rect class="chip done" x="426" y="232" width="328" height="26" rx="13" />
-  <text class="chip-t white" x="590" y="245">プロファイルを消さずに Auto Mode の Node で Ready</text>
-  <text class="foot red" x="380" y="278">注釈 compute-type: ec2 があると、プロファイルに合っても①で「合わない」→ ②③ で Node へ</text>
-  <text class="foot" x="380" y="300">動いていた Fargate の Pod は、ローリングアップデートで入れ替わる。注釈を外せば Fargate に戻る</text>
-  <text class="foot" x="380" y="320">注釈だけだと、残っていた Fargate の Node に割り当てられ UnsupportedPodSpec で失敗した。nodeSelector (compute-type: auto) も付ける</text>
+  <line class="flow" x1="476" y1="65" x2="524" y2="65" marker-end="url(#move-arrow)" />
+  <text class="br mid" x="506" y="54">合う</text>
+  <rect class="vm" x="526" y="38" width="228" height="54" rx="8" />
+  <text class="step-t" x="640" y="56">fargate-scheduler → Fargate</text>
+  <text class="step-n" x="640" y="77">Auto Mode は関わらない</text>
+  <!-- 合わない: ふつうのスケジューラー -->
+  <line class="flow" x1="398" y1="94" x2="398" y2="148" marker-end="url(#move-arrow)" />
+  <text class="br" x="406" y="134">合わない</text>
+  <!-- 注釈がある: ② を飛ばす -->
+  <path class="flow red" d="M206,94 V177 H318" marker-end="url(#move-arrow-red)" />
+  <text class="br red" x="214" y="134">ある</text>
+  <text class="br red mid" x="262" y="166">② を見ない</text>
+  <rect class="step" x="320" y="150" width="180" height="54" rx="8" />
+  <text class="step-t" x="410" y="168">ふつうのスケジューラー</text>
+  <text class="step-n" x="410" y="189">今ある Node から探す</text>
+  <line class="flow" x1="500" y1="177" x2="524" y2="177" marker-end="url(#move-arrow)" />
+  <rect class="am" x="526" y="150" width="228" height="54" rx="8" />
+  <text class="step-t red" x="640" y="168">Auto Mode の Node</text>
+  <text class="step-n" x="640" y="189">置けなければ Node を立てる</text>
+  <text class="foot red" x="380" y="236">① が先なので、Fargate プロファイルに合う Pod も、注釈 1 つで Node へ行く</text>
 </svg>
 
 <p class="move-cap">実際に変えるところ: <Link to="compute-type-values">values の 1 行</Link></p>
@@ -90,15 +83,18 @@ Pod の行き先は*作る時点*で決まる。*注釈*があると、Fargate �
 .move-fig .step-t.red { fill: var(--theme-red); }
 .move-fig .step-n { fill: var(--theme-gray-700); font-size: 11px; text-anchor: middle; dominant-baseline: central; }
 .move-fig .br { fill: var(--theme-gray-700); font-size: 11px; font-weight: 700; }
+.move-fig .br.mid { text-anchor: middle; }
+.move-fig .br.red { fill: var(--theme-red); }
+/* webhook が見る 2 つを、1 つの枠でくくる */
+.move-fig .frame { fill: var(--theme-gray-50); stroke: var(--theme-gray-500); stroke-width: 1; stroke-dasharray: 4 3; }
+.move-fig .frame-t { fill: var(--theme-gray-700); font-size: 11px; font-weight: 700; dominant-baseline: central; }
+.move-fig .step.red { stroke: var(--theme-red); stroke-width: 2; }
+.move-fig .step-n.mono { font-family: var(--slidev-code-font-family, monospace); }
+.move-fig .flow.red { stroke: var(--theme-red); stroke-width: 2.5; }
+.move-fig .arrow-head.red { fill: var(--theme-red); }
 .move-fig .flow { fill: none; stroke: var(--theme-gray-500); stroke-width: 1.5; }
 .move-fig .arrow-head { fill: var(--theme-gray-500); }
-.move-fig .sep { stroke: var(--theme-gray-300, #d1d5db); stroke-width: 1; }
-.move-fig .sec { fill: currentColor; font-size: 13px; font-weight: 700; dominant-baseline: central; }
-.move-fig rect.chip { fill: #fff; stroke: var(--theme-red); stroke-width: 1.5; }
-.move-fig rect.chip.done { fill: var(--theme-red); }
-.move-fig .chip-t { fill: var(--theme-red); font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
-.move-fig .chip-t.white { fill: #fff; }
-.move-fig .foot { fill: var(--theme-gray-700); font-size: 11px; text-anchor: middle; dominant-baseline: central; }
+.move-fig .foot { fill: var(--theme-gray-700); font-size: 13px; text-anchor: middle; dominant-baseline: central; }
 .move-fig .foot.red { fill: var(--theme-red); font-weight: 700; }
 </style>
 
@@ -107,11 +103,11 @@ Pod の行き先は*作る時点*で決まる。*注釈*があると、Fargate �
 
 Pod の行き先は、Pod を作る時点で決まります。Pod を作ると、まず EKS の webhook が見ます。Fargate プロファイルに合う Pod は、Fargate 用のスケジューラーに回されて、Fargate で動きます。合わない Pod は、ふつうのスケジューラーが今ある Node から置き場所を探します。置けなければ、Auto Mode が Node を立てます。
 
-ここで、Pod に compute-type: ec2 という注釈を付けておくと、プロファイルに合っていても、webhook は Fargate に回しません。つまり、プロファイルを消さずに、Pod を Node へ移せます。
+ただし webhook は、プロファイルより先に注釈を見ます。Pod に compute-type: ec2 という注釈があると、プロファイルに合っていても、Fargate に回しません。つまり、プロファイルを消さずに、Pod を Node へ移せます。
 
 移し方は、Pod に注釈を付けて、同期して Pod を作り直すだけです。ローリングアップデートで入れ替わります。注釈を外せば、Fargate に戻ります。
 
-1 つ注意があります。注釈だけだと、残っていた Fargate の Node に割り当てられて失敗しました。そのため、nodeSelector も一緒に付けています。
+1 つ注意があります。注釈だけだと、残っていた Fargate の Node に割り当てられて、UnsupportedPodSpec で失敗しました。そのため、nodeSelector も一緒に付けています。
 -->
 
 ---
@@ -132,7 +128,6 @@ overrides:
     computeType: ec2
 ```
 
-<p class="ctv-n">環境ごとにも、Web API・非同期ジョブなどワークロードごとにも変えられる</p>
 <p class="ctv-n">戻すときは <code>fargate</code> に戻して同期する</p>
 </div>
 <div>
@@ -182,7 +177,7 @@ routeAlias: migration-steps
 
 クラスターは作り直さず、*Pod の注釈*で 1 つずつ Fargate から Node へ移す
 
-<svg class="ms-fig" viewBox="0 0 760 330" role="img" aria-label="移行の手順。1 Auto Mode を有効にする: IAM ロールに権限を足す。2 Node を用意する: 組み込みの NodePool は設定を変えられないので、NodeClass と NodePool を自分で apply する。試しの Pod で Node を立て、ログと監視の DaemonSet が動くかを見る。3 注釈で 1 つずつ移す: 移したばかりの Pod が追い出されないよう、先に consolidation を止める。次に ALB の DNS を組み込みの ALB に切り替える。そのあと、Pod に compute-type: ec2 の注釈を付けて同期する。4 Fargate を片付ける: プロファイルは最後まで残し、全部移して 1〜2 営業日見てから消す。system は最後で、coredns は先に Node へ移す。戻すときは注釈を外して同期する。プロファイルを消したあとも、作り直して restart で戻せた">
+<svg class="ms-fig" viewBox="0 0 760 330" role="img" aria-label="移行の手順。1 Auto Mode を有効にする: IAM ロールに権限を足す。2 Node を用意する: NodeClass と NodePool を自分で apply する。3 注釈で 1 つずつ移す: 移したばかりの Pod が追い出されないよう、先に consolidation を止める。そのあと、Pod に compute-type: ec2 の注釈を付けて同期する。4 Fargate を片付ける: プロファイルは最後まで残し、全部移して 1〜2 営業日見てから消す。戻すときは注釈を外して同期する">
   <defs>
     <marker id="ms-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0,0 L10,5 L0,10 z" fill="context-stroke" />
@@ -227,11 +222,8 @@ routeAlias: migration-steps
       <rect class="node" x="204" y="136" width="158" height="38" rx="5" />
       <rect class="pod ds" x="212" y="148" width="30" height="14" rx="2" /><rect class="pod ds" x="246" y="148" width="30" height="14" rx="2" />
     </g>
-    <text class="note em" x="204" y="192">組み込みは設定を変えられない</text>
-    <text class="note" x="204" y="208">→ NodeClass と NodePool を</text>
-    <text class="note" x="204" y="224">自分で apply する</text>
-    <text class="note" x="204" y="240">試しの Pod で Node を立て、</text>
-    <text class="note" x="204" y="256">ログ・監視が動くかを見る</text>
+    <text class="note em" x="204" y="192">NodeClass と NodePool を</text>
+    <text class="note em" x="204" y="208">自分で apply する</text>
   </g>
   <path v-click="1" class="step-arrow" d="M374,147 H386" marker-end="url(#ms-arrow)" />
 
@@ -250,9 +242,8 @@ routeAlias: migration-steps
     </g>
     <text class="note em" x="398" y="192">consolidation を先に止める</text>
     <text class="note" x="398" y="208">(移した Pod が追い出される)</text>
-    <text class="note" x="398" y="224">ALB の DNS を切り替える</text>
-    <text class="note" x="398" y="240">注釈を付けて同期</text>
-    <text class="note mono" x="398" y="256">compute-type: ec2</text>
+    <text class="note" x="398" y="224">注釈を付けて同期</text>
+    <text class="note mono" x="398" y="240">compute-type: ec2</text>
   </g>
   <path v-click="2" class="step-arrow" d="M568,147 H580" marker-end="url(#ms-arrow)" />
 
@@ -270,18 +261,16 @@ routeAlias: migration-steps
     <g class="pop"><rect class="pod app" x="722" y="148" width="22" height="14" rx="2" /></g>
     <text class="note em" x="592" y="200">プロファイルは最後まで残す</text>
     <text class="note" x="592" y="218">1〜2 営業日 見てから消す</text>
-    <text class="note" x="592" y="236">system は最後</text>
-    <text class="note" x="592" y="254">(coredns は先に Node へ)</text>
   </g>
 
   <!-- 戻すとき -->
   <g v-click="3">
     <rect class="back" x="0" y="286" width="760" height="38" rx="8" />
-    <text class="back-t" x="380" y="305">戻すとき: 注釈を外して同期。プロファイルを消したあとも、作り直して restart で戻せた (約 12 秒で ACTIVE)</text>
+    <text class="back-t" x="380" y="305">戻すとき: 注釈を外して同期すれば、Fargate に戻る</text>
   </g>
 </svg>
 
-<p class="ms-cap">dev の測定: Web API は入れ替えでは止まらず、止まったのは consolidation が Pod を追い出したとき (約 86 秒) / 仕組み: <Link to="move-pods">Pod を Fargate から Node に移す</Link> / <Link to="cluster-role">ロールに足す権限</Link></p>
+<p class="ms-cap">仕組み: <Link to="move-pods">Pod を Fargate から Node に移す</Link> / <Link to="cluster-role">ロールに足す権限</Link></p>
 
 <div class="refs">
 

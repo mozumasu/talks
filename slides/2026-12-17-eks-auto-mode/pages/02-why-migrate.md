@@ -795,17 +795,14 @@ Fargate では取れなかった <em>Node の証拠が取れる</em><br>ただ�
   <div class="ii-card">
     <b class="ii-t">Node のログ</b>
     <p class="ii-how"><Link to="evidence-howto">NodeDiagnostic</Link></p>
-    <p class="ii-r">約 10 秒。kubelet・iptables など 94 ファイル</p>
   </div>
   <div class="ii-card">
     <b class="ii-t">ディスク</b>
     <p class="ii-how"><Link to="evidence-howto">EBS のスナップショット</Link></p>
-    <p class="ii-r">root と data の 2 つのボリュームとも取れた</p>
   </div>
   <div class="ii-card">
     <b class="ii-t">メモリ</b>
     <p class="ii-how"><Link to="evidence-howto"><code>kubectl debug node</code></Link> + <a href="https://github.com/microsoft/avml" target="_blank">AVML</a></p>
-    <p class="ii-r">メモリ 4 GB の Node で 16 秒</p>
   </div>
 </div>
 
@@ -828,20 +825,19 @@ Fargate では取れなかった <em>Node の証拠が取れる</em><br>ただ�
 
 
 <style>
-.ii-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.2rem 0 1rem; }
-.ii-card { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; padding: 1rem 0.8rem; border: 1.5px solid var(--theme-gray-300, #d1d5db); border-radius: 10px; background: #fff; text-align: center; }
-.ii-t { color: var(--theme-text); font-size: 1.05rem; }
+.ii-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.6rem 0 1.4rem; }
+.ii-card { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; padding: 1.7rem 0.8rem; border: 1.5px solid var(--theme-gray-300, #d1d5db); border-radius: 10px; background: #fff; text-align: center; }
+.ii-t { color: var(--theme-text); font-size: 1.3rem; }
 /* カードの中のリンクは赤にせず、下線だけでリンクと分かるようにする */
 .slidev-layout .ii-how a, .slidev-layout .ii-how a code { color: var(--theme-navy); }
-.slidev-layout .ii-how { margin: 0; font-weight: 700; color: var(--theme-navy); font-size: 0.85rem; }
-.slidev-layout .ii-r { margin: 0; color: var(--theme-muted); font-size: var(--theme-font-size-caption); line-height: 1.5; }
+.slidev-layout .ii-how { margin: 0; font-weight: 700; color: var(--theme-navy); font-size: 1.05rem; }
 /* 下の段は、左に気をつけること、右に対応したこと */
 .ii-foot { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1rem; }
-.ii-box { padding: 0.7rem 1rem; border-left: 4px solid var(--theme-gray-500); background: var(--theme-gray-50); border-radius: 0 8px 8px 0; }
+.ii-box { padding: 1.1rem 1.3rem; border-left: 4px solid var(--theme-gray-500); background: var(--theme-gray-50); border-radius: 0 8px 8px 0; }
 .ii-box.is-dec { border-left-color: var(--theme-red); background: var(--theme-red-50); }
-.ii-h { display: block; margin-bottom: 0.2rem; color: var(--theme-gray-700); font-size: var(--theme-font-size-caption); }
+.ii-h { display: block; margin-bottom: 0.4rem; color: var(--theme-gray-700); font-size: var(--theme-font-size-caption); }
 .ii-box.is-dec .ii-h { color: var(--theme-red); }
-.slidev-layout .ii-box p { margin: 0; font-size: 0.9rem; line-height: 1.6; }
+.slidev-layout .ii-box p { margin: 0; font-size: 1rem; line-height: 1.7; }
 .slidev-layout .ii-box.is-dec p { color: var(--theme-red); font-weight: 700; }
 </style>
 
@@ -872,54 +868,59 @@ routeAlias: requests-limits
 
 Node に Pod を詰めるので、*requests がそのまま Pod の置き場所を決める*
 
-<svg class="req-fig" viewBox="0 0 760 220" role="img" aria-label="Fargate では Pod ごとに VM が立ち、requests は VM の大きさに切り上げられるので、requests が小さくても困らなかった。DaemonSet も載らない。Auto Mode では 1 つの Node に Pod を詰め、DaemonSet が Node ごとに載る。2 vCPU の Node では約 0.65 vCPU を DaemonSet が使う。実測で決め直した値は 3 つ。メモリは prod のピークに 1 割を足し、requests と limits を同じにする。CPU は requests をふだんの使用量にし、limits は外す。NodePool の上限は、requests の合計に DaemonSet と Node の数の積を足す。">
+<svg class="req-fig" viewBox="0 0 760 268" role="img" aria-label="Fargate では Pod ごとに VM が立ち、requests は VM の大きさに切り上げられるので、requests が小さくても困らなかった。DaemonSet も載らない。Auto Mode では 1 つの Node に requests を見て Pod を詰め、DaemonSet が Node ごとに載る。2 vCPU の Node では約 0.65 vCPU を DaemonSet が使う。小さい requests のままだと、Node に詰めすぎるか、NodePool の上限に当たって Pending になる。実測で決め直した値は 3 つ。メモリは prod のピークに 1 割を足し、requests と limits を同じにする。CPU は requests をふだんの使用量にし、limits は外す。NodePool の上限は、requests の合計に DaemonSet と Node の数の積を足す。">
   <defs>
     <marker id="req-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0,0 L10,5 L0,10 z" class="arrow-head" />
     </marker>
   </defs>
-  <!-- Fargate -->
+  <!-- Fargate: Pod ごとに VM が 1 つ -->
   <text class="row-h gray" x="6" y="10">Fargate</text>
-  <rect class="old" x="6" y="26" width="110" height="56" rx="8" />
-  <text class="old-title" x="61" y="44">Pod</text>
-  <text class="note" x="61" y="66">requests 25m</text>
-  <line class="flow" x1="116" y1="54" x2="142" y2="54" marker-end="url(#req-arrow)" />
-  <rect class="old" x="144" y="26" width="200" height="56" rx="8" />
-  <text class="old-title" x="244" y="44">Pod ごとの VM</text>
-  <text class="note" x="244" y="66">0.25 vCPU に切り上げ</text>
-  <text class="note start" x="6" y="100">小さい requests でも困らない。DaemonSet は載らない</text>
-  <!-- Auto Mode -->
-  <text class="row-h" x="400" y="10">Auto Mode</text>
-  <rect class="node" x="400" y="26" width="354" height="56" rx="8" />
-  <text class="note start" x="408" y="38">Node (2 vCPU)</text>
-  <rect class="ds" x="408" y="48" width="113" height="26" rx="4" />
-  <text class="ds-t" x="464" y="61">DaemonSet 0.65</text>
-  <rect class="pod" x="525" y="48" width="44" height="26" rx="4" />
-  <rect class="pod" x="573" y="48" width="70" height="26" rx="4" />
-  <rect class="pod" x="647" y="48" width="30" height="26" rx="4" />
-  <rect class="pod" x="681" y="48" width="58" height="26" rx="4" />
-  <text class="note start" x="400" y="100">dev で検証すると、DaemonSet だけで Node の約 3 分の 1 を使った</text>
-  <!-- 決め直した値 -->
   <g>
-    <text class="row-h" x="6" y="134">実測で決め直した</text>
-    <rect class="fixed" x="6" y="148" width="240" height="68" rx="8" />
-    <text class="fixed-title" x="126" y="168">メモリ</text>
-    <text class="note" x="126" y="188">prod のピーク ＋1 割</text>
-    <text class="note" x="126" y="206">requests ＝ limits</text>
-    <rect class="fixed" x="260" y="148" width="240" height="68" rx="8" />
-    <text class="fixed-title" x="380" y="168">CPU</text>
-    <text class="note" x="380" y="188">requests はふだんの使用量</text>
-    <text class="note" x="380" y="206">limits は外す</text>
-    <rect class="fixed" x="514" y="148" width="240" height="68" rx="8" />
-    <text class="fixed-title" x="634" y="168">NodePool の上限</text>
-    <text class="note" x="634" y="188">requests の合計</text>
-    <text class="note" x="634" y="206">＋ DaemonSet × Node の数</text>
+    <rect class="old" x="6" y="24" width="106" height="60" rx="8" />
+    <text class="vm-t" x="59" y="38">VM 0.25 vCPU</text>
+    <rect class="pod old-pod" x="24" y="50" width="70" height="24" rx="4" />
+    <text class="pod-t" x="59" y="62">Pod 25m</text>
+    <rect class="old" x="124" y="24" width="106" height="60" rx="8" />
+    <text class="vm-t" x="177" y="38">VM 0.25 vCPU</text>
+    <rect class="pod old-pod" x="142" y="50" width="70" height="24" rx="4" />
+    <text class="pod-t" x="177" y="62">Pod 25m</text>
+    <rect class="old" x="242" y="24" width="106" height="60" rx="8" />
+    <text class="vm-t" x="295" y="38">VM 0.25 vCPU</text>
+    <rect class="pod old-pod" x="260" y="50" width="70" height="24" rx="4" />
+    <text class="pod-t" x="295" y="62">Pod 25m</text>
   </g>
+  <text class="note start" x="6" y="102">Pod ごとに VM。小さい requests は切り上げられる</text>
+  <line class="flow" x1="358" y1="54" x2="390" y2="54" marker-end="url(#req-arrow)" />
+  <!-- Auto Mode: 1 つの Node に詰める -->
+  <text class="row-h" x="400" y="10">Auto Mode</text>
+  <rect class="node" x="400" y="24" width="354" height="60" rx="8" />
+  <text class="vm-t start" x="410" y="38">Node 2 vCPU</text>
+  <rect class="ds" x="408" y="50" width="113" height="24" rx="4" />
+  <text class="ds-t" x="464" y="62">DaemonSet 0.65</text>
+  <rect class="pod" x="525" y="50" width="44" height="24" rx="4" />
+  <rect class="pod" x="573" y="50" width="70" height="24" rx="4" />
+  <rect class="pod" x="647" y="50" width="30" height="24" rx="4" />
+  <rect class="pod" x="681" y="50" width="62" height="24" rx="4" />
+  <text class="note start" x="400" y="102">requests を見て詰める。DaemonSet が約 3 分の 1 を使う</text>
+  <!-- そのままだと起きること -->
+  <rect class="warn" x="6" y="120" width="748" height="30" rx="6" />
+  <text class="warn-t" x="380" y="135">小さい requests のままだと、Node に詰めすぎるか、NodePool の上限に当たって Pending になる</text>
+  <!-- 決め直した値 -->
+  <text class="row-h red" x="6" y="170">実測で決め直した</text>
+  <rect class="fixed" x="6" y="184" width="240" height="80" rx="8" />
+  <text class="fixed-title" x="126" y="204">メモリ</text>
+  <text class="fixed-key" x="126" y="226">requests ＝ limits</text>
+  <text class="note" x="126" y="247">prod のピーク ＋ 1 割</text>
+  <rect class="fixed" x="260" y="184" width="240" height="80" rx="8" />
+  <text class="fixed-title" x="380" y="204">CPU</text>
+  <text class="fixed-key" x="380" y="226">limits は外す</text>
+  <text class="note" x="380" y="247">requests はふだんの使用量</text>
+  <rect class="fixed" x="514" y="184" width="240" height="80" rx="8" />
+  <text class="fixed-title" x="634" y="204">NodePool の上限</text>
+  <text class="fixed-key" x="634" y="226">requests の合計</text>
+  <text class="note" x="634" y="247">＋ DaemonSet × Node の数</text>
 </svg>
-
-<div class="req-done">
-  <p>Fargate のときの小さい requests のままだと、Node に詰めすぎるか、<em>NodePool の上限に当たって Pending になる</em></p>
-</div>
 
 <div class="refs">
 
@@ -928,25 +929,30 @@ Node に Pod を詰めるので、*requests がそのまま Pod の置き場所�
 </div>
 
 <style>
-.req-fig { display: block; width: 100%; max-height: 15rem; margin-top: 0.5rem; color: var(--theme-text); }
-.req-fig .row-h { fill: var(--theme-navy); font-size: 12px; font-weight: 700; dominant-baseline: central; }
+.req-fig { display: block; width: 100%; max-height: 20.5rem; margin-top: 0.6rem; color: var(--theme-text); }
+.req-fig .row-h { fill: var(--theme-navy); font-size: 13px; font-weight: 700; dominant-baseline: central; }
 .req-fig .row-h.gray { fill: var(--theme-gray-700); }
-.req-fig .note { fill: var(--theme-gray-700); font-size: 11px; text-anchor: middle; dominant-baseline: central; }
+.req-fig .row-h.red { fill: var(--theme-red); }
+.req-fig .note { fill: var(--theme-gray-700); font-size: 12px; text-anchor: middle; dominant-baseline: central; }
 .req-fig .note.start { text-anchor: start; }
 .req-fig .flow { stroke: var(--theme-gray-500); stroke-width: 2; }
 .req-fig .arrow-head { fill: var(--theme-gray-500); }
 /* Fargate は、この先使わないので点線のグレーで描く */
 .req-fig rect.old { fill: #fff; stroke: var(--theme-gray-500); stroke-width: 1.5; stroke-dasharray: 5 3; }
-.req-fig .old-title { fill: var(--theme-gray-700); font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.req-fig .vm-t { fill: var(--theme-gray-700); font-size: 10.5px; text-anchor: middle; dominant-baseline: central; }
+.req-fig .vm-t.start { text-anchor: start; }
 .req-fig rect.node { fill: #fff; stroke: var(--theme-navy); stroke-width: 1.5; }
 .req-fig rect.ds { fill: var(--theme-gray-500); }
 .req-fig .ds-t { fill: #fff; font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
 .req-fig rect.pod { fill: var(--theme-navy); }
-.req-fig rect.fixed { fill: var(--theme-gray-50); stroke: var(--theme-navy); stroke-width: 1.5; }
-.req-fig .fixed-title { fill: var(--theme-navy); font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
-/* 対応したことと、その理由を 1 行ずつ並べる */
-.req-done { margin-top: 0.6rem; }
-.slidev-layout .req-done p { margin: 0; font-size: 0.85rem; line-height: 1.7; }
+.req-fig rect.pod.old-pod { fill: var(--theme-gray-500); }
+.req-fig .pod-t { fill: #fff; font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+/* そのままだと起きることを、上の比較と下の対応のあいだに帯で置く */
+.req-fig rect.warn { fill: var(--theme-gray-50); stroke: var(--theme-gray-500); stroke-width: 1; }
+.req-fig .warn-t { fill: var(--theme-text); font-size: 12.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.req-fig rect.fixed { fill: var(--theme-red-50); stroke: var(--theme-red); stroke-width: 1.5; }
+.req-fig .fixed-title { fill: var(--theme-gray-700); font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.req-fig .fixed-key { fill: var(--theme-red); font-size: 15px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
 </style>
 
 <!--
@@ -1237,7 +1243,7 @@ Auto Mode では、*Pod の数より多く* VPC の IP を使う
   <rect class="ip-c is-free" x="516" y="210" width="14" height="14" rx="2"/><text class="ip-lg" x="536" y="222">サブネットの空き</text>
 </svg>
 
-- まとめて取るのは、Pod を速く起動し、1 台に多く載せるため
+- まとめて取るのは、Pod を速く起動して 1 台に多く載せるため
 - Pod が 16 個を超えると、次の 16 個を取る。使わなくなった IP も、しばらく持ってから返す (cooldown)
 - サブネットが細切れで /28 が取れないときは、1 個ずつ (/32) 取る
 
@@ -1668,13 +1674,13 @@ Fargate では、組み込みの Fluent Bit が Pod のログを送ってくれ�
 2 つ目は送り先です。Fargate のときと同じ CloudWatch Logs のロググループに送っています。CloudWatch Logs から New Relic へ転送する仕組みを自前で用意しているので、それをそのまま使うためです。アラートも変えずに済みます。
 -->
 ---
-title: "9. ALB: 新しい ALB を作り、DNS で切り替える"
+title: "9. ALB: 組み込みの ALB を作り、DNS で切り替える"
 # それぞれどう決めたか の 9 からリンクする
 routeAlias: alb-switch
 clicks: 1
 ---
 
-今の ALB は組み込みに*引き継げない*。*2 つの ALB を並べて*、DNS の向き先を切り替える
+今の ALB は Auto Mode に*引き継げない*。*組み込みの係に ALB をもう 1 つ作らせて*、DNS で切り替える
 
 <svg class="albf" viewBox="0 0 760 250" role="img" aria-label="DNS の向き先を、AWS Load Balancer Controller が作った今の ALB から、Auto Mode の組み込みが作った新しい ALB に切り替える。2 つの ALB は別々の Ingress から作られ、どちらも同じ Pod をターゲットにする。Pod は Fargate にあっても Node にあってもよい">
   <defs>
@@ -1688,12 +1694,12 @@ clicks: 1
   <!-- 今の ALB -->
   <rect class="box" x="262" y="14" width="230" height="88" rx="8" />
   <text class="t" x="377" y="40">今の ALB</text>
-  <text class="sub" x="377" y="60">AWS Load Balancer Controller が作る</text>
+  <text class="sub" x="377" y="60">自分で入れた LB Controller が作った</text>
   <text class="mono" x="377" y="84">Ingress: api</text>
   <!-- 新しい ALB -->
   <rect class="box is-new" x="262" y="148" width="230" height="88" rx="8" />
-  <text class="t is-new" x="377" y="174">新しい ALB</text>
-  <text class="sub" x="377" y="194">Auto Mode の組み込みが作る</text>
+  <text class="t is-new" x="377" y="174">Auto Mode 組み込みの ALB</text>
+  <text class="sub" x="377" y="194">Ingress を足すと、組み込みの係が作る</text>
   <text class="mono" x="377" y="218">Ingress: api-auto</text>
   <!-- Pod -->
   <rect class="box" x="600" y="70" width="150" height="110" rx="8" />
@@ -1716,7 +1722,7 @@ clicks: 1
 </svg>
 
 <div class="albf-done">
-  <p>新しい ALB は <em>Fargate の Pod も</em>ターゲットにできた。ALB の切り替えと Node への移行を分けて進められる</p>
+  <p>組み込みの ALB は <em>Fargate の Pod も</em>ターゲットにできた。ALB の切り替えと Node への移行を分けて進められる</p>
 </div>
 
 <style>
