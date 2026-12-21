@@ -1,0 +1,258 @@
+/* 会場の後ろからも読めるよう、テーマの本文と補足の文字を一回り大きくする
+   (テーマの標準は本文 0.875rem、補足 0.625rem) */
+:root {
+  --theme-font-size-body: 1.125rem;
+  --theme-font-size-caption: 0.85rem;
+}
+
+/* 強調 (*...*) は和文の斜体が崩れるので、斜体にせず赤の太字にする */
+.slidev-layout em {
+  color: var(--theme-red);
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* 参考にしたドキュメントへのリンク。コピーライトの上に小さく置く */
+.refs {
+  position: absolute;
+  left: 3.5rem;
+  right: 3.5rem;
+  bottom: 2.25rem;
+  color: var(--theme-muted);
+  font-size: 0.7rem;
+}
+
+.refs p {
+  margin: 0;
+}
+
+/* スライドの結びのひとこと */
+.slidev-layout .lesson {
+  margin: 0.75rem 0 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.slidev-layout .lead {
+  margin: 0.5rem 0 0;
+  font-weight: 700;
+}
+
+/* 環境ごとにコピーした 3 つの YAML */
+.copies {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.copy {
+  position: relative;
+  padding: 0.75rem 1rem 1rem;
+  border-radius: var(--theme-radius-md);
+  background: var(--theme-gray-50);
+}
+
+.slidev-layout .copy p {
+  margin: 0 0 0.4rem;
+  color: var(--theme-muted);
+  font-size: var(--theme-font-size-caption);
+  font-weight: 700;
+}
+
+.copy pre {
+  margin: 0;
+  color: var(--theme-navy);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.copy pre span {
+  display: block;
+  margin: 0 -0.4rem;
+  padding: 0 0.4rem;
+  border-radius: var(--theme-radius-sm);
+}
+
+/* 違う行だけを残し、同じ行を薄くする */
+.copies.is-diff pre span:not(.diff) {
+  opacity: 0.3;
+}
+
+.copies.is-diff .diff {
+  background: var(--theme-red-50);
+  color: var(--theme-red-700);
+  font-weight: 700;
+}
+
+.copies.is-fix .same {
+  background: var(--theme-gray-100);
+  font-weight: 700;
+}
+
+.copies.is-fix .same.is-stale {
+  background: var(--theme-red);
+  color: #fff;
+}
+
+.copy-miss {
+  position: absolute;
+  right: 0.75rem;
+  bottom: -0.9rem;
+  padding: 0.1rem 0.8rem;
+  border-radius: var(--theme-radius-pill);
+  background: var(--theme-red);
+  color: #fff;
+  animation: pop-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+.slidev-layout .copies-say {
+  margin: 1.75rem 0 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+/* . (ドット) の中身。左に入れ物、右に中の項目を 1 つずつ出す */
+.dot {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 2rem;
+  align-items: center;
+  margin-top: 1.25rem;
+}
+
+.dot-root {
+  display: grid;
+  place-items: center;
+  height: 9rem;
+  border-radius: var(--theme-radius-md);
+  background: var(--theme-navy);
+}
+
+/* 入れ物の中に、ドットを大きな丸で描く */
+.dot-root::after {
+  content: '';
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.dot dl {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.dot dl > div {
+  padding: 0.5rem 1rem;
+  border-left: 5px solid var(--theme-red);
+  background: var(--theme-gray-50);
+}
+
+.dot dl > div.dot-more {
+  border-left-color: var(--theme-gray-300);
+}
+
+.dot dt {
+  font-weight: 700;
+}
+
+.dot dd {
+  margin: 0;
+}
+
+/* クリックで出すものは、下からフェードインさせる */
+.dot .slidev-vclick-target:not(.slidev-vclick-hidden),
+.checks .slidev-vclick-target:not(.slidev-vclick-hidden),
+.lesson.slidev-vclick-target:not(.slidev-vclick-hidden) {
+  animation: rise-in 0.4s var(--theme-ease-out);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+/* 一目でターミナルと分かるよう、黒い画面とウィンドウの丸ボタンで描く */
+.term {
+  overflow: hidden;
+  margin-top: 1rem;
+  border-radius: var(--theme-radius-md);
+  background: #1e1e2e;
+  box-shadow: var(--theme-shadow-card);
+  --slidev-code-background: transparent;
+  --slidev-code-font-size: 0.85rem;
+}
+
+.term-bar {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.4rem 0.6rem;
+  background: #2b2b3c;
+}
+
+.term-bar span {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.term-bar span:nth-child(2) {
+  background: #febc2e;
+}
+
+.term-bar span:nth-child(3) {
+  background: #28c840;
+}
+
+.term .slidev-code,
+.term pre {
+  margin: 0;
+  background: transparent !important;
+}
+
+.term .slidev-code span {
+  color: var(--shiki-dark, #e5e7eb) !important;
+}
+
+.checks {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1rem 0 0;
+}
+
+.checks dt {
+  color: var(--theme-red);
+  font-weight: 700;
+}
+
+.checks dd {
+  margin: 0;
+}
+
+/* 書き方まとめの表 */
+.slidev-layout .cheat {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.slidev-layout .cheat th,
+.slidev-layout .cheat td {
+  padding: 0.3rem 0.75rem;
+}
+
+.cheat code {
+  color: var(--theme-red-700);
+  white-space: nowrap;
+}
