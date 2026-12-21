@@ -1,0 +1,207 @@
+
+.tpl-run[data-v-a7e1acc0] {
+  margin-top: 0.5rem;
+}
+svg[data-v-a7e1acc0] {
+  display: block;
+  width: 100%;
+  max-height: 21.5rem;
+}
+.pane[data-v-a7e1acc0] {
+  fill: var(--theme-gray-50);
+}
+.pane.is-out[data-v-a7e1acc0] {
+  fill: #fff;
+  stroke: var(--theme-navy);
+  stroke-width: 2;
+}
+.pane-title[data-v-a7e1acc0] {
+  fill: var(--theme-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.code[data-v-a7e1acc0] {
+  fill: var(--theme-navy);
+  font-family: var(--slidev-code-font-family, ui-monospace, Menlo, monospace);
+  font-size: 16px;
+  white-space: pre;
+}
+.code .act[data-v-a7e1acc0] {
+  fill: var(--theme-red-700);
+  font-weight: 700;
+}
+.code.nl[data-v-a7e1acc0] {
+  fill: var(--theme-gray-400);
+}
+.code.err[data-v-a7e1acc0] {
+  fill: var(--theme-red);
+  font-weight: 700;
+}
+.hl rect[data-v-a7e1acc0] {
+  fill: var(--theme-red-50);
+}
+.hl .hl-bar[data-v-a7e1acc0] {
+  fill: var(--theme-red);
+}
+.flow[data-v-a7e1acc0] {
+  fill: none;
+  stroke: var(--theme-gray-500);
+  stroke-width: 2.5;
+}
+.flow-head[data-v-a7e1acc0] {
+  fill: var(--theme-gray-500);
+}
+
+/* 表示されたときに再生されるよう、transition ではなく animation で書く */
+.is-active .hl[data-v-a7e1acc0] {
+  animation: tpl-fade-a7e1acc0 0.3s var(--theme-ease-out);
+}
+.is-active .code.is-new[data-v-a7e1acc0] {
+  animation: tpl-rise-a7e1acc0 0.4s var(--theme-ease-out) both;
+}
+
+/* 値が飛んで着くのを待ってから、行を出す */
+.is-active .code.is-new.is-late[data-v-a7e1acc0] {
+  animation-delay: 0.5s;
+}
+.fly rect[data-v-a7e1acc0] {
+  fill: var(--theme-red);
+}
+.fly .code[data-v-a7e1acc0] {
+  fill: #fff;
+  font-weight: 700;
+}
+.fly[data-v-a7e1acc0] {
+  opacity: 0;
+}
+.is-active .fly[data-v-a7e1acc0] {
+  animation: tpl-fly-a7e1acc0 0.9s var(--theme-ease-in-out) both;
+}
+.is-active .code.is-shift[data-v-a7e1acc0] {
+  animation: tpl-shift-a7e1acc0 0.6s var(--theme-ease-in-out) both;
+}
+@keyframes tpl-shift-a7e1acc0 {
+from {
+    transform: translateX(var(--shift));
+}
+}
+@keyframes tpl-fade-a7e1acc0 {
+from {
+    opacity: 0;
+}
+}
+@keyframes tpl-rise-a7e1acc0 {
+from {
+    opacity: 0;
+    transform: translateY(8px);
+}
+}
+@keyframes tpl-fly-a7e1acc0 {
+0% {
+    opacity: 0;
+    transform: translate(var(--from));
+}
+15% {
+    opacity: 1;
+    transform: translate(var(--from));
+}
+70% {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+100% {
+    opacity: 0;
+    transform: translate(0, 0);
+}
+}
+.tpl-note[data-v-a7e1acc0] {
+  min-height: 3.6rem;
+  margin: 0.6rem 0 0;
+  font-size: var(--theme-font-size-body);
+  font-weight: 700;
+}
+.is-active .tpl-note[data-v-a7e1acc0] {
+  animation: tpl-rise-a7e1acc0 0.4s var(--theme-ease-out);
+}
+.tpl-note[data-v-a7e1acc0] code {
+  padding: 0.1em 0.35em;
+  border-radius: var(--theme-radius-sm);
+  background: var(--theme-gray-50);
+  color: var(--theme-red-700);
+  font-size: 0.95em;
+}
+
+/* マーカー。文字の下半分に、左から引く */
+.tpl-note[data-v-a7e1acc0] mark {
+  background: linear-gradient(transparent 55%, color-mix(in srgb, var(--theme-red) 28%, transparent) 55%) no-repeat left / 100% 100%;
+  color: inherit;
+}
+.is-active .tpl-note[data-v-a7e1acc0] mark {
+  animation: tpl-mark-a7e1acc0 0.6s 0.4s var(--theme-ease-out) both;
+}
+@keyframes tpl-mark-a7e1acc0 {
+from {
+    background-size: 0% 100%;
+}
+}
+
+/* 関数の引数を役割ごとに色で分け、下に役割の名前を添える */
+.tpl-note[data-v-a7e1acc0] .parts {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin-bottom: 0.4rem;
+}
+.tpl-note[data-v-a7e1acc0] .parts > span {
+  display: grid;
+  gap: 0.15rem;
+  justify-items: center;
+}
+.tpl-note[data-v-a7e1acc0] .parts code {
+  padding: 0.15em 0.5em;
+  font-size: 1.05em;
+  font-weight: 700;
+}
+.tpl-note[data-v-a7e1acc0] .parts i {
+  font-size: var(--theme-font-size-caption);
+  font-style: normal;
+}
+.tpl-note[data-v-a7e1acc0] .parts .is-key code {
+  background: var(--theme-navy);
+  color: #fff;
+}
+.tpl-note[data-v-a7e1acc0] .parts .is-default code {
+  background: var(--theme-red);
+  color: #fff;
+}
+.tpl-note[data-v-a7e1acc0] .parts .is-map code {
+  background: var(--theme-gray-700);
+  color: #fff;
+}
+.tpl-note[data-v-a7e1acc0] .parts .is-key i {
+  color: var(--theme-navy);
+}
+.tpl-note[data-v-a7e1acc0] .parts .is-default i {
+  color: var(--theme-red);
+}
+.tpl-note[data-v-a7e1acc0] .parts .is-map i {
+  color: var(--theme-gray-700);
+}
+.tpl-note[data-v-a7e1acc0] small {
+  display: block;
+  color: var(--theme-muted);
+  font-size: var(--theme-font-size-caption);
+  font-weight: 400;
+}
+.tpl-note[data-v-a7e1acc0] .chain {
+  margin-left: 0.75rem;
+  padding: 0.15em 0.7em;
+  border-radius: var(--theme-radius-pill);
+  background: var(--theme-navy);
+  color: #fff;
+  font-family: var(--slidev-code-font-family, ui-monospace, Menlo, monospace);
+  font-weight: 400;
+}
+.tpl-note[data-v-a7e1acc0] .chain b {
+  color: #ffd6d6;
+}
