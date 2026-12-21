@@ -127,6 +127,46 @@ env:
     ],
   },
 
+  dig: {
+    panes: [
+      { title: VALUES, code: `
+name: web` },
+      { title: TPL, code: `
+spec:
+  port: {{ .Values.db.port }}` },
+    ],
+    out: `
+spec:
+  port: 5432`,
+    steps: [
+      { hl: { 0: [0] }, out: 0, note: 'values.yaml に <code>db</code> が<em>無い</em>とき' },
+      { hl: { 1: [1] }, out: 0, err: `
+Error: ... at <.Values.db.port>:
+nil pointer evaluating
+interface {}.port`, note: '途中のキーが無いと、<em>エラー</em>で止まる。出力は 1 行も出ない' },
+      { hl: { 1: [1] }, panes: { 1: `
+spec:
+  port: {{ .Values.db.port | default 5432 }}` }, out: 0, err: `
+Error: ... at <.Values.db.port>:
+nil pointer evaluating
+interface {}.port`, note: '<code>default</code> を足しても同じ。<code>default</code> に届く前に止まる' },
+      { hl: { 1: [1] }, panes: { 1: `
+spec:
+  port: {{ dig "db" "port" 5432 .Values.AsMap }}` }, out: 2, note: '<code>dig</code> はキーを順にたどり、<mark>無ければ既定値を返す</mark>' },
+      { hl: { 1: [1] }, panes: { 1: `
+spec:
+  port: {{ dig "db" "port" 5432 .Values.AsMap }}` }, out: 2, note: '<span class="parts"><code>dig</code><span class="is-key"><code>"db" "port"</code><i>たどるキー</i></span><span class="is-default"><code>5432</code><i>無いときの値</i></span><span class="is-map"><code>.Values.AsMap</code><i>探す先の map</i></span></span><small><code>dig</code> が受け取れるのは map だけ。<code>.Values</code> は Helm の独自の型なので、<code>.AsMap</code> で map に直して渡す</small>' },
+      { hl: { 0: [2], 1: [1] }, panes: { 0: `
+name: web
+db:
+  port: 3306`, 1: `
+spec:
+  port: {{ dig "db" "port" 5432 .Values.AsMap }}` }, out: `
+spec:
+  port: 3306`, fly: [{ text: '3306', from: [0, 2], to: 1 }], note: 'キーがあれば、その値が出る' },
+    ],
+  },
+
   with: {
     panes: [
       { title: VALUES, code: `

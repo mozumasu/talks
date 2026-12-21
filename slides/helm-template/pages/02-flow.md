@@ -20,6 +20,19 @@ clicks: 4
 </div>
 
 ---
+title: 途中のキーが無いときは dig でたどる
+clicks: 5
+---
+
+<TplRun name="dig" :at="$clicks" />
+
+<div class="refs">
+
+参考: [Helm ドキュメント「Template Function List」](https://helm.sh/docs/chart_template_guide/function_list/)
+
+</div>
+
+---
 title: with は、ドットの指す先を変える
 clicks: 3
 ---

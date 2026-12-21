@@ -88,12 +88,6 @@ const active = useIsSlideActive()
 <template>
   <div class="tpl-run" :class="{ 'is-active': active }">
     <svg :viewBox="`0 -2 ${W} ${H + 4}`" role="img" :aria-label="`${scene.panes.map((p: any) => p.title).join(' と ')} から、helm template の出力ができるまで`">
-      <defs>
-        <marker id="tpl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M0,0 L10,5 L0,10 z" />
-        </marker>
-      </defs>
-
       <g v-for="(p, pi) in panes" :key="pi">
         <rect class="pane" x="0" :y="p.y" :width="LEFT_W" :height="p.h" rx="8" />
         <text class="pane-title" :x="PAD_X" :y="p.y + 18">{{ p.title }}</text>
@@ -110,7 +104,9 @@ const active = useIsSlideActive()
         </template>
       </g>
 
-      <path class="flow" :d="`M${LEFT_W + 6},${H / 2} H${RIGHT_X - 6}`" marker-end="url(#tpl-arrow)" />
+      <!-- 矢じりは marker にしない。同じ id の marker が隠れたスライドにもあると、描かれない -->
+      <path class="flow" :d="`M${LEFT_W + 6},${H / 2} H${RIGHT_X - 16}`" />
+      <path class="flow-head" :d="`M${RIGHT_X - 20},${H / 2 - 8} L${RIGHT_X - 5},${H / 2} L${RIGHT_X - 20},${H / 2 + 8} z`" />
 
       <rect class="pane is-out" :x="RIGHT_X" y="0" :width="RIGHT_W" :height="H" rx="8" />
       <text class="pane-title" :x="RIGHT_X + PAD_X" y="18">出力 (helm template)</text>
@@ -203,7 +199,7 @@ svg {
   stroke-width: 2.5;
 }
 
-#tpl-arrow path {
+.flow-head {
   fill: var(--theme-gray-500);
 }
 
@@ -316,6 +312,58 @@ svg {
   from {
     background-size: 0% 100%;
   }
+}
+
+/* 関数の引数を役割ごとに色で分け、下に役割の名前を添える */
+.tpl-note :deep(.parts) {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin-bottom: 0.4rem;
+}
+
+.tpl-note :deep(.parts > span) {
+  display: grid;
+  gap: 0.15rem;
+  justify-items: center;
+}
+
+.tpl-note :deep(.parts code) {
+  padding: 0.15em 0.5em;
+  font-size: 1.05em;
+  font-weight: 700;
+}
+
+.tpl-note :deep(.parts i) {
+  font-size: var(--theme-font-size-caption);
+  font-style: normal;
+}
+
+.tpl-note :deep(.parts .is-key code) {
+  background: var(--theme-navy);
+  color: #fff;
+}
+
+.tpl-note :deep(.parts .is-default code) {
+  background: var(--theme-red);
+  color: #fff;
+}
+
+.tpl-note :deep(.parts .is-map code) {
+  background: var(--theme-gray-700);
+  color: #fff;
+}
+
+.tpl-note :deep(.parts .is-key i) {
+  color: var(--theme-navy);
+}
+
+.tpl-note :deep(.parts .is-default i) {
+  color: var(--theme-red);
+}
+
+.tpl-note :deep(.parts .is-map i) {
+  color: var(--theme-gray-700);
 }
 
 .tpl-note :deep(small) {

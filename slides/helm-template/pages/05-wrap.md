@@ -43,6 +43,7 @@ title: 書き方まとめ
   <tr><td><code>{{ .Values.name }}</code></td><td>values.yaml の値で穴を埋める</td></tr>
   <tr><td><code>{{ .Values.name | upper | quote }}</code></td><td>左の結果を、右の関数に渡す</td></tr>
   <tr><td><code>{{ if }} … {{ end }}</code></td><td>条件が真のときだけ出す</td></tr>
+  <tr><td><code>{{ dig "a" "b" 0 .Values.AsMap }}</code></td><td>途中のキーが無ければ、既定値 (ここでは 0) を返す</td></tr>
   <tr><td><code>{{ with }} … {{ end }}</code></td><td><code>.</code> の指す先を変える</td></tr>
   <tr><td><code>{{ range }} … {{ end }}</code></td><td>要素の数だけ繰り返す。中では <code>.</code> が要素になる</td></tr>
   <tr><td><code>$</code> / <code>$x := …</code></td><td>いちばん外の <code>.</code> / 自分で作る変数</td></tr>
