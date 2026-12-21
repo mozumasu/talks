@@ -93,7 +93,27 @@ Cloudflare Access を `talks.mozumasu.com/<slug>/*` に掛ける (デッキ側�
 | --- | --- | --- | --- |
 | (指定なし) | する | 載る | 開ける |
 | `unlisted: true` | する | 載らない | 開ける |
+| `study: true` | する | `/study/` に載る | 開ける |
+| `idea: true` | しない | `/ideas/` に載る | 404 |
 | `draft: true` | しない | 載らない | 404 |
+
+## 勉強用のデッキとアイデア
+
+登壇の一覧とは別に、勉強用のデッキの一覧 (`/study/`) とアイデアの一覧 (`/ideas/`) を作る。
+どちらのページも登壇の一覧からはリンクせず、`<meta name="robots" content="noindex, nofollow">` が入る。
+
+- `study: true`: デッキをビルドして配信し、`/study/` に載せる。登壇の一覧には載らない。
+- `idea: true`: デッキをビルドせず、`title:` と `memo:` を `/ideas/` に載せる。`slides.md` には headmatter だけを書けばよい。
+
+```yaml
+---
+title: ...
+idea: true
+memo: 1 行のメモ
+---
+```
+
+`study` と `ideas` は一覧ページのパスなので、デッキの slug には使えない。
 
 ## CI から読めないテーマのデッキ (prebuilt)
 

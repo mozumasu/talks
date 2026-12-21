@@ -37,6 +37,14 @@ const externalCard = (x) => `      <article class="card glass">
         </div>
       </article>`;
 
+// まだデッキの無いアイデア。開く先が無いので、題とメモだけを出す
+const ideaCard = (e) => `      <article class="card glass">
+        <div class="body">
+          <h3>${escapeHtml(e.title)}</h3>${e.memo ? `
+          <p>${escapeHtml(e.memo)}</p>` : ""}
+        </div>
+      </article>`;
+
 const cardOf = { deck: deckCard, docswell: docswellCard, external: externalCard };
 const ogImageOf = {
   deck: (e, siteUrl) => `${siteUrl}/${e.slug}/cover.png`,
@@ -45,24 +53,42 @@ const ogImageOf = {
 };
 
 // assetBase: デッキのカバー画像の置き場。本番は "" (同じオリジン)、ローカル確認では本番 URL
-export function renderIndex({ listEntries, siteUrl, brand, assetBase = "" }) {
-  const first = listEntries[0];
-  const ogImage = first ? ogImageOf[first.kind](first, siteUrl) : "";
-  const cards = listEntries.map((e) => cardOf[e.kind](e, assetBase)).join("\n");
+export const renderIndex = ({ listEntries, siteUrl, brand, assetBase = "" }) =>
+  renderPage({
+    listEntries, siteUrl, brand, path: "/", title: "Talks by mozumasu", heading: "Talks", lead: "登壇資料", description: "mozumasu の登壇資料",
+    cards: listEntries.map((e) => cardOf[e.kind](e, assetBase)),
+    ogImage: listEntries[0] ? ogImageOf[listEntries[0].kind](listEntries[0], siteUrl) : "",
+  });
+
+export const renderStudy = ({ listEntries, siteUrl, brand, assetBase = "" }) =>
+  renderPage({
+    listEntries, siteUrl, brand, path: "/study/", title: "Study by mozumasu", heading: "Study", lead: "勉強用のスライド", description: "mozumasu の勉強用のスライド",
+    cards: listEntries.map((e) => deckCard(e, assetBase)), hidden: true,
+  });
+
+export const renderIdeas = ({ listEntries, siteUrl, brand }) =>
+  renderPage({
+    listEntries, siteUrl, brand, path: "/ideas/", title: "Ideas by mozumasu", heading: "Ideas", lead: "スライドのアイデア", description: "mozumasu のスライドのアイデア",
+    cards: listEntries.map(ideaCard), hidden: true,
+  });
+
+// hidden: 登壇の一覧からリンクしないページ。クローラに隠し、ナビの現在地も付けない
+function renderPage({ listEntries, siteUrl, brand, path, title, heading, lead, description, cards, ogImage = "", hidden = false }) {
   return `<!doctype html>
 <html lang="ja">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Talks by mozumasu</title>
-  <meta name="description" content="mozumasu の登壇資料">
+  <title>${title}</title>
+  <meta name="description" content="${description}">${hidden ? `
+  <meta name="robots" content="noindex, nofollow">` : ""}
   <meta name="theme-color" content="#2f9aa6">
   <link rel="icon" href="${brand}/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="${brand}/apple-touch-icon.png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Talks by mozumasu">
-  <meta property="og:description" content="mozumasu の登壇資料">
-  <meta property="og:url" content="${siteUrl}/">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${description}">
+  <meta property="og:url" content="${siteUrl}${path}">
   <meta property="og:site_name" content="Talks by mozumasu">${ogImage ? `
   <meta property="og:image" content="${escapeHtml(ogImage)}">
   <meta name="twitter:card" content="summary_large_image">` : ""}
@@ -78,7 +104,7 @@ export function renderIndex({ listEntries, siteUrl, brand, assetBase = "" }) {
     <header>
       <a class="brand" href="${brand}/"><img src="${brand}/icon-64.png" alt="" width="28" height="28"><span>mozumasu</span></a>
       <nav class="top" aria-label="sites">
-        <a href="/" aria-current="page">Talks</a><span aria-hidden="true">/</span>
+        <a href="/"${hidden ? "" : ' aria-current="page"'}>Talks</a><span aria-hidden="true">/</span>
         <a href="https://blog.mozumasu.com/">Blog</a><span aria-hidden="true">/</span>
         <a href="https://x.com/mozumasu" rel="me">X</a><span aria-hidden="true">/</span>
         <a href="https://github.com/mozumasu" rel="me">GitHub</a>
@@ -86,9 +112,9 @@ export function renderIndex({ listEntries, siteUrl, brand, assetBase = "" }) {
     </header>
 
     <main class="section">
-      <div class="head"><h1>Talks</h1><small>登壇資料 · ${listEntries.length} 件 &nbsp;·&nbsp; <a href="${brand}/">mozumasu.com →</a></small></div>
+      <div class="head"><h1>${heading}</h1><small>${lead} · ${listEntries.length} 件 &nbsp;·&nbsp; <a href="${brand}/">mozumasu.com →</a></small></div>
       <div class="cards">
-${cards}
+${cards.join("\n")}
       </div>
     </main>
 

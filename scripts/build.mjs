@@ -2,7 +2,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, r
 import { execSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { dirname, resolve } from "node:path";
-import { escapeHtml, renderIndex } from "./index-page.mjs";
+import { escapeHtml, renderIdeas, renderIndex, renderStudy } from "./index-page.mjs";
 
 // ── 1. デッキの列挙 ─────────────────────────────
 // withFileTypes を付けると名前だけでなく「ディレクトリか?」も分かる
@@ -55,10 +55,17 @@ const allEntries = decks.map((dir) => {
     // prebuilt: CI から読めないテーマ (会社のリポジトリなど) を link: で参照するデッキ。
     // 手元のビルド結果を prebuilt/<slug>/ にコミットし、テーマが無い CI ではそれを配信する
     prebuilt: fm.prebuilt === "true",
+    // study: 自分の勉強用のデッキ。配信するが、登壇の一覧ではなく /study/ に載せる
+    study: fm.study === "true",
+    // idea: まだ作っていないデッキの案。ビルドせず、題と memo: を /ideas/ に載せる
+    idea: fm.idea === "true",
+    memo: fm.memo ?? "",
   };
 });
 
-const entries = allEntries.filter((e) => includeDrafts || !e.draft);
+const visible = allEntries.filter((e) => includeDrafts || !e.draft);
+const ideas = visible.filter((e) => e.idea);
+const entries = visible.filter((e) => !e.idea);
 for (const e of allEntries.filter((e) => e.draft)) {
   console.log(
     includeDrafts
@@ -67,10 +74,13 @@ for (const e of allEntries.filter((e) => e.draft)) {
   );
 }
 // 一覧に載せるデッキ。ビルド対象 (entries) とは別に持つ
-const listed = entries.filter((e) => !e.unlisted);
+const listed = entries.filter((e) => !e.unlisted && !e.study);
+const studies = entries.filter((e) => e.study && !e.unlisted);
 for (const e of entries.filter((e) => e.unlisted)) {
   console.log(`unlisted: ${e.dir} -> /${e.slug}/ (ビルドするが一覧に載せない)`);
 }
+for (const e of studies) console.log(`study: ${e.dir} -> /${e.slug}/ (/study/ に載せる)`);
+for (const e of ideas) console.log(`idea: ${e.dir} (ビルドせず /ideas/ に載せる)`);
 
 // ── 3. slug の検証と重複検出 ────────────────────
 // slug は URL とキャッシュのパスに使うので、英数字とハイフン以外は通さない
@@ -195,9 +205,14 @@ const externalItems = JSON.parse(readFileSync(`${EXTERNAL_DIR}/talks.json`, "utf
   }
   return { kind: "external", title: x.title, date: x.date, event: x.event ?? "", link: x.link, image: x.image };
 });
-if (allEntries.some((e) => e.slug === EXTERNAL_DIR)) {
-  console.error(`slug "${EXTERNAL_DIR}" は外部デッキのサムネイル置き場と衝突するので使えません`);
-  process.exit(1);
+// 一覧ページとサムネイル置き場のパス。同じ slug のデッキがあると上書きし合う
+const STUDY_DIR = "study";
+const IDEAS_DIR = "ideas";
+for (const reserved of [EXTERNAL_DIR, STUDY_DIR, IDEAS_DIR]) {
+  if (allEntries.some((e) => e.slug === reserved)) {
+    console.error(`slug "${reserved}" は一覧ページやサムネイル置き場のパスと衝突するので使えません`);
+    process.exit(1);
+  }
 }
 console.log(`external: ${externalItems.length} 件`);
 
@@ -362,7 +377,7 @@ for (const e of indexOnly ? [] : entries) {
   rmSync(exportDir, { recursive: true, force: true });
 
   const deckUrl = `${SITE_URL}/${e.slug}/`;
-  const description = e.event ? `${e.event} の登壇資料` : "登壇資料";
+  const description = e.study ? "勉強用のスライド" : e.event ? `${e.event} の登壇資料` : "登壇資料";
   injectMeta(
     `dist/${e.slug}/index.html`,
     [
@@ -371,8 +386,8 @@ for (const e of indexOnly ? [] : entries) {
       { property: "og:image", content: `${deckUrl}cover.png` },
       { property: "og:site_name", content: "Talks by mozumasu" },
       { name: "twitter:card", content: "summary_large_image" },
-      // 一覧に無いデッキが検索結果から辿れると unlisted の意味が無いので、クローラにも隠す
-      ...(e.unlisted ? [{ name: "robots", content: "noindex, nofollow" }] : []),
+      // 登壇の一覧に無いデッキが検索結果から辿れないよう、クローラにも隠す
+      ...(e.unlisted || e.study ? [{ name: "robots", content: "noindex, nofollow" }] : []),
     ],
     [
       { property: "og:title", content: e.title },
@@ -399,7 +414,16 @@ const listEntries = [...listed, ...listedDocswell, ...externalItems]
 mkdirSync(`dist/${EXTERNAL_DIR}`, { recursive: true });
 for (const x of externalItems) cpSync(`${EXTERNAL_DIR}/${x.image}`, `dist/${EXTERNAL_DIR}/${x.image}`);
 
-writeFileSync("dist/index.html", renderIndex({ listEntries, siteUrl: SITE_URL, brand: BRAND, assetBase: indexOnly ? SITE_URL : "" }));
+const pageOpts = { siteUrl: SITE_URL, brand: BRAND, assetBase: indexOnly ? SITE_URL : "" };
+writeFileSync("dist/index.html", renderIndex({ listEntries, ...pageOpts }));
+
+// 勉強用のデッキとアイデアの一覧。登壇の一覧からはリンクしない
+const byDate = (a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title);
+mkdirSync(`dist/${STUDY_DIR}`, { recursive: true });
+writeFileSync(`dist/${STUDY_DIR}/index.html`, renderStudy({ listEntries: [...studies].sort(byDate), ...pageOpts }));
+mkdirSync(`dist/${IDEAS_DIR}`, { recursive: true });
+writeFileSync(`dist/${IDEAS_DIR}/index.html`, renderIdeas({ listEntries: [...ideas].sort(byDate), ...pageOpts }));
+console.log(`dist/${STUDY_DIR}/index.html (${studies.length} 件) と dist/${IDEAS_DIR}/index.html (${ideas.length} 件) を生成`);
 console.log(
   `\ndist/index.html を生成 (${listEntries.length} 件: デッキ ${listed.length} + docswell ${listedDocswell.length} + external ${externalItems.length})`,
 );
