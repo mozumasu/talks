@@ -1,0 +1,71 @@
+/* 強調 (*...*) は和文の斜体が崩れるので、斜体にせず赤の太字にする */
+.slidev-layout em {
+  color: var(--theme-red);
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* 参考にしたドキュメントへのリンク。コピーライトの上に小さく置く */
+.refs {
+  position: absolute;
+  left: 3.5rem;
+  right: 3.5rem;
+  bottom: 2.25rem;
+  color: var(--theme-muted);
+  font-size: var(--theme-font-size-caption);
+}
+
+.refs p {
+  margin: 0;
+}
+
+/* 目次のスライドでは、Appendix の小見出しを出さない。目次ドロワーには残す */
+.toc .pp-toc-children { display: none; }
+
+/* 図と注記は、クリックで下からフェードインさせる */
+@keyframes ip-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.slidev-vclick-target:not(.slidev-vclick-hidden) { animation: ip-rise 0.35s var(--theme-ease-out) both; }
+
+/* スライドの最初の 1 行。図の上に置く */
+.slidev-layout .lead { margin: 0 0 0.6rem; font-size: 1.25rem; font-weight: 700; line-height: 1.5; }
+
+/* 図の共通の部品 */
+.fig { display: block; width: 100%; margin: 0 auto; color: var(--theme-text); overflow: visible; }
+.fig text { font-family: inherit; }
+
+/* マスの図の凡例 */
+.slidev-layout .ip-legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; margin: 0; padding: 0; list-style: none; font-size: 0.8rem; color: var(--theme-gray-700); }
+.slidev-layout .ip-legend li { display: flex; align-items: center; gap: 0.4rem; margin: 0; padding: 0; }
+.slidev-layout .ip-legend li::before { content: none; }
+.ip-legend i { display: inline-block; width: 0.85rem; height: 0.85rem; border: 1px solid var(--theme-gray-100); border-radius: 3px; background: #fff; }
+.ip-legend i.is-reserved { background: var(--theme-gray-100); }
+.ip-legend i.is-used { border-color: var(--theme-gray-500); background: var(--theme-gray-500); }
+.ip-legend i.is-node { border-color: var(--theme-navy); background: var(--theme-navy); }
+.ip-legend i.is-pod { border-color: var(--theme-red); background: var(--theme-red); }
+.ip-legend i.is-spare { border: 1px dashed var(--theme-red); background: var(--theme-red-50); }
+
+/* マスの図を左に、その説明を右に並べる */
+.grid-side { display: grid; grid-template-columns: 23rem 1fr; gap: 2.5rem; align-items: center; margin-top: 0.2rem; }
+.slidev-layout .grid-side .side p { margin: 0 0 0.9rem; }
+.slidev-layout .grid-side .side-h { color: var(--theme-gray-700); font-size: 1rem; font-weight: 700; }
+.slidev-layout .grid-side .side-k { font-size: 1.15rem; line-height: 1.6; }
+.slidev-layout .grid-side .side-p { padding-left: 0.8rem; border-left: 4px solid var(--theme-red); font-size: 1.3rem; font-weight: 700; line-height: 1.5; }
+.slidev-layout .grid-side .ip-legend { flex-direction: column; margin-top: 1.2rem; }
+
+/* 行のハイライトで、ほかの行が薄くなりすぎて読めないので、少しだけ薄くする */
+.slidev-code .slidev-code-dishonored { opacity: 0.85; }
+
+/* ドキュメントの引用と、その次に出す問い */
+.slidev-layout .doc-quote { margin: 2.2rem 1rem 0; padding: 1.4rem 1.8rem; border-left: 6px solid var(--theme-red); background: var(--theme-gray-50); }
+.slidev-layout .doc-quote p { margin: 0; font-size: 1.6rem; font-weight: 700; line-height: 1.6; }
+.slidev-layout .doc-quote p + p { margin-top: 0.8rem; }
+.slidev-layout .doc-quote.is-two { margin-top: 1rem; }
+.slidev-layout .doc-quote.is-two p { font-size: 1.3rem; }
+.slidev-layout .doc-quote footer { margin-top: 1rem; color: var(--theme-gray-700); font-size: 1.05rem; line-height: 1.6; }
+.slidev-layout .doc-next { margin: 2rem 0 0; font-size: 2rem; font-weight: 700; text-align: center; }
+
+/* マスの図の下に置く小さな注記 */
+.slidev-layout .fig-note { margin: 0.4rem 0 0; color: var(--theme-muted); font-size: 0.7rem; }
